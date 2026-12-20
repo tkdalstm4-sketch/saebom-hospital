@@ -278,3 +278,5 @@ a.slot:hover{color:#fff;border-color:#9aa0a6}
 .ph.ill{background:#fbfaf7}
 .ph.ill img{display:block;width:100%;height:100%;object-fit:cover}
 .ph.ill.c img{object-fit:contain;background:#fff}
+
+.xdl{display:grid;gap:10px;margin:2px 0}.xdl dt{font-size:12px;font-weight:700;color:var(--brand)}.xdl dd{font-size:14px;color:var(--ink);margin:2px 0 0}

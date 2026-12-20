@@ -366,13 +366,35 @@ make("directions.html", "오시는 길", "진료 안내", ["진료 안내", "오
      "교통편, 주차, 건물 안내를 한곳에서 볼 수 있어요.", CARE_LNB, "오시는 길", dir_body)
 
 # ------------------------------------------------------------------ 진료과 · 센터
+
+EXTRA = {
+ "소아심장": ("숨이 차서 잘 먹지 못하거나, 입술이 파랗게 보이거나, 건강검진에서 심잡음을 들었을 때 오세요.", "심장초음파 · 심전도 · 24시간 심전도 · 심장 CT/MRI · 심도자 시술", "초음파 검사는 아이가 잠들어 있을 때 잘 되어서, 수유나 낮잠 시간을 검사 시간에 맞춰 주시면 좋아요."),
+ "소아소화기 · 영양": ("복통이 2주 넘게 이어지거나, 변을 보기 힘들어하거나, 잘 먹지 못해 체중이 늘지 않을 때 오세요.", "복부 초음파 · 대변 검사 · 위내시경 · 영양 평가와 식단 상담", "아이가 최근 2주 동안 먹은 것과 변 모양을 사진이나 메모로 가져오시면 진료가 빨라져요."),
+ "소아호흡기 · 알레르기": ("기침이 3주 넘게 이어지거나, 숨쉴 때 쌕쌕 소리가 나거나, 아토피 피부가 자꾸 심해질 때 오세요.", "폐기능 검사 · 알레르기 피부반응 검사 · 혈액 검사 · 흡입제 교육", "쓰고 있는 흡입기와 연고가 있으면 그대로 가져오세요. 쓰는 방법을 같이 확인해 드려요."),
+ "소아내분비 · 성장": ("또래보다 키가 많이 작거나 갑자기 크고, 가슴이 일찍 나오거나, 물을 많이 마시고 소변이 잦을 때 오세요.", "성장판 X-ray(뼈나이) · 호르몬 혈액 검사 · 혈당 검사 · 갑상선 초음파", "지난 성장 기록(키·몸무게)과 부모님의 키를 알아 오시면 좋아요."),
+ "소아신장": ("소변에서 거품이 많이 나거나, 열이 나는데 소변 볼 때 아파하거나, 얼굴이 자주 붓는다면 오세요.", "소변 검사 · 신장 초음파 · 혈액 검사 · 신장 조직 검사", "소변 검사는 아이가 편하게 볼 수 있도록 검사 30분 전에 물을 마시게 해 주세요."),
+ "소아혈액종양": ("멍이 쉽게 들고, 얼굴이 창백하거나, 이유 없는 열과 뼈 통증이 오래갈 때 오세요.", "혈액 검사 · 골수 검사 · 영상 검사 · 항암 치료 · 조혈모세포 이식 상담", "긴 치료를 함께해요. 첫 상담은 보호자 두 분이 함께 오셔서 천천히 들으시길 권해요."),
+ "소아응급": ("열이 40도 가까이 오르거나, 경련을 하거나, 숨쉬기 힘들어하면 바로 오세요.", "중증도 분류 · 응급 혈액·영상 검사 · 수액 치료 · 경련 치료", "아이가 먹은 약과 시간을 메모해 오시면 응급 진료에 큰 도움이 돼요."),
+ "신생아": ("출생 직후 숨쉬기가 힘들거나, 피부가 노랗게 짙어지거나, 일찍 태어난 아기를 보살펴야 할 때 만나요.", "보육기 치료 · 호흡 보조 · 황달 광선 치료 · 성장·발달 추적 외래", "면회 전 손 씻기와 소독이 꼭 필요해요. 간호사가 순서를 알려 드려요."),
+ "소아신경 · 발달": ("경련을 한 적이 있거나, 두통이 반복되거나, 말이나 걸음마가 또래보다 늦다고 느껴질 때 오세요.", "뇌파 검사 · 발달 평가 · 뇌 MRI · 언어·작업치료 연계", "경련하는 모습을 휴대전화로 짧게 찍어 오시면 진단에 도움이 돼요."),
+ "소아감염 · 예방접종": ("열이 반복되거나, 접종 일정이 헷갈리거나, 해외여행 전 접종이 필요할 때 오세요.", "감염 원인 검사 · 항생제 치료 · 예방접종 · 접종 일정 상담", "접종 수첩이나 국가예방접종 앱 화면을 가져오시면 놓친 접종을 한 번에 확인해요."),
+ "소아외과": ("배꼽이나 사타구니가 불룩하게 나오거나, 배가 심하게 아프고 열이 날 때 오세요.", "복부 초음파 · 복강경 수술 · 당일 수술 · 수술 후 외래", "수술 전 금식 시간은 나이에 따라 달라요. 간호사가 전날 전화로 안내해 드려요."),
+ "소아정형외과": ("다친 뒤 팔다리를 쓰지 못하거나, 걸음걸이가 이상하거나, 등이 한쪽으로 기울어 보일 때 오세요.", "X-ray · 초음파 · 깁스와 부목 · 골절 수술 · 척추 측만 교정 상담", "다친 상황을 아이가 직접 말하게 해 주세요. 보호자가 보지 못한 부분을 찾을 수 있어요."),
+ "소아비뇨의학과": ("야뇨증이 오래가거나, 소변 줄기가 약하거나, 고환이 만져지지 않을 때 오세요.", "소변 검사 · 방광·신장 초음파 · 요류 검사 · 포경·고환 수술", "야뇨증은 아이 잘못이 아니에요. 2주 정도 소변 일기를 쓰고 오시면 진료에 도움이 돼요."),
+ "소아신경외과": ("머리를 세게 부딪친 뒤 구토나 졸림이 있거나, 머리둘레가 빠르게 커질 때 오세요.", "CT · MRI · 뇌실 션트 수술 · 두개골 수술 · 척수 질환 수술", "머리를 다쳤다면 먼저 응급실로 오세요. 신경외과 교수가 바로 연결돼요."),
+ "소아이비인후과": ("귀를 자주 만지고 열이 나거나, 코를 골며 입으로 숨쉬거나, 소리에 반응이 적을 때 오세요.", "청력 검사 · 비내시경 · 고막 환기관 삽입 · 편도·아데노이드 수술", "청력 검사는 조용한 방에서 해요. 아이가 좋아하는 소리 나는 장난감을 챙겨 오세요."),
+ "소아안과": ("눈이 한쪽으로 몰리거나, 눈을 자주 찡그리거나, TV에 너무 가까이 앉을 때 오세요.", "시력 검사 · 굴절 검사 · 안저 검사 · 사시 수술 · 약시 치료 안경", "안약을 넣고 검사하면 몇 시간 동안 눈이 부셔요. 모자나 선글라스를 가져오세요."),
+}
+
 def dept_list(items):
     out = ""
     for nm, desc, grp_key, chips in items:
         c = "".join(f'<a href="diseases.html">{x}</a>' for x in chips)
         dc = [d for d in DOCTORS if d[3].split(" ")[0] == nm.split(" ")[0] or d[3] == nm]
         who = " · ".join(f'<a href="{d[0]}" style="text-decoration:underline">{d[1]} {d[5].split(" ")[0]}</a>' for d in dc[:3]) or "의료진은 의료진 찾기에서 확인해요"
-        out += f'<div class="card" style="display:grid;gap:10px"><div><b style="font-size:19px">{nm}</b><p style="font-size:14px;color:var(--sub);margin-top:4px">{desc}</p></div><div class="chips">{c}</div><p style="font-size:14px;color:var(--sub)">의료진 · {who}</p></div>'
+        e = EXTRA.get(nm)
+        ex = (f'<dl class="xdl"><div><dt>이럴 때 오세요</dt><dd>{e[0]}</dd></div><div><dt>이런 검사와 치료를 해요</dt><dd>{e[1]}</dd></div><div><dt>진료 팁</dt><dd>{e[2]}</dd></div></dl>' if e else "")
+        out += f'<div class="card" style="display:grid;gap:10px"><div><b style="font-size:19px">{nm}</b><p style="font-size:14px;color:var(--sub);margin-top:4px">{desc}</p></div><div class="chips">{c}</div>{ex}<p style="font-size:14px;color:var(--sub)">의료진 · {who}</p></div>'
     return f'<div class="grid2">{out}</div>'
 
 med = [("소아심장", "선천성 심장병과 부정맥을 진단하고 치료해요.", "med", ["선천성 심장병", "심잡음", "부정맥"]),
@@ -403,8 +425,6 @@ sup = [("소아영상의학", "아이가 놀라지 않는 초음파, CT, MRI 검
        ("진단검증의학 · 병리", "소량의 혈액으로 정확하게 검사해요.", "sup", []),
        ("약제 · 영양", "아이 몸무게에 맞춰 약을 조제하고 식단을 짜요.", "sup", []),
        ("의료사회복지 · 아동생활", "진료비, 학교, 놀이로 아이와 가족을 도와요.", "sup", [])]
-make("dept-support.html", "진료지원과", "진료과·센터", ["진료과·센터", "진료지원과"], "Clinical Support", "진료지원과",
-     "진료가 잘 이어지도록 뒤에서 돕는 팀이에요.", DEPT_LNB, "진료지원과", dept_list(sup))
 
 centers = [("er", "소아응급의료센터", "Pediatric Emergency", "365일 24시간, 아이만을 위한 응급실이에요.", "er.html", "소아응급"),
            ("nicu", "신생아집중치료센터", "NICU", "가장 작은 아기를 위한 집중 치료를 해요.", "doctor-find.html", "신생아"),
@@ -661,10 +681,129 @@ dept_page("dept-surg.html", "소아외과", "Pediatric Surgery", "surg", "수술
           [("수술 받는 날", "금식 · 마취 · 회복실, 아이와 함께 읽기"), ("입원 전 준비", "준비물과 입원 수속 순서")],
           [("공지", "연말연시 외래 진료 일정 변경 안내", "news.html"), ("보호자 칼럼", "수술 전날 밤 아이에게 해 줄 말", "column.html"), ("영상", "수술 받는 날 미리 보기", "videos.html")],
           "본관 4층 소아외과 외래 · 당일수술센터", "수술 일정은 외래에서 교수와 정해요.", "소아외과")
-dept_page("dept-support.html", "진료지원", "Clinical Support", "sup", "진료가 잘 이어지도록 뒤에서 돕습니다",
-          "영상의학 · 마취통증 · 재활 · 진단검증 · 약제 · 영양 · 의료사회복지처럼, 아이가 검사와 치료를 편안하게 받도록 돕는 팀이에요.",
-          ["소아 초음파", "소아 MRI", "소아 마취", "재활 치료", "영양 상담", "진료비 상담"], sup,
-          [("전문센터", "분야마다 전문 센터가 함께 진료해요", "centers.html"), ("보호자 지원", "진료비 · 돌봄 · 학교 상담", "support.html"), ("병원학교", "입원 중 학습과 학교 연계", "school.html")],
-          [("검사 받는 날", "초음파 · CT · MRI, 아이와 함께 읽기"), ("진료비 · 서류", "진료비 지원과 서류 발급")],
-          [("공지", "연말연시 외래 진료 일정 변경 안내", "news.html"), ("보호자 교실", "1월 보호자 교실 — 응급처치 실습", "education.html"), ("연구", "소아 유전체 진단 시간 줄이기 연구", "research.html")],
-          "본관 2층 검사실 · 영상의학과", "검사 안내는 예약 문자와 접수 창구에서도 알려 드려요.", "진료지원")
+
+
+# ------------------------------------------------------------------ 간호부 (진료지원 대체)
+NURSE_PLACES = [
+ ("N-01", "소아응급실", "본관 1층", "365일 24시간", "아이가 가장 놀란 순간에, 가장 먼저 만나는 간호사",
+  "응급실에 들어오면 간호사가 먼저 아이 눈높이로 앉아 이름을 묻고, 숨 · 열 · 의식 상태를 1분 안에 살펴 급한 순서를 정해요.",
+  ["중증도 분류: 가장 급한 아이를 먼저 진료실로 연결해요", "열 · 경련 · 탈수 응급 처치와 수액 치료를 도와요", "보호자 곁에서 지금 무슨 검사를 왜 하는지 바로바로 설명해요"],
+  "무서운 건 병이 아니라 모르는 거예요. 먼저 설명해 드릴게요.", "먹은 약 이름과 시간, 아이가 쓰던 인형을 챙겨 오세요."),
+ ("N-02", "신생아집중치료실", "본관 5층", "24시간 · 면회 시간 별도", "가장 작은 아기 곁을 밤새 지키는 간호사",
+  "보육기 안에서 숨 쉬고 먹고 자라는 모든 순간을 기록해요. 아기의 체온 · 호흡 · 수유량을 시간 단위로 살피고, 부모님이 안아 줄 수 있는 날을 함께 기다려요.",
+  ["보육기 안 아기의 호흡 · 심박 · 체온을 24시간 살펴요", "캥거루 케어(피부 맞닿기)를 부모님과 함께해요", "퇴원 전 수유 · 목욕 · 응급 상황 교육을 여러 번 나눠 해요"],
+  "오늘 아기가 몇 g 늘었는지, 제일 먼저 알려 드리고 싶어요.", "면회 전 손 씻기와 소독이 꼭 필요해요. 간호사가 순서를 알려 드려요."),
+ ("N-03", "외래 · 검사실", "본관 2층", "평일 8:30–17:30 · 토 12:30까지", "접수부터 검사까지, 기다리는 시간을 덜 무섭게",
+  "진료 전 키 · 몸무게 · 체온을 재고 지금 어디가 불편한지 먼저 들어요. 채혈 · 초음파 · 심전도 같은 검사는 아이가 놀라지 않게 순서와 소리를 미리 보여 줘요.",
+  ["진료 전 문진: 아이 이야기를 먼저 듣고 의료진에게 전달해요", "채혈 · 초음파 · 심전도 검사를 놀이처럼 설명하며 도와요", "검사 결과와 다음 예약을 보호자께 다시 한 번 정리해 드려요"],
+  "주사 맞을 때 숨을 같이 후— 하고 내쉬어 봐요. 금방 끝나요.", "검사 전 수유 · 낮잠 시간을 알려 주시면 검사 순서를 맞춰 드려요."),
+ ("N-04", "당일수술센터 · 회복실", "본관 4층", "평일 7:30–18:00", "수술 전 손을 잡고, 눈 뜨는 순간 곁에 있는 간호사",
+  "수술 당일 아침 금식 · 활력징후를 확인하고 수술실 앞까지 함께 가요. 회복실에서는 아이가 깨어날 때까지 곁을 지키며 통증과 구토를 살펴요.",
+  ["수술 전 금식 · 알레르기 · 복용약을 다시 확인해요", "마취에서 깨어나는 동안 통증 · 구토 · 호흡을 살펴요", "집에 가서 지켜볼 점을 보호자와 함께 글로 정리해요"],
+  "눈을 떴을 때 제일 먼저 본 얼굴이 제 얼굴이면 좋겠어요.", "수술 전날 간호사가 전화로 금식 시간을 안내해 드려요."),
+ ("N-05", "소아병동", "본관 6층", "24시간 · 보호자 1인 상주", "아픈 아이의 하루를 가장 오래 함께하는 간호사",
+  "아침 체온과 맥박, 약과 주사, 식사, 낮잠과 놀이까지 입원 생활 전체를 챙겨요. 밤에도 라운딩을 돌며 아이가 깊이 잠들었는지 확인해요.",
+  ["정해진 시간에 약 · 수액 · 활력징후를 확인해요", "통증을 얼굴 그림 척도로 물어보고 약을 조절해요", "보호자 교육: 약 먹이기 · 열 재기 · 퇴원 후 돌봄을 알려 드려요"],
+  "아프다고 말해 줘서 고마워요. 그게 가장 큰 도움이에요.", "아이가 쓰던 베개 · 이불 · 인형을 가져오면 첫날 밤이 덜 낯설어요."),
+ ("N-06", "소아혈액종양병동", "본관 7층", "24시간 · 청정 병동", "긴 치료를 함께 걷는 간호사",
+  "항암 치료는 몇 주 몇 달을 함께해요. 간호사가 치료 일정 · 부작용 · 감염 예방을 하나하나 기록하고, 아이와 가족이 지치지 않도록 일상의 리듬을 같이 만들어요.",
+  ["항암제 투여 전후 부작용을 꼼꼼히 확인해요", "감염 예방을 위해 병실 청결 · 면회 · 음식 관리를 도와요", "치료 중 학교 · 놀이를 이어 갈 수 있게 병원학교와 연결해요"],
+  "오늘 하루 잘 버틴 것만으로 충분해요. 내일도 같이 해요.", "면회객은 손 씻기와 마스크가 필요해요. 병동 입구에서 안내해 드려요."),
+ ("N-07", "마음건강센터", "본관 3층", "평일 9:00–17:00", "말로 다 못 하는 마음을 먼저 알아채는 간호사",
+  "첫 상담 전 아이가 편하게 앉을 수 있도록 놀이방에서 먼저 시간을 보내요. 간호사는 아이 이야기를 그림 · 놀이로 듣고, 보호자에게는 집에서 해 볼 수 있는 일을 알려 드려요.",
+  ["초진 면담: 아이와 보호자의 이야기를 따로 또 같이 들어요", "심리 검사와 놀이 치료가 편안하게 이어지게 도와요", "학교 · 가정 연계: 선생님께 전달할 안내문을 함께 정리해요"],
+  "괜찮지 않아도 괜찮아요. 여기서는 천천히 말해도 돼요.", "첫 방문은 아이가 좋아하는 물건을 하나 가져오면 좋아요."),
+ ("N-08", "놀이방 · 병원학교", "본관 6층", "평일 10:00–17:00", "입원해도 아이는 계속 아이로 있게 돕는 간호사",
+  "놀이 전문 선생님과 함께 아이가 병실 밖에서도 웃을 수 있는 시간을 만들어요. 간호사는 아이의 컨디션에 맞춰 활동 시간과 강도를 조절해요.",
+  ["컨디션에 맞춰 놀이 · 수업 참여 시간을 조절해요", "수액을 달고도 안전하게 움직일 수 있도록 이동을 도와요", "학교 선생님과 수업 자료 · 출결을 이어 줘요"],
+  "오늘은 그림 그릴 힘이 있어 보여요. 같이 가 볼까요?", "입원 중에도 학교 수업을 이어 갈 수 있어요. 병동 간호사에게 말씀하세요."),
+]
+NURSES = [
+ ("P-01", "강은채", "Kang Eunchae", "간호부장", "소아응급 · 소아중환자", "간호사 22년 · 소아전문간호사", "병원에서 가장 오래 머무는 사람은 간호사예요. 아이가 이름으로 불리는 병원을 만들고 싶어요."),
+ ("P-02", "서지안", "Seo Jian", "수간호사 · 소아응급실", "소아응급", "간호사 14년 · 소아응급전문간호사", "급한 순간일수록 아이 눈을 보고 천천히 말하려고 해요."),
+ ("P-03", "백다온", "Baek Daon", "책임간호사 · 신생아집중치료실", "신생아", "간호사 11년 · 신생아집중치료 인증", "아기가 처음 부모님 품에 안기는 날, 저도 같이 울어요."),
+ ("P-04", "한소율", "Han Soyul", "수간호사 · 소아병동", "소아병동", "간호사 13년 · 소아간호 교육 담당", "병실이 '또 하나의 집'처럼 느껴지게 만드는 게 제 일이에요."),
+ ("P-05", "장도윤", "Jang Doyun", "책임간호사 · 소아혈액종양병동", "소아혈액종양", "간호사 10년 · 항암화학요법 인증", "긴 치료 끝에 퇴원하는 날 병동 모두가 박수를 쳐요. 그 순간을 위해 일해요."),
+ ("P-06", "임세아", "Im Sea", "전담간호사 · 마음건강센터", "정신건강", "간호사 9년 · 정신건강간호사", "마음이 아픈 아이에게 필요한 건 먼저 들어 주는 어른이에요."),
+]
+NURSE_CSS = """<style>
+.cn{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:none}
+.cn::-webkit-scrollbar{display:none}
+.cn-card{flex:0 0 min(400px,86vw);scroll-snap-align:start;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.cn-card .ph{height:240px;border-radius:0;position:relative}
+
+.cn-b{padding:22px 24px 26px;display:grid;gap:14px}
+.cn-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--faint);letter-spacing:.06em}
+.cn-fl{background:var(--brand-soft);color:var(--brand);border-radius:99px;padding:4px 11px;letter-spacing:0;font-size:12px}
+.cn-card h3{font-size:22px;font-weight:700;letter-spacing:-.03em}
+.cn-lead{font-size:15px;font-weight:600;color:var(--ink)}
+.cn-p{font-size:14px;color:var(--sub)}
+.cn-card ul{display:grid;gap:7px;font-size:14px;list-style:none;padding:0}
+.cn-card li{padding-left:18px;position:relative}
+.cn-card li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--brand-key)}
+.cn-q{background:var(--brand-soft);border-radius:14px;padding:14px 16px;font-size:14px;font-weight:600;color:var(--brand)}
+.cn-q small{display:block;font-size:11px;font-weight:700;opacity:.7;margin-bottom:4px}
+.cn-tip{font-size:13px;color:var(--sub)}
+.cn-tip b{color:var(--ink)}
+.cn-nav{display:flex;gap:8px;align-items:center}
+.cn-nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.cn-nav span{font-size:13px;color:var(--sub);min-width:54px;text-align:center}
+.nurse{display:flex;gap:16px;align-items:flex-start}
+.nurse .mono.sm{flex:0 0 64px;width:64px;height:64px}
+.nurse b{font-size:18px}
+.nurse small{display:block;color:var(--sub);font-size:13px;margin-top:2px}
+.nurse p{font-size:14px;margin-top:8px}
+.xdl{display:grid;gap:10px;margin:2px 0}
+.xdl dt{font-size:12px;font-weight:700;color:var(--brand)}
+.xdl dd{font-size:14px;color:var(--ink);margin:2px 0 0}
+</style>"""
+cards = ""
+for i, (sl, nm, fl, hr, lead, p, ul, q, tip) in enumerate(NURSE_PLACES, 1):
+    lis = "".join(f"<li>{x}</li>" for x in ul)
+    cards += (f'<article class="cn-card"><div class="ph" data-slot="{sl}"></div><div class="cn-b">'
+              f'<div class="cn-top"><span>{i:02d} / {len(NURSE_PLACES):02d}</span><span class="cn-fl">{fl}</span></div>'
+              f'<h3>{nm}</h3><p class="cn-lead">{lead}</p><p class="cn-p">{p}</p>'
+              f'<div><small style="font-weight:700;color:var(--faint)">이런 일을 해요</small><ul style="margin-top:8px">{lis}</ul></div>'
+              f'<div class="cn-q"><small>간호사 한마디</small>“{q}”</div>'
+              f'<p class="cn-tip"><b>운영</b> {hr}<br><b>보호자께</b> {tip}</p></div></article>')
+nurse_cards = "".join(
+    f'<div class="card nurse"><span class="mono sm" aria-hidden="true" data-slot="{sl}">{ini(en)}</span><div><b>{nm} {role.split(" · ")[0]}</b><small>{role} · {care}</small><small>{career}</small><p>“{say}”</p></div></div>'
+    for sl, nm, en, role, care, career, say in NURSES)
+promise = [("이름으로 불러요", "처음 만나는 순간부터 아이를 이름으로 부르고, 눈높이로 앉아 말해요. 낯선 병원이 조금이라도 덜 무섭도록, 간호사가 먼저 다가가요."),
+           ("먼저 설명해요", "주사 · 검사 · 약 모두 하기 전에 아이 나이에 맞는 말과 그림으로 설명해요. 보호자께도 지금 왜 하는지를 짧게 풀어서 알려 드려요."),
+           ("아픔을 숫자로 물어요", "아이가 아프다는 말을 못 하더라도 얼굴 그림 척도와 행동 관찰로 통증을 살펴요. 약은 필요한 만큼만, 제때 드려요."),
+           ("보호자도 돌봐요", "아이 곁을 지키는 보호자도 지쳐요. 식사 · 쉴 곳 · 교육 · 심리 지원까지 간호사가 챙기고, 필요하면 사회복지팀과 연결해요.")]
+svc = [("입원 첫날 면담", "알레르기 · 복용약 · 아이가 좋아하는 것과 무서워하는 것을 함께 정리해 병동 전체가 공유해요. 낯선 병실에서도 아이가 편한 자세로 잠들 수 있게 침구와 조명을 맞춰요."),
+       ("통증 관리", "나이에 맞는 통증 척도를 쓰고, 약과 비약물 방법(안아 주기 · 호흡 · 놀이)을 함께 써요. 수술 후에는 4시간 간격으로 통증을 다시 확인해요."),
+       ("놀이 간호", "주사나 검사 전에 인형으로 먼저 해 보는 시간을 가져요. 아이가 스스로 선택할 수 있는 작은 순서(팔 · 손가락 고르기)를 만들어 줘요."),
+       ("보호자 교육", "약 먹이기 · 체온 재기 · 상처 소독 · 흡입기 사용법을 아이 앞에서 한 번, 보호자께 따로 또 한 번 천천히 알려 드려요."),
+       ("퇴원 교육", "퇴원 전날부터 약 · 식사 · 학교 복귀 시기 · 응급 상황 기준을 글로 정리해 드리고, 일주일 안에 간호사가 안부 전화를 드려요."),
+       ("야간 라운딩", "밤에도 간호사가 병실을 돌며 호흡 · 체온 · 수액 속도를 확인해요. 깊이 잠든 아이를 깨우지 않게 불을 켜지 않고 확인할 때가 많아요.")]
+flow = [("07:00 아침 확인", "체온 · 맥박 · 호흡을 재고, 밤사이 잠을 어떻게 잤는지 묻고 기록해요."), ("09:00 약과 치료", "처방된 약과 수액을 확인하고 투여해요. 아이가 거부하면 먼저 이유를 물어봐요."),
+        ("12:00 점심과 놀이", "식사를 돕고 컨디션이 좋으면 놀이방 · 병원학교로 안내해요."), ("15:00 보호자 면담", "의료진 회진 내용을 다시 풀어서 설명하고 궁금한 점을 받아요."),
+        ("19:00 저녁 인계", "낮 근무 간호사와 밤 근무 간호사가 병실에서 아이 앞에서 직접 인계해요."), ("22:00 밤 라운딩", "불을 켜지 않고 호흡과 수액을 확인하고, 필요하면 아이 곁에 잠시 머물러요.")]
+nbody = f"""
+<section class="blk">
+  <div class="grid2" style="align-items:center">
+    <div>
+      <span class="no">① 간호부 소개</span>
+      <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">아이 곁에서 가장 오래 머무는 사람들</h2>
+      <p style="margin-top:12px;color:var(--sub)">새봄대학교병원 간호부는 신생아부터 청소년까지, 응급실에서 병동 · 외래 · 수술실 · 마음건강센터 곳곳에서 아이와 보호자를 만나요. 소아 전문 교육을 받은 간호사가 아이의 하루를 같이 보내요.</p>
+      <p style="margin-top:10px;color:var(--sub)">의사는 진단하고 치료를 정하지만, 아이의 하루를 함께 보내는 건 간호사예요. 그래서 우리는 간호를 “아이가 무섭지 않게 병원을 지나가도록 돕는 일”이라고 정의해요.</p>
+      <div class="btns" style="margin-top:24px"><a class="btn pri" href="#places">장소별 간호 보기</a><a class="btn" href="#nurses">간호사 소개</a><a class="btn" href="careers.html">간호사 채용</a></div>
+    </div>
+    <div class="ph" data-slot="N-00" style="height:320px;border-radius:var(--r)"></div>
+  </div>
+</section>
+{blk("② 간호 약속", "간호사가 지키는 네 가지 약속", '<div class="grid2">' + "".join(card(t, d, small=f"약속 {i}") for i, (t, d) in enumerate(promise, 1)) + '</div>', "어느 장소에서든 똑같이 지켜요.")}
+<section class="blk" id="places"><div class="blk-h"><div><span class="no">③ 장소별 간호</span><h2>간호사가 있는 곳, 한 장씩 넘겨 보세요</h2><p>카드를 옆으로 밀어 8곳을 차례로 만나 보세요. 누가 어떤 일을 하는지, 보호자가 알아 두면 좋은 점까지 담았어요.</p></div><div class="cn-nav"><button type="button" id="cnPrev" aria-label="이전">‹</button><span id="cnCnt">1 / {len(NURSE_PLACES)}</span><button type="button" id="cnNext" aria-label="다음">›</button></div></div><div class="cn" id="cn">{cards}</div></section>
+<section class="blk" id="nurses"><div class="blk-h"><div><span class="no">④ 간호사 소개</span><h2>이 병원의 간호사들</h2><p>아이와 보호자가 가장 자주 만나는 얼굴이에요.</p></div></div><div class="grid2">{nurse_cards}</div></section>
+{blk("⑤ 간호 서비스", "간호사가 해 주는 일", '<div class="grid3">' + "".join(card(t, d) for t, d in svc) + '</div>', "입원과 외래에서 모두 받을 수 있어요.")}
+{blk("⑥ 병동의 하루", "소아병동의 하루는 이렇게 흘러가요", '<div class="grid3">' + "".join(card(t, d) for t, d in flow) + '</div>', "시간은 병동 사정에 따라 조금씩 달라질 수 있어요.")}
+<section class="blk"><div class="blk-h"><div><span class="no">⑦ 함께 일해요</span><h2>간호부 문의와 채용</h2></div></div><div class="grid2"><a class="card" href="careers.html"><b>소아 전문 간호사를 찾아요</b><p style="font-size:14px;color:var(--sub);margin-top:6px">신규 간호사 교육 프로그램과 소아 전문간호사 과정 지원 제도를 안내해요.</p></a><a class="card" href="tel:15000000"><b>간호부 대표 문의 1500-0000</b><p style="font-size:14px;color:var(--sub);margin-top:6px">병동 · 면회 · 입원 준비에 대한 문의는 대표전화에서 간호부로 연결해 드려요.</p></a></div></section>
+"""
+njs = """<script>(function(){var c=document.getElementById('cn');if(!c)return;var cards=c.children,n=cards.length,cnt=document.getElementById('cnCnt');function w(){return cards[0].getBoundingClientRect().width+18}
+function upd(){var i=Math.round(c.scrollLeft/w());cnt.textContent=(Math.min(i,n-1)+1)+' / '+n}
+c.addEventListener('scroll',upd);document.getElementById('cnPrev').onclick=function(){c.scrollBy({left:-w(),behavior:'smooth'})};document.getElementById('cnNext').onclick=function(){c.scrollBy({left:w(),behavior:'smooth'})}})();</script>"""
+make("dept-nursing.html", "간호부", "진료과·센터", ["진료과·센터", "간호부"], "Nursing", "간호부",
+     "아이가 병원에서 가장 먼저 만나고 가장 오래 곁에 있는 사람들이에요.", DEPT_LNB, "간호부", nbody, script=njs, extra_css=NURSE_CSS)

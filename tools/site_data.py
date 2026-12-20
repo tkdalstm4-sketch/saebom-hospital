@@ -5,13 +5,13 @@ GNB = [("진료 안내", "first-visit.html"), ("진료과·센터", "dept.html")
 CARE_LNB = [("진료예약", "reserve.html"), ("처음 오셨나요", "first-visit.html"), ("진료시간표", "schedule.html"),
             ("소아응급실", "er.html"), ("입원 · 퇴원", "admission.html"), ("진료비 · 서류", "fees.html"), ("오시는 길", "directions.html")]
 DEPT_LNB = [("소아내과", "dept-med.html"), ("소아외과", "dept-surg.html"), ("소아청소년과", "dept-ped.html"), ("소아청소년정신과", "dept.html"),
-            ("진료지원", "dept-support.html"), ("전문센터", "centers.html"), ("질환·증상으로 찾기", "diseases.html")]
+            ("간호부", "dept-nursing.html"), ("전문센터", "centers.html"), ("질환·증상으로 찾기", "diseases.html")]
 DOC_LNB = [("의료진 찾기", "doctor-find.html"), ("진료과별 의료진", "doctor-dept.html"), ("진료시간표", "schedule.html"), ("칭찬합니다", "praise.html")]
 GUARD_LNB = [("처음 오셨나요", "first-visit.html"), ("진료 준비 가이드", "prepare.html"), ("입원 생활", "stay.html"),
              ("편의시설", "facilities.html"), ("보호자 지원", "support.html"), ("자주 묻는 질문", "faq.html")]
 
 # 분류: ped 소아청소년과(내과계) / surg 소아외과계 / mind 정신건강 / sup 진료지원
-GROUPS = [("med", "소아내과"), ("surg", "소아외과"), ("ped", "소아청소년과"), ("mind", "소아청소년정신과"), ("sup", "진료지원")]
+GROUPS = [("med", "소아내과"), ("surg", "소아외과"), ("ped", "소아청소년과"), ("mind", "소아청소년정신과")]
 
 # file, 이름, 영문, 분과, 분류, 직함, 센터, 한마디, 진료 질환, 진료 요일, 학력, 경력, 사진
 DOCTORS = [
