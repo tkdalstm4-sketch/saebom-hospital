@@ -590,3 +590,76 @@ chart_body = f"""
 """
 make("mychart.html", "내 아이 차트", "진료 안내", ["진료 안내", "내 아이 차트"], "My Child's Chart", "내 아이 차트",
      "진료 기록과 예약을 보호자가 한곳에서 확인해요.", CARE_LNB, "", chart_body)
+
+
+# ------------------------------------------------------------------ 진료과 소개 (소아청소년정신과 dept.html과 같은 틀)
+def dept_page(fname, title, en, grp, headline, desc, chips, subs, centers_, prep, news, loc, loc_note, lnb_on):
+    n = [0]
+    def no(t):
+        n[0] += 1
+        return f'{"①②③④⑤⑥⑦⑧⑨"[n[0]-1]} {t}'
+    docs = [d for d in DOCTORS if d[4] == grp]
+    chip_html = "".join(f'<a href="diseases.html">{c}</a>' for c in chips)
+    out = f"""
+<section class="blk">
+  <div class="grid2" style="align-items:center">
+    <div>
+      <span class="no">{no("과 소개")}</span>
+      <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">{headline}</h2>
+      <p style="margin-top:12px;color:var(--sub)">{desc}</p>
+      <div class="btns" style="margin-top:24px"><a class="btn pri" href="reserve.html">진료예약</a><a class="btn" href="#docs">의료진 보기</a><a class="btn" href="#sched">진료시간표</a></div>
+    </div>
+    <div class="ph" style="height:300px;border-radius:var(--r)"></div>
+  </div>
+</section>
+<section class="blk">
+  <div class="blk-h"><div><span class="no">{no("주요 질환")}</span><h2>이런 아이가 와요</h2><p>누르면 질환 설명과 이 질환을 보는 의료진으로 이어져요.</p></div></div>
+  <div class="chips">{chip_html}</div>
+</section>
+"""
+    if subs:
+        out += f'<section class="blk"><div class="blk-h"><div><span class="no">{no("세부 분과")}</span><h2>세부 분과</h2></div></div>{dept_list(subs)}</section>'
+    if docs:
+        cards = "".join(doc_card(d) for d in docs)
+        out += f'<section class="blk" id="docs"><div class="blk-h"><div><span class="no">{no("의료진")}</span><h2>{title} 의료진</h2></div><a class="more" href="doctor-find.html?dept={grp}">전체 보기 →</a></div><div class="grid3">{cards}</div></section>'
+        rows = ""
+        for d in docs:
+            for k, ap in enumerate(("오전", "오후")):
+                cells = "".join('<td><i class="o"></i></td>' if f"{day} {ap}" in d[9] else '<td class="x">–</td>' for day in SCHED_COLS)
+                first = f'<td class="d" rowspan="2">{d[1]} {d[5].split(" ")[0]}</td>' if k == 0 else ""
+                rows += f"<tr>{first}<td>{ap}</td>{cells}</tr>"
+        tbl = f'<thead><tr><th>의료진</th><th></th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead><tbody>{rows}</tbody>'
+    else:
+        out += f'<section class="blk" id="docs"><div class="blk-h"><div><span class="no">{no("의료진")}</span><h2>{title} 의료진</h2></div><a class="more" href="doctor-find.html">의료진 찾기 →</a></div><div class="card"><b>담당 의료진은 진료 상담 때 안내해 드려요</b><p style="font-size:14px;color:var(--sub);margin-top:6px">예약 전에 대표전화 1500-0000으로 문의하시면 상담 간호사가 맞는 교수를 연결해 드려요.</p><div class="btns" style="margin-top:14px"><a class="btn pri" href="reserve.html#consult">첫방문 상담 신청</a><a class="btn" href="doctor-find.html">의료진 찾기</a></div></div></section>'
+        tbl = '<thead><tr><th>구분</th><th>시간</th></tr></thead><tbody><tr><td class="d">평일</td><td style="text-align:left">오전 8시 30분 ~ 오후 5시 30분 (점심 12:30 ~ 1:30)</td></tr><tr><td class="d">토요일</td><td style="text-align:left">오전 8시 30분 ~ 낮 12시 30분</td></tr><tr><td class="d">일 · 공휴일</td><td style="text-align:left">외래 휴진 · 소아응급실은 24시간</td></tr></tbody>'
+    out += f'<section class="blk" id="sched"><div class="blk-h"><div><span class="no">{no("진료시간표")}</span><h2>이번 주 진료시간표</h2><p>휴진은 공지로 알려 드려요.</p></div><a class="more" href="schedule.html">전체 시간표 →</a></div><div class="sched-wrap"><table class="sched">{tbl}</table></div></section>'
+    cc = "".join(f'<a class="card" href="{h}"><b>{t}</b><p style="font-size:14px;color:var(--sub);margin-top:6px">{d}</p></a>' for t, d, h in centers_)
+    out += f'<section class="blk"><div class="blk-h"><div><span class="no">{no("함께 보는 곳")}</span><h2>함께 진료하는 센터</h2></div></div><div class="grid3">{cc}</div></section>'
+    pp = "".join(f'<a class="card" href="prepare.html"><b>{t}</b><p style="font-size:14px;color:var(--sub);margin-top:6px">{d}</p></a>' for t, d in prep)
+    out += f'<section class="blk"><div class="blk-h"><div><span class="no">{no("진료 준비")}</span><h2>처음 오기 전에 같이 봐요</h2></div></div><div class="grid2">{pp}</div></section>'
+    nn = "".join(f'<a class="card" href="{h}"><small style="color:var(--sub)">{s}</small><p style="margin-top:6px;font-weight:700">{t}</p></a>' for s, t, h in news)
+    out += f'<section class="blk"><div class="blk-h"><div><span class="no">{no("연구 · 소식")}</span><h2>{title} 소식</h2></div><a class="more" href="news.html">더 보기 →</a></div><div class="grid3">{nn}</div></section>'
+    out += f'<section class="blk"><div class="blk-h"><div><span class="no">{no("위치")}</span><h2>찾아오는 길</h2></div></div><div class="grid2" style="align-items:center"><div class="ph" style="height:240px;border-radius:var(--r)"></div><div><p style="font-size:18px;font-weight:700">{loc}</p><p style="margin-top:6px;color:var(--sub)">{loc_note}</p></div></div></section>'
+    make(fname, title, "진료과·센터", ["진료과·센터", title], en, title, headline, DEPT_LNB, lnb_on, out)
+
+dept_page("dept-ped.html", "소아청소년과", "Pediatrics", "ped", "아이의 몸을 열 개 분과로 나눠 깊게 봅니다",
+          "신생아부터 만 18세까지, 심장 · 신경 · 호흡기 · 소화기 · 성장 · 신장 · 혈액 · 감염을 분과별 교수가 함께 진료해요. 소아응급의료센터와 신생아집중치료센터도 이어져 있어요.",
+          ["열성경련", "발달 지연", "선천성 심장병", "천식", "아토피", "복통 · 변비", "저신장", "요로감염", "빈혈", "예방접종"], ped,
+          [("소아심장센터", "선천성 심장병 진단부터 수술까지", "centers.html#heart"), ("발달센터", "말 · 움직임 · 배움이 느린 아이", "centers.html#dev"), ("소아응급의료센터", "365일 24시간, 아이만을 위한 응급실", "centers.html#er")],
+          [("첫 외래 받는 날", "보호자용 · 무엇을 가져오고 무엇을 묻는지"), ("검사 받는 날", "채혈 · 초음파 · 심전도, 아이와 함께 읽기")],
+          [("연구", "소아 유전체 진단 시간 줄이기 연구", "research.html"), ("보호자 교실", "1월 보호자 교실 — 응급처치 실습", "education.html"), ("공지", "연말연시 외래 진료 일정 변경 안내", "news.html")],
+          "본관 2층 소아청소년과 외래", "접수 후 대기실에서 아이 이름으로 불러 드려요.", "소아청소년과")
+dept_page("dept-surg.html", "소아외과계", "Pediatric Surgery", "surg", "수술이 필요한 아이도 짧게 입원하고 빨리 집으로",
+          "소아외과 · 정형외과 · 비뇨의학과 · 신경외과 · 이비인후과 · 안과가 함께해요. 대부분의 수술은 당일수술센터에서 짧게 입원하고, 마취는 소아마취 전문 교수가 맡아요.",
+          ["탈장", "충수염", "골절", "척추 측만증", "야뇨증", "중이염", "코골이", "사시", "두부 외상"], surg,
+          [("소아외과 · 당일수술센터", "짧게 입원하고 빨리 집으로", "centers.html#day"), ("소아응급의료센터", "다친 날 가장 먼저 만나는 곳", "centers.html#er"), ("병원학교", "입원 중 학습과 학교 연계", "school.html")],
+          [("수술 받는 날", "금식 · 마취 · 회복실, 아이와 함께 읽기"), ("입원 전 준비", "준비물과 입원 수속 순서")],
+          [("공지", "연말연시 외래 진료 일정 변경 안내", "news.html"), ("보호자 칼럼", "수술 전날 밤 아이에게 해 줄 말", "column.html"), ("영상", "수술 받는 날 미리 보기", "videos.html")],
+          "본관 4층 소아외과계 외래 · 당일수술센터", "수술 일정은 외래에서 교수와 정해요.", "소아외과계")
+dept_page("dept-support.html", "진료지원과", "Clinical Support", "sup", "진료가 잘 이어지도록 뒤에서 돕습니다",
+          "영상의학 · 마취통증 · 재활 · 진단검증 · 약제 · 영양 · 의료사회복지처럼, 아이가 검사와 치료를 편안하게 받도록 돕는 팀이에요.",
+          ["소아 초음파", "소아 MRI", "소아 마취", "재활 치료", "영양 상담", "진료비 상담"], sup,
+          [("전문센터", "분야마다 전문 센터가 함께 진료해요", "centers.html"), ("보호자 지원", "진료비 · 돌봄 · 학교 상담", "support.html"), ("병원학교", "입원 중 학습과 학교 연계", "school.html")],
+          [("검사 받는 날", "초음파 · CT · MRI, 아이와 함께 읽기"), ("진료비 · 서류", "진료비 지원과 서류 발급")],
+          [("공지", "연말연시 외래 진료 일정 변경 안내", "news.html"), ("보호자 교실", "1월 보호자 교실 — 응급처치 실습", "education.html"), ("연구", "소아 유전체 진단 시간 줄이기 연구", "research.html")],
+          "본관 2층 검사실 · 영상의학과", "검사 안내는 예약 문자와 접수 창구에서도 알려 드려요.", "진료지원과")
