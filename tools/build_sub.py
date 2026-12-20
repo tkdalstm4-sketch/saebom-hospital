@@ -1,3 +1,4 @@
+# (안내) 이 스크립트는 더 이상 쓰지 않아요. 사이트가 이 틀을 벗어나 직접 고쳐졌어요. 새 페이지는 tools/build_more.py, 메뉴는 tools/build_menu.py를 써요.
 # 하위 페이지 생성 스크립트 (빌드 없이 배포하기 위해, 결과 HTML을 저장소에 같이 올려요)
 # 실행: python3 tools/build_sub.py
 import os

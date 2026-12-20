@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://saebom-hospital.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<title>진료예약 | 새봄대학교병원</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Marcellus&display=swap">
+<link rel="stylesheet" href="css/sub.css">
+<script src="js/menu.js" defer></script>
+
+</head>
+<body>
+<div class="util"><div class="wrap">
+  <div class="util-l"><span>대표전화 <b>1500-0000</b></span><a class="er-btn" href="er.html">소아응급 24시</a><a href="referral.html">진료협력(의료인)</a></div>
+  <div class="util-r"><a href="mychart.html">내 아이 차트</a><button type="button" class="fs-btn" aria-label="글자 크기 키우기">글자 크기 +</button></div>
+</div></div>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html"><img src="images/brand/saebom-hospital_horizontal_ko_color.svg" alt="새봄대학교병원" width="141" height="30"></a>
+  <nav class="gnb" aria-label="주요 메뉴"><a href="first-visit.html" class="on">진료 안내</a><a href="dept.html">진료과·센터</a><a href="doctor-find.html">의료진</a><a href="prepare.html">보호자 안내</a><a href="tour.html">아이와 함께</a><a href="diseases.html">건강정보</a><a href="greeting.html">새봄 소개</a></nav>
+  <div class="nav-r">
+    <a class="pill" href="dept.html">마음건강센터</a>
+    <a class="ico s" href="#" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+    <a class="ico" href="#" aria-label="전체 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
+  </div>
+</div></header>
+<div class="sub-top"><div class="wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><a href="first-visit.html">진료 안내</a><span>진료예약</span></nav>
+  <div class="en">Reservation</div>
+  <h1>진료예약</h1>
+  <p class="lead">전화, 온라인, 방문으로 예약해요.</p>
+  <nav class="lnb" aria-label="하위 메뉴"><a href="reserve.html" class="on">진료예약</a><a href="first-visit.html">처음 오셨나요</a><a href="schedule.html">진료시간표</a><a href="er.html">소아응급실</a><a href="admission.html">입원 · 퇴원</a><a href="fees.html">진료비 · 서류</a><a href="directions.html">오시는 길</a></nav>
+</div></div>
+<main class="page"><div class="wrap">
+<section class="blk">
+  <div class="blk-h"><div><span class="no">예약 방법</span><h2>예약은 세 가지 방법이 있어요</h2></div></div>
+  <div class="grid3">
+    <a class="card" href="tel:15000000"><small style="color:var(--sub)">대표전화</small><b style="display:block;margin-top:4px">전화 예약</b><p style="font-size:14px;color:var(--sub);margin-top:6px">평일 오전 8시 30분 ~ 오후 5시 30분 · 상담 간호사가 받아요.</p></a>
+    <a class="card" href="#form"><small style="color:var(--sub)">홈페이지</small><b style="display:block;margin-top:4px">온라인 예약</b><p style="font-size:14px;color:var(--sub);margin-top:6px">아래 신청서를 보내면 상담 간호사가 전화로 일정을 확정해 드려요.</p></a>
+    <a class="card" href="directions.html"><small style="color:var(--sub)">방문</small><b style="display:block;margin-top:4px">방문 예약</b><p style="font-size:14px;color:var(--sub);margin-top:6px">본관 1층 원무창구에서 다음 진료를 바로 예약할 수 있어요.</p></a>
+  </div>
+</section>
+<section class="blk" id="form"><span id="consult"></span>
+  <div class="blk-h"><div><span class="no">온라인 예약 신청</span><h2>예약 신청서</h2><p>신청 후 영업일 1일 안에 상담 간호사가 연락드려요. 응급 상황이면 신청하지 말고 바로 119나 소아응급실로 와 주세요.</p></div></div>
+  <form id="rf" class="fform">
+    <label>진료 유형<select id="rtype" required><option>일반 진료</option><option>첫방문 상담</option><option>재진 · 검사 예약</option></select></label>
+    <label>진료과<select required><option>소아청소년정신과</option><option>소아심장</option><option>소아신경 · 발달</option><option>소아응급</option><option>소아신경 · 수면</option><option>소아외과</option><option>신생아</option><option>소아소화기 · 영양</option><option>소아호흡기 · 알레르기</option><option>소아내분비 · 성장</option><option>소아신장</option><option>소아혈액종양</option><option>소아감염</option><option>소아정형외과</option><option>소아비뇨의학과</option><option>소아신경외과</option><option>소아이비인후과</option><option>소아안과</option><option>소아영상의학</option><option>소아마취통증</option><option>소아재활의학</option></select></label>
+    <label>의료진<select id="rdoc"><option value="">의료진을 정하지 않았어요</option><option>이서하 교수</option><option>윤서준 교수</option><option>오세린 교수</option><option>정민혁 부교수</option><option>한지우 부교수</option><option>김도현 교수</option><option>박하윤 부교수</option><option>최재원 교수</option><option>강예린 교수</option><option>문태양 부교수</option><option>배소율 교수</option><option>신하람 조교수</option><option>류지안 부교수</option><option>조현우 교수</option><option>장민서 조교수</option><option>홍지호 부교수</option><option>안도윤 조교수</option><option>권나윤 교수</option><option>전해인 부교수</option><option>유시온 조교수</option><option>서아린 부교수</option><option>노승우 교수</option><option>하은채 조교수</option></select></label>
+    <label>희망 날짜<input type="date" required></label>
+    <label>아이 이름<input type="text" placeholder="이름" required></label>
+    <label>아이 나이<input type="text" placeholder="예: 만 5세" required></label>
+    <label>보호자 연락처<input type="tel" placeholder="010-0000-0000" required></label>
+    <label class="full">진료받고 싶은 이유<textarea rows="3" placeholder="아이의 증상이나 걱정을 적어 주세요"></textarea></label>
+    <label class="full chk"><input type="checkbox" required> 예약 상담을 위한 개인정보 수집 · 이용에 동의해요. (<a href="privacy.html" style="text-decoration:underline">내용 보기</a>)</label>
+    <div class="full"><button class="btn pri" type="submit">예약 신청하기</button></div>
+  </form>
+  <div id="rok" hidden class="card" style="text-align:center;padding:48px 24px">
+    <h3 style="font-size:24px;font-weight:800">신청이 접수됐어요</h3>
+    <p style="margin-top:10px;color:var(--sub)">영업일 1일 안에 상담 간호사가 적어 주신 번호로 전화드릴게요.<br>급한 일이면 대표전화 1500-0000으로 바로 연락해 주세요.</p>
+    <div class="btns" style="justify-content:center;margin-top:22px"><button class="btn" id="rback" type="button">다시 작성하기</button><a class="btn pri" href="first-visit.html">처음 오셨나요 보기</a></div>
+  </div>
+</section>
+<section class="blk">
+  <div class="blk-h"><div><span class="no">예약 전에 알아 두세요</span><h2>자주 묻는 예약 질문</h2></div></div>
+  <div class="acc"><details><summary>예약 없이 가도 되나요?</summary><p>외래는 예약하고 오시는 걸 권해요. 열이 심하거나 다친 경우처럼 급할 때는 예약 없이 소아응급실로 오세요.</p></details><details><summary>예약을 바꾸거나 취소하고 싶어요.</summary><p>진료 하루 전까지 대표전화로 알려 주시면 바꿀 수 있어요. 다음 날 예약은 오전 중에 알려 주세요.</p></details><details><summary>첫 방문인데 어느 과로 예약해야 할지 모르겠어요.</summary><p>‘첫방문 상담’을 골라 주세요. 상담 간호사가 아이 증상을 듣고 맞는 진료과를 안내해 드려요.</p></details><details><summary>다른 병원 진료의뢰서가 꼭 필요한가요?</summary><p>필수는 아니에요. 다만 검사 결과나 처방 기록을 가져오시면 진료가 훨씬 빨라져요.</p></details></div>
+</section>
+</div></main>
+<footer><div class="wrap">
+  <div class="f-top">
+    <div><img class="f-logo" src="images/brand/saebom-hospital_horizontal_ko_white.svg" alt="새봄대학교병원" width="141" height="30">새봄대학교 · 온마루 의료재단 · 온마루 그룹<br>세종특별자치시 새봄대학로 18</div>
+    <div class="f-call">대표전화<strong>1500-0000</strong><span class="er-line">소아응급실 24시간 044-000-0119</span></div>
+  </div>
+  <div class="f-links"><a href="privacy.html">개인정보 처리방침</a><a href="rights.html">환자 권리와 의무</a><a href="accessibility.html">웹 접근성</a><a href="referral.html">진료협력</a><a href="careers.html">채용</a><a href="give.html">후원</a></div>
+  <div class="f-group"><span>함께하는 곳</span><a class="slot logo-slot" href="group.html"><img src="images/brand/onmaru-group_horizontal_ko_white.svg" alt="온마루 그룹" height="18"></a><a class="slot" href="structure.html">새봄대학교</a><a class="slot" href="structure.html">온마루 의료재단</a></div>
+</div></footer>
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="first-visit.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>예약</a><a href="doctor-find.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.9-4 3.9-6 7.5-6s6.6 2 7.5 6"/></svg></i>의료진</a><a class="er-t" href="er.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>응급</a><a href="mychart.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.6-8 10.6z"/></svg></i>내 아이</a><a href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg></i>메뉴</a>
+</nav>
+
+<script>
+(function(){
+var f=document.getElementById('rf'),ok=document.getElementById('rok');
+var m=location.search.match(/doc=([^&]+)/);if(m){var s=document.getElementById('rdoc');try{s.value=decodeURIComponent(m[1])}catch(e){}}
+var h=location.hash==='#consult';if(h){document.getElementById('rtype').value='첫방문 상담'}
+f.addEventListener('submit',function(e){e.preventDefault();ok.hidden=false;f.hidden=true;ok.scrollIntoView({behavior:'smooth',block:'center'})});
+document.getElementById('rback').addEventListener('click',function(){ok.hidden=true;f.hidden=false;f.reset()});
+})();
+</script>
+</body>
+</html>

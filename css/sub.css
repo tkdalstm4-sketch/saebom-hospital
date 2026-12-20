@@ -252,3 +252,24 @@ a.slot:hover{color:#fff;border-color:#9aa0a6}
 .f-group .logo-slot img{display:block;height:18px;width:auto;opacity:.85}
 @media (max-width:900px){.logo img{height:30px}}
 .chip{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:1px 7px;vertical-align:2px}
+
+/* 양식 · 모노그램 · 필터 */
+.fform{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px;max-width:860px}
+.fform label{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--ink)}
+.fform .full{grid-column:1/-1}
+.fform input[type=text],.fform input[type=tel],.fform input[type=date],.fform select,.fform textarea{width:100%;font:inherit;font-weight:500;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff;color:var(--ink)}
+.fform textarea{resize:vertical}
+.fform input:focus,.fform select:focus,.fform textarea:focus{outline:2px solid var(--brand-key);border-color:var(--brand)}
+.fform .chk{display:flex;gap:10px;font-weight:500;color:var(--sub);align-items:center}
+.fform .chk input{width:20px;height:20px;accent-color:var(--brand)}
+.fform .btn.pri{background:var(--brand);border-color:var(--brand);min-width:200px}
+.mono{display:grid;place-items:center;background:linear-gradient(160deg,#EAF6F5,#cfe9e6);color:var(--brand);font-family:var(--serif);letter-spacing:.04em}
+.doc .doc-pic.mono{height:240px;font-size:64px}
+.doc-top-pic.mono.big{height:420px;font-size:96px;border-radius:var(--r)}
+.mono.sm{width:56px;height:56px;border-radius:50%;font-size:20px}
+.doc[hidden]{display:none}
+.sched tbody tr[hidden]{display:none}
+.chips.filt button{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-weight:600}
+.chips.filt button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (max-width:900px){.fform{grid-template-columns:1fr}.doc-top-pic.mono.big{height:340px}}
+.doc .doc-pic.mono,.doc-top-pic.mono{display:grid;place-items:center}

@@ -1,0 +1,83 @@
+/* 새봄대학교병원 메뉴 · 검색 · 글자 크기 (tools/build_menu.py가 만들어요. 메뉴는 tools/site_data.py에서 고쳐요) */
+(function(){
+var M=__M__;
+var S=__S__;
+var css="\
+.mm-drop{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line,#e5e7ea);box-shadow:0 10px 24px rgba(0,0,0,.06);display:none;font-family:\"Pretendard Variable\",Pretendard,-apple-system,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif}\
+.mm-drop.on{display:block}\
+.mm-drop .in{max-width:var(--max,1240px);margin:0 auto;padding:26px 32px 30px;display:flex;align-items:flex-start;gap:48px}\
+.mm-drop .ttl{font-size:18px;font-weight:700;letter-spacing:-.02em;min-width:150px;padding-top:2px;color:var(--ink,#1b1d1f)}\
+.mm-drop ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(150px,auto));gap:12px 36px}\
+.mm-drop a,.mm-full a{color:var(--ink,#1b1d1f);font-size:15px;font-weight:500;letter-spacing:-.01em;line-height:1.5}\
+.mm-drop a:hover,.mm-full a:hover{color:var(--brand,#2B7470);text-decoration:underline;text-underline-offset:4px}\
+.mm-full{position:fixed;inset:0;z-index:200;background:#fff;overflow:auto;display:none;font-family:\"Pretendard Variable\",Pretendard,-apple-system,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif}\
+.mm-full.on{display:block}\
+.mm-full .top{display:flex;justify-content:space-between;align-items:center;max-width:var(--max,1240px);margin:0 auto;padding:22px 32px}\
+.mm-full .top b{font-size:22px;font-weight:700}\
+.mm-full .x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line,#e5e7ea);background:#fff;font-size:22px;line-height:1;cursor:pointer}\
+.mm-full .grid{max-width:var(--max,1240px);margin:0 auto;padding:8px 32px 60px;display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px}\
+.mm-full section{padding:0!important;margin:0;background:none}.mm-full h3{font-size:17px;font-weight:700;padding-bottom:10px;margin-bottom:10px;border-bottom:2px solid var(--brand-key,#8FCFCB)}\
+.mm-full h3 a{font-size:17px;font-weight:700}\
+.mm-full ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}\
+.mm-search{position:fixed;inset:0;z-index:210;background:rgba(27,29,31,.45);display:none;align-items:flex-start;justify-content:center;padding-top:12vh;font-family:\"Pretendard Variable\",Pretendard,-apple-system,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif}\
+.mm-search.on{display:flex}\
+.mm-search .box{width:min(640px,92vw);background:#fff;border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.2)}\
+.mm-search input{width:100%;height:54px;border:1.5px solid var(--line,#e5e7ea);border-radius:14px;padding:0 18px;font:inherit;font-size:17px}\
+.mm-search input:focus{outline:2px solid var(--brand-key,#8FCFCB);border-color:var(--brand,#2B7470)}\
+.mm-search ul{list-style:none;margin:12px 0 0;padding:0;max-height:46vh;overflow:auto}\
+.mm-search li a{display:flex;justify-content:space-between;gap:12px;padding:12px 10px;border-radius:10px;font-size:16px;font-weight:600;color:var(--ink,#1b1d1f)}\
+.mm-search li a small{font-size:13px;font-weight:500;color:var(--sub,#6b7076)}\
+.mm-search li a:hover,.mm-search li a:focus{background:var(--brand-soft,#EAF6F5);outline:0}\
+.mm-search p{padding:14px 10px;color:var(--sub,#6b7076);font-size:15px}\
+.util .fs-btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}.util .fs-btn:hover{color:var(--ink,#1b1d1f)}\
+@media (max-width:900px){.mm-drop{display:none!important}.mm-full .grid{grid-template-columns:1fr 1fr;gap:28px 20px;padding:4px 20px 100px}.mm-full .top{padding:18px 20px}}\
+@media (max-width:560px){.mm-full .grid{grid-template-columns:1fr}}";
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+function li(c){return '<li><a href="'+c[1]+'">'+c[0]+'</a></li>';}
+var hd=document.querySelector('header'),gnb=document.querySelector('.gnb');
+if(hd&&gnb){
+  var dp=document.createElement('div');dp.className='mm-drop';dp.setAttribute('role','region');dp.setAttribute('aria-label','하위 메뉴');hd.appendChild(dp);
+  var t;function show(i){clearTimeout(t);var m=M[i];dp.innerHTML='<div class="in"><div class="ttl">'+m.t+'</div><ul>'+m.c.map(li).join('')+'</ul></div>';dp.classList.add('on');}
+  function hide(){t=setTimeout(function(){dp.classList.remove('on')},120);}
+  [].slice.call(gnb.querySelectorAll('a')).forEach(function(a){
+    var i=-1;M.forEach(function(m,k){if(m.t===a.textContent.trim())i=k});if(i<0)return;
+    a.setAttribute('aria-haspopup','true');
+    a.addEventListener('mouseenter',function(){show(i)});a.addEventListener('focus',function(){show(i)});
+  });
+  gnb.addEventListener('mouseleave',hide);dp.addEventListener('mouseenter',function(){clearTimeout(t)});dp.addEventListener('mouseleave',hide);
+  dp.addEventListener('focusout',function(e){if(!dp.contains(e.relatedTarget)&&!gnb.contains(e.relatedTarget))hide()});
+}
+var fm=document.createElement('div');fm.className='mm-full';fm.setAttribute('role','dialog');fm.setAttribute('aria-modal','true');fm.setAttribute('aria-label','전체 메뉴');
+fm.innerHTML='<div class="top"><b>전체 메뉴</b><button class="x" type="button" aria-label="전체 메뉴 닫기">×</button></div><div class="grid">'+
+  M.map(function(m){return '<section><h3><a href="'+m.h+'">'+m.t+'</a></h3><ul>'+m.c.map(li).join('')+'</ul></section>'}).join('')+'</div>';
+document.body.appendChild(fm);
+var last=null;
+function open(e){if(e)e.preventDefault();last=document.activeElement;fm.classList.add('on');document.body.style.overflow='hidden';fm.querySelector('.x').focus();}
+function close(){fm.classList.remove('on');document.body.style.overflow='';if(last&&last.focus)last.focus();}
+fm.querySelector('.x').addEventListener('click',close);
+[].slice.call(document.querySelectorAll('[aria-label="전체 메뉴"]')).forEach(function(b){if(b!==fm)b.addEventListener('click',open)});
+[].slice.call(document.querySelectorAll('.tabbar a')).forEach(function(a){if(a.textContent.trim()==='메뉴')a.addEventListener('click',open)});
+
+/* 검색 */
+var sr=document.createElement('div');sr.className='mm-search';sr.setAttribute('role','dialog');sr.setAttribute('aria-modal','true');sr.setAttribute('aria-label','홈페이지 검색');
+sr.innerHTML='<div class="box"><input type="search" placeholder="진료과, 의료진, 질환, 안내를 검색해 보세요" aria-label="검색어"><ul></ul></div>';
+document.body.appendChild(sr);
+var si=sr.querySelector('input'),sl=sr.querySelector('ul'),sLast=null;
+function find(v){v=v.trim().toLowerCase();if(!v)return S.slice(0,8);return S.filter(function(x){return (x[0]+' '+x[2]).toLowerCase().indexOf(v)>-1}).slice(0,12)}
+function draw(){var r=find(si.value);sl.innerHTML=r.length?r.map(function(x){return '<li><a href="'+x[1]+'">'+x[0]+'<small>'+(x[2]||'').split(' ')[0]+'</small></a></li>'}).join(''):'<p>찾는 내용이 없어요. 대표전화 1500-0000으로 문의해 주세요.</p>'}
+function sOpen(e){if(e)e.preventDefault();sLast=document.activeElement;sr.classList.add('on');si.value='';draw();si.focus();}
+function sClose(){sr.classList.remove('on');if(sLast&&sLast.focus)sLast.focus();}
+si.addEventListener('input',draw);
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=sl.querySelector('a');if(a)location.href=a.getAttribute('href')}});
+sr.addEventListener('click',function(e){if(e.target===sr)sClose()});
+[].slice.call(document.querySelectorAll('[aria-label="검색"]')).forEach(function(b){b.addEventListener('click',sOpen)});
+
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(fm.classList.contains('on'))close();if(sr.classList.contains('on'))sClose();var d=document.querySelector('.mm-drop');if(d)d.classList.remove('on');}});
+
+/* 글자 크기: 보통 → 크게 → 더 크게 */
+var Z=[1,1.12,1.25],zi=0;
+try{zi=parseInt(localStorage.getItem('saebom-fs')||'0',10)||0}catch(e){}
+function zoom(){document.body.style.zoom=Z[zi];[].slice.call(document.querySelectorAll('.fs-btn')).forEach(function(b){b.textContent=zi===2?'글자 크기 −':'글자 크기 +';b.setAttribute('aria-label',zi===2?'글자 크기 원래대로':'글자 크기 키우기')})}
+[].slice.call(document.querySelectorAll('.fs-btn')).forEach(function(b){b.addEventListener('click',function(){zi=(zi+1)%3;try{localStorage.setItem('saebom-fs',zi)}catch(e){};zoom()})});
+if(zi)zoom();
+})();

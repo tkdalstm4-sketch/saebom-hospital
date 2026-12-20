@@ -19,12 +19,12 @@
 </head>
 <body>
 <div class="util"><div class="wrap">
-  <div class="util-l"><span>대표전화 <b>1500-0000</b></span><a class="er-btn" href="index.html#er">소아응급 24시</a><a href="#">진료협력(의료인)</a></div>
-  <div class="util-r"><a href="#">로그인</a><a href="#">내 아이 차트</a><a href="#">글자 크기 +</a><a href="#">EN</a></div>
+  <div class="util-l"><span>대표전화 <b>1500-0000</b></span><a class="er-btn" href="er.html">소아응급 24시</a><a href="referral.html">진료협력(의료인)</a></div>
+  <div class="util-r"><a href="mychart.html">내 아이 차트</a><button type="button" class="fs-btn" aria-label="글자 크기 키우기">글자 크기 +</button></div>
 </div></div>
 <header><div class="wrap nav">
   <a class="logo" href="index.html"><img src="images/brand/saebom-hospital_horizontal_ko_color.svg" alt="새봄대학교병원" width="141" height="30"></a>
-  <nav class="gnb" aria-label="주요 메뉴"><a href="first-visit.html">진료 안내</a><a href="dept.html">진료과·센터</a><a href="doctor.html">의료진</a><a href="prepare.html">보호자 안내</a><a href="tour.html">아이와 함께</a><a href="diseases.html">건강정보</a><a href="greeting.html" class="on">새봄 소개</a></nav>
+  <nav class="gnb" aria-label="주요 메뉴"><a href="first-visit.html">진료 안내</a><a href="dept-ped.html">진료과·센터</a><a href="doctor-find.html">의료진</a><a href="prepare.html">보호자 안내</a><a href="tour.html">아이와 함께</a><a href="diseases.html">건강정보</a><a href="greeting.html" class="on">새봄 소개</a></nav>
   <div class="nav-r">
     <a class="pill" href="dept.html">마음건강센터</a>
     <a class="ico s" href="#" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
@@ -51,7 +51,7 @@
   <div class="blk-h"><div><span class="no">② 소식 목록</span><h2>새봄 소식</h2></div></div>
   <div class="chips filt" data-filter="newsList" data-key="t"><button aria-pressed="true" data-v="all">전체</button><button aria-pressed="false" data-v="notice" data-hash="notice">공지</button><button aria-pressed="false" data-v="news" data-hash="news">병원 소식</button><button aria-pressed="false" data-v="press" data-hash="press">언론 보도</button><button aria-pressed="false" data-v="event" data-hash="event">행사</button></div>
   <div class="sch" style="margin-top:16px"><input type="search" placeholder="제목으로 찾기 (검색은 아직 동작하지 않아요)" aria-label="소식 검색"></div>
-  <div class="dzs" id="newsList" style="margin-top:24px"><a class="dz" data-item data-t="notice" href="#"><div><small>공지</small><h3>연말연시 외래 진료 일정 변경 안내</h3></div><p>2026.12.15</p></a><a class="dz" data-item data-t="notice" href="#"><div><small>공지</small><h3>12월 의료진 휴진 안내</h3></div><p>2026.12.01</p></a><a class="dz" data-item data-t="news" href="#"><div><small>병원 소식</small><h3>새봄대학교와 함께 온마루 그룹에 합류했어요</h3></div><p>2026.11.03</p></a><a class="dz" data-item data-t="news" href="#"><div><small>병원 소식</small><h3>소아병동 놀이방 새 단장, 봄이 방 문 열어요</h3></div><p>2026.10.22</p></a><a class="dz" data-item data-t="press" href="#"><div><small>언론 보도</small><h3>세종 지역 소아응급 진료, 새봄대학교병원이 밤을 지킨다</h3></div><p>2026.09.18</p></a><a class="dz" data-item data-t="event" href="#"><div><small>행사</small><h3>2027 새봄 소아의학 심포지엄 사전 등록 안내</h3></div><p>2026.12.10</p></a></div>
+  <div class="dzs" id="newsList" style="margin-top:24px"><div class="dz" data-item data-t="notice" ><div><small>공지</small><h3>연말연시 외래 진료 일정 변경 안내</h3></div><p>2026.12.15</p></div><div class="dz" data-item data-t="notice" ><div><small>공지</small><h3>12월 의료진 휴진 안내</h3></div><p>2026.12.01</p></div><div class="dz" data-item data-t="news" ><div><small>병원 소식</small><h3>새봄대학교와 함께 온마루 그룹에 합류했어요</h3></div><p>2026.11.03</p></div><div class="dz" data-item data-t="news" ><div><small>병원 소식</small><h3>소아병동 놀이방 새 단장, 봄이 방 문 열어요</h3></div><p>2026.10.22</p></div><div class="dz" data-item data-t="press" ><div><small>언론 보도</small><h3>세종 지역 소아응급 진료, 새봄대학교병원이 밤을 지킨다</h3></div><p>2026.09.18</p></div><div class="dz" data-item data-t="event" ><div><small>행사</small><h3>2027 새봄 소아의학 심포지엄 사전 등록 안내</h3></div><p>2026.12.10</p></div></div>
   <p class="note" data-empty="newsList" hidden style="margin-top:16px">이 종류 소식은 아직 없어요.</p>
 </section>
 
@@ -69,11 +69,11 @@
     <div><img class="f-logo" src="images/brand/saebom-hospital_horizontal_ko_white.svg" alt="새봄대학교병원" width="141" height="30">새봄대학교 · 온마루 의료재단 · 온마루 그룹<br>세종특별자치시 새봄대학로 18</div>
     <div class="f-call">대표전화<strong>1500-0000</strong><span class="er-line">소아응급실 24시간 044-000-0119</span></div>
   </div>
-  <div class="f-links"><a href="#">개인정보 처리방침</a><a href="#">환자 권리와 의무</a><a href="#">웹 접근성</a><a href="#">진료협력</a><a href="careers.html">채용</a><a href="give.html">후원</a></div>
+  <div class="f-links"><a href="privacy.html">개인정보 처리방침</a><a href="rights.html">환자 권리와 의무</a><a href="accessibility.html">웹 접근성</a><a href="referral.html">진료협력</a><a href="careers.html">채용</a><a href="give.html">후원</a></div>
   <div class="f-group"><span>함께하는 곳</span><a class="slot logo-slot" href="group.html"><img src="images/brand/onmaru-group_horizontal_ko_white.svg" alt="온마루 그룹" height="18"></a><a class="slot" href="structure.html">새봄대학교</a><a class="slot" href="structure.html">온마루 의료재단</a></div>
 </div></footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
-  <a href="first-visit.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>예약</a><a href="doctor.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.9-4 3.9-6 7.5-6s6.6 2 7.5 6"/></svg></i>의료진</a><a class="er-t" href="index.html#er"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>응급</a><a href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.6-8 10.6z"/></svg></i>내 아이</a><a href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg></i>메뉴</a>
+  <a href="first-visit.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>예약</a><a href="doctor-find.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.9-4 3.9-6 7.5-6s6.6 2 7.5 6"/></svg></i>의료진</a><a class="er-t" href="er.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>응급</a><a href="mychart.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.6-8 10.6z"/></svg></i>내 아이</a><a href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg></i>메뉴</a>
 </nav>
 <script>
 (function(){
