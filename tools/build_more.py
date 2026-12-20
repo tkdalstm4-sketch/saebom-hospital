@@ -807,3 +807,6 @@ function upd(){var i=Math.round(c.scrollLeft/w());cnt.textContent=(Math.min(i,n-
 c.addEventListener('scroll',upd);document.getElementById('cnPrev').onclick=function(){c.scrollBy({left:-w(),behavior:'smooth'})};document.getElementById('cnNext').onclick=function(){c.scrollBy({left:w(),behavior:'smooth'})}})();</script>"""
 make("dept-nursing.html", "간호부", "진료과·센터", ["진료과·센터", "간호부"], "Nursing", "간호부",
      "아이가 병원에서 가장 먼저 만나고 가장 오래 곁에 있는 사람들이에요.", DEPT_LNB, "간호부", nbody, script=njs, extra_css=NURSE_CSS)
+
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(HERE, "apply_slots.py")], check=True)
