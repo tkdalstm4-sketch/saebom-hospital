@@ -109,13 +109,15 @@
   /* ---------- 5. 걱정 문장 스크롤 ---------- */
   .worry{background:var(--brand-soft);padding:0}
   .worry-stage{height:420vh;position:relative}
-  .worry-sticky{position:sticky;top:116px;height:calc(100vh - 116px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:26px;padding:0 24px}
+  .worry-sticky{position:sticky;top:116px;height:calc(100vh - 116px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:22px;max-width:var(--max);margin:0 auto;padding:0 32px}
   .worry .lab{position:absolute;top:28px;left:32px;font-size:12px;color:var(--faint)}
   .wl{font-size:clamp(20px,2.2vw,28px);font-weight:500;letter-spacing:-.02em;color:var(--ink);opacity:.14;transition:opacity .5s,transform .5s;transform:translateY(8px)}
   .wl.on{opacity:1;transform:none}
-  .wl a{display:inline-block;margin-left:10px;font-size:13px;font-weight:700;color:var(--brand);border:1px solid currentColor;border-radius:99px;padding:2px 10px;vertical-align:4px;opacity:0;transition:opacity .4s}
+  .wl a{display:block;width:max-content;margin-top:6px;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:14px;font-weight:600;letter-spacing:0;color:var(--brand);opacity:0;transition:opacity .4s}
+  .wl a::after{content:" ›"}
+  .wl a:hover{text-decoration:underline}
   .wl.on a{opacity:1}
-  .vline{width:1px;height:70px;background:#b8bdc3;margin-top:10px}
+  .vline{width:1px;height:56px;background:#b8bdc3;margin-top:6px}
 
   /* ---------- 6. 우리 아이 나이로 보기 ---------- */
   .ages{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
@@ -393,11 +395,11 @@
     <div class="worry-stage" id="worry">
       <div class="worry-sticky">
         <span class="lab">배경 질감 자리 · 옅은 민트</span>
-        <p class="wl">밤에 열이 나면 어디로 가야 하죠?<a href="#er">소아응급</a></p>
-        <p class="wl">요즘 아이가 말이 줄었어요.<a href="dept.html">마음건강</a></p>
-        <p class="wl">주사를 너무 무서워해요.<a href="prepare.html">진료 준비</a></p>
+        <p class="wl">밤에 열이 나면 어디로 가야 하죠?<a href="#er">소아응급 안내</a></p>
+        <p class="wl">요즘 아이가 말이 줄었어요.<a href="dept.html">마음건강센터</a></p>
+        <p class="wl">주사를 너무 무서워해요.<a href="prepare.html">진료 준비 가이드</a></p>
         <p class="wl">입원하면 학교는요?<a href="school.html">병원학교</a></p>
-        <p class="wl">한곳에서 오래 믿고 다닐 병원이 있을까요?<a href="#docs">의료진</a></p>
+        <p class="wl">한곳에서 오래 믿고 다닐 병원이 있을까요?<a href="#docs">의료진 보기</a></p>
         <div class="vline"></div>
       </div>
     </div>
