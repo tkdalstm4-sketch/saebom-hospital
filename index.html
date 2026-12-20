@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://saebom-hospital.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <title>새봄대학교병원 | 홈 뼈대</title>
 <meta name="description" content="새봄대학교병원 홈페이지 뼈대 (회색 와이어프레임)">
 <meta name="robots" content="noindex">
@@ -335,7 +341,13 @@
   }
   /* 브랜드 서체: 제목은 고운돋움 (굵기 하나뿐이라 400) */
   .hero-txt h1,.sh h2{font-family:var(--title);font-weight:400}
-</style>
+
+  .logo img{display:block;height:36px;width:auto}
+  .f-logo{display:block;height:30px;width:auto;margin-bottom:12px}
+  .f-group .logo-slot{border:0;padding:0}
+  .f-group .logo-slot img{display:block;height:18px;width:auto;opacity:.85}
+  @media (max-width:900px){.logo img{height:30px}}
+  </style>
 <script src="js/menu.js" defer></script>
 </head>
 <body>
@@ -351,7 +363,7 @@
 <!-- 헤더 (GNB 7개) -->
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#"><span class="mark">로고</span>새봄대학교병원</a>
+    <a class="logo" href="#"><img src="images/brand/saebom-hospital_horizontal_ko_color.svg" alt="새봄대학교병원" width="141" height="30"></a>
     <nav class="gnb" aria-label="주요 메뉴">
       <a href="first-visit.html">진료 안내</a>
       <a href="dept.html">진료과·센터</a>
@@ -561,11 +573,11 @@
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <div><b>새봄대학교병원</b>새봄대학교 · 온마루 의료재단 <span class="tbd">합류 예정</span><br>주소 [미정]</div>
+      <div><img class="f-logo" src="images/brand/saebom-hospital_horizontal_ko_white.svg" alt="새봄대학교병원" width="141" height="30">새봄대학교 · 온마루 의료재단 <span class="tbd">합류 예정</span><br>주소 [미정]</div>
       <div class="f-call">대표전화<strong>[미정]</strong><span class="er-line">소아응급실 24시간 [미정]</span></div>
     </div>
     <div class="f-links"><a href="#">개인정보 처리방침</a><a href="#">환자 권리와 의무</a><a href="#">웹 접근성</a><a href="#">진료협력</a><a href="careers.html">채용</a><a href="give.html">후원</a></div>
-    <div class="f-group"><span>함께하는 곳</span><a class="slot" href="group.html">온마루 그룹 로고</a><a class="slot" href="structure.html">새봄대학교 로고</a><a class="slot" href="structure.html">온마루 의료재단</a></div>
+    <div class="f-group"><span>함께하는 곳</span><a class="slot logo-slot" href="group.html"><img src="images/brand/onmaru-group_horizontal_ko_white.svg" alt="온마루 그룹" height="18"></a><a class="slot" href="structure.html">새봄대학교 로고</a><a class="slot" href="structure.html">온마루 의료재단</a></div>
   </div>
 </footer>
 

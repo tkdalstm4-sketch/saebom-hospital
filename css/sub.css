@@ -245,3 +245,9 @@ a.slot:hover{color:#fff;border-color:#9aa0a6}
 /* 브랜드 서체: 제목과 아이용 문장은 고운돋움 (굵기 하나뿐이라 400) */
 .sub-top h1,.blk-h h2,main h2{font-family:var(--title);font-weight:400 !important}
 [data-pane="k"] p,[data-pane="k"] h2,[data-pane="k"] h3,[data-pane="k"] li{font-family:var(--title)}
+
+.logo img{display:block;height:36px;width:auto}
+.f-logo{display:block;height:30px;width:auto;margin-bottom:12px}
+.f-group .logo-slot{border:0;padding:0}
+.f-group .logo-slot img{display:block;height:18px;width:auto;opacity:.85}
+@media (max-width:900px){.logo img{height:30px}}
