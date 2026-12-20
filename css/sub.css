@@ -159,3 +159,24 @@ footer{background:#25282b;color:#9aa0a6;font-size:14px;padding:64px 0 120px}
   .tabbar a.er-t{color:var(--alert)}
   .tabbar a.er-t i{background:#fbeceb}
 }
+
+/* 아이와 함께: 장소 따라가기 · 그림책 */
+[data-pane][hidden]{display:none!important}
+.stops{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stop,.book{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.stop[hidden],.book[hidden]{display:none}
+.stop .ph{height:170px}
+.stop .b,.book .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.stop small{font-family:var(--serif);font-size:14px;color:var(--faint)}
+.stop h3,.book h3{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.stop p{font-size:15px;color:#3a3e43;line-height:1.7}
+.book .ph{height:200px}
+.book small{font-size:13px;color:var(--sub)}
+.book .btns{margin-top:auto;padding-top:14px}
+.book .btns a{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:6px 13px}
+.book .btns a.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filt button{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-weight:600}
+.filt button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (max-width:1100px){.stops{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.stops{grid-template-columns:repeat(2,1fr)}.stop .ph{height:130px}}
+@media (max-width:560px){.stops{grid-template-columns:1fr}}
