@@ -609,11 +609,11 @@
   cc.querySelector('.p').addEventListener('click',restart);
   restart();
 
-  // 의료진 슬라이더 (자리표시 데이터, 이름은 이서하 원장만 확정)
+  // 의료진 슬라이더 (이서하 원장, 윤서준·오세린 교수 2026-12-20 추가)
   var docs=[
     {en:'Lee Seoha',tag:'마음건강센터',say:'아이가 하고 싶은 말을 먼저 듣습니다',name:'이서하 교수',sp:['소아청소년정신과','불안 · 우울','ADHD'],days:['월 오전','수 오후']},
-    {en:'Doctor Name',tag:'소아심장센터',say:'[아이와의 진료 약속 한 줄]',name:'[의료진 이름] 교수',sp:['소아심장','선천성 심장병','부정맥'],days:['화 오전','목 오전']},
-    {en:'Doctor Name',tag:'발달센터',say:'[아이와의 진료 약속 한 줄]',name:'[의료진 이름] 교수',sp:['소아신경','발달 지연','열성경련'],days:['월 오후','금 오전']}
+    {en:'Yoon Seojun',tag:'소아심장센터',say:'작은 심장 소리도 끝까지 듣습니다',name:'윤서준 교수',sp:['소아심장','선천성 심장병','부정맥'],days:['화 오전','목 오전']},
+    {en:'Oh Serin',tag:'발달센터',say:'아이의 속도에 맞춰 함께 걷습니다',name:'오세린 교수',sp:['소아신경','발달 지연','열성경련'],days:['월 오후','금 오전']}
   ],di=0,dc=document.querySelector('[data-doc]'),card=document.getElementById('docCard'),dn=document.getElementById('docName');
   function showDoc(i){
     di=(i+docs.length)%docs.length;var d=docs[di];
