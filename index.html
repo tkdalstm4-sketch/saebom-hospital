@@ -144,24 +144,39 @@
   .btns a.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
 
   /* ---------- 8. 의료진 슬라이더 (동탄 Medical Specialists) ---------- */
-  .docs .stage{position:relative;margin-top:40px;height:600px}
-  .doc-name{position:absolute;left:50%;top:70px;transform:translateX(-50%);white-space:nowrap;font-family:var(--serif);font-size:clamp(90px,11.5vw,180px);letter-spacing:-.01em;line-height:1;color:rgba(43,116,112,.13);pointer-events:none;transition:opacity .4s}
-  .doc-floor{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:520px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,116,112,.18),rgba(43,116,112,0));pointer-events:none}
-  .doc-photo{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:400px;height:560px}
-  .doc-photo img,.doc-side img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:opacity .4s;-webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent);mask-image:linear-gradient(to bottom,#000 82%,transparent)}
-  .doc-photo img{filter:drop-shadow(0 18px 28px rgba(27,29,31,.12))}
-  .doc-card{position:absolute;left:0;top:120px;width:300px;padding:0;transition:opacity .4s}
-  .doc-card .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:99px;padding:4px 12px}
-  .doc-card .say{margin-top:16px;font-size:14px;color:var(--sub)}
-  .doc-card h3{margin-top:4px;font-size:26px;font-weight:800;letter-spacing:-.03em}
-  .doc-card ul{list-style:none;margin-top:12px;font-size:14px;line-height:1.75}
-  .doc-card .days{margin-top:12px;display:flex;gap:4px;flex-wrap:wrap}
-  .doc-card .days span{font-size:12px;border:1px solid #cfd3d7;border-radius:6px;padding:1px 7px}
-  .doc-card .btns a{padding:8px 16px}
-  .doc-side{position:absolute;bottom:0;width:170px;height:280px;opacity:.38;filter:grayscale(1)}
-  .doc-side.l{right:180px}
-  .doc-side.r{right:0}
-  .docs .ctrl{position:absolute;left:0;top:60px}
+  /* 동탄제일 Medical Specialists 구조: 화면 폭 밴드 + 가운데 큰 사진 + 뒤 그라데이션 영문 이름(글자 흩어짐) + 왼쪽 유리 카드 + 오른쪽 다음 의료진 썸네일 */
+  .docs{padding-bottom:0}
+  .dband{position:relative;height:clamp(640px,85vh,900px);margin-top:40px;overflow:hidden}
+  .dband::after{content:"";position:absolute;left:0;bottom:-90px;width:100%;height:270px;z-index:3;pointer-events:none;background:linear-gradient(rgba(255,255,255,0) 10%,rgba(255,255,255,.5) 20%,rgba(255,255,255,.77) 31%,rgba(255,255,255,.88) 40%,#fff 55%)}
+  .doc-name{position:absolute;left:50%;top:9.5%;transform:translateX(-50%);z-index:1;white-space:nowrap;font-family:var(--serif);font-size:clamp(96px,10vw,168px);letter-spacing:-.02em;line-height:1.5;padding:0 10px;pointer-events:none}
+  .doc-name .ch{display:inline-block;margin:-.25em -.1em;padding:.25em .1em;background:linear-gradient(179deg,#8fd0c7 4%,#2B7470 125%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;filter:blur(.05em);transform:translate3d(.25em,1em,0) skew(15deg,30deg) scale(2);transform-origin:0 100%;transition:opacity 1.5s cubic-bezier(.3,.19,.3,1),filter 1.5s cubic-bezier(.3,.19,.3,1),transform 1.5s cubic-bezier(.3,.19,.3,1);transition-delay:calc(var(--r,0)*75ms)}
+  .doc-name.on .ch{opacity:1;filter:none;transform:none}
+  .doc-name.out .ch{opacity:0;filter:blur(.16em);transform:none;transition:opacity .45s,filter .45s;transition-delay:0s}
+  .doc-photo{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%);z-index:2;opacity:0;transition:opacity .6s ease-in-out}
+  .doc-photo.on{opacity:1;transition-delay:.4s}
+  .doc-photo img{display:block;height:100%;width:auto;object-fit:cover;object-position:50% 0}
+  .doc-info{position:absolute;left:max(calc((100% - var(--max))/2 + 32px + 175px),32px);bottom:6.5vh;z-index:4;display:flex;flex-direction:column;gap:14px}
+  .doc-card{width:270px;padding:21px 28px;border-radius:16px;background:rgba(242,242,242,.5);-webkit-backdrop-filter:blur(25px);backdrop-filter:blur(25px)}
+  .doc-card .tag{display:inline-flex;align-items:center;height:27px;padding:0 14px;border-radius:99px;background:#fff;font-size:13px;font-weight:700;color:var(--brand)}
+  .doc-card .say{margin-top:21px;font-size:14px;font-weight:600;line-height:1;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .doc-card h3{margin-top:11px;font-size:24px;font-weight:700;line-height:1;letter-spacing:-.03em}
+  .doc-card ul{list-style:none;margin-top:14px;font-size:13px;font-weight:500;line-height:1.6}
+  .doc-card .days{margin-top:10px;display:flex;gap:4px;flex-wrap:wrap}
+  .doc-card .days span{font-size:12px;background:#fff;border-radius:6px;padding:1px 7px}
+  .doc-card .btns{display:flex;gap:7px;margin-top:21px;padding-top:0}
+  .doc-card .btns a{flex:1;display:flex;justify-content:center;align-items:center;height:3em;font-size:13px;font-weight:700;border-radius:6px;padding:0;background:var(--ink);border:1px solid var(--ink);color:#fff}
+  .doc-card .btns a+a{background:transparent;color:var(--ink)}
+  .doc-card .btns a:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+  .doc-card .an{opacity:0;transform:translateY(70px);transition:opacity .9s ease-in-out,transform .9s ease-in-out;transition-delay:var(--d,0s)}
+  .doc-card.on .an{opacity:1;transform:none}
+  .doc-card.out .an{opacity:0;transform:none;transition:opacity .3s;transition-delay:0s}
+  .docs .ctrl button{background:#fff}
+  .docs .ctrl button:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+  .doc-thumbs{position:absolute;right:35px;bottom:0;z-index:2;--tw:clamp(112px,11vw,190px);width:calc(var(--tw)*2 + 36px);overflow:hidden;pointer-events:none}
+  .doc-thumbs::before{content:"";position:absolute;left:0;top:0;width:15%;height:100%;z-index:1;background:linear-gradient(to left,rgba(255,255,255,0),#fff)}
+  .doc-thumbs .row{display:flex;gap:36px;transition:transform .8s cubic-bezier(.5,0,.2,1)}
+  .doc-thumbs .t{flex:0 0 var(--tw);aspect-ratio:180/280}
+  .doc-thumbs img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 
   /* ---------- 9. 한 아이에 한 팀 (동탄 Integrated Care) ---------- */
   .team{text-align:center}
@@ -256,6 +271,7 @@
 
   @media (max-height:860px) and (min-width:901px){.popup .ph{height:170px}.widget .ph{height:56px}}
   @media (prefers-reduced-motion:reduce){
+    .doc-name .ch,.doc-card .an,.doc-photo{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}
     .rv{opacity:1;transform:none;transition:none}
     .marquee .track,.why .marq2 .track{animation:none}
     html{scroll-behavior:auto}
@@ -289,13 +305,19 @@
     .age .ph{height:60px}
     .slide-head{flex-direction:column;align-items:flex-start}
     .center{flex-basis:78vw}
-    .docs .stage{height:auto;display:flex;flex-direction:column-reverse;gap:16px}
-    .doc-name{top:auto;bottom:250px;font-size:60px}
-    .doc-floor{width:300px;height:70px}
-    .doc-photo{position:relative;left:auto;transform:none;margin:40px auto 0;width:260px;height:380px}
-    .doc-card{position:relative;top:0;width:100%}
-    .doc-side{display:none}
-    .docs .ctrl{position:static;justify-content:center}
+    .dband{height:clamp(450px,80svh,640px)}
+    .doc-thumbs{display:none}
+    .doc-name{top:66px;font-size:15vw}
+    .doc-photo img{margin-left:25px}
+    .doc-info{left:20px;bottom:0}
+    .doc-card{width:165px;padding:15px 10px}
+    .doc-card .say{font-size:10px;margin-top:12px}
+    .doc-card h3{font-size:17px}
+    .doc-card ul{font-size:11px;margin-top:8px}
+    .doc-card .days{display:none}
+    .doc-card .btns{margin-top:12px;gap:4px}
+    .doc-card .btns a{font-size:11px}
+    .docs .ctrl button{width:34px;height:34px}
     .cards4{grid-template-columns:1fr 1fr}
     .c4{height:260px}
     .c4 .en{font-size:16px}
@@ -427,22 +449,22 @@
   <section class="docs" id="docs">
     <div class="wrap">
       <div class="sh rv"><div class="en">Medical Specialists</div><h2>아이 곁의 의료진</h2><p>소아 각 분야의 대학 교수진이 진료합니다.</p></div>
-      <div class="stage">
-        <div class="doc-name" id="docName" aria-hidden="true">Lee Seoha</div>
-        <div class="doc-floor" aria-hidden="true"></div>
-        <div class="doc-photo"><img id="docImg" src="images/photos/B-01-cut.webp" alt="이서하 교수"></div>
-        <div class="doc-side l"><img id="docPrev" src="images/photos/B-03-cut.webp" alt="" loading="lazy"></div>
-        <div class="doc-side r"><img id="docNext" src="images/photos/B-02-cut.webp" alt="" loading="lazy"></div>
+    </div>
+    <div class="dband" id="dband">
+      <p class="doc-name" id="docName" role="img" aria-label="Lee Seoha"></p>
+      <div class="doc-photo" id="docPhoto"><img id="docImg" src="images/photos/B-01-cut.webp" alt="이서하 교수"></div>
+      <div class="doc-info">
         <div class="ctrl" data-doc><b class="cur">1</b><span>· <i class="tot" style="font-style:normal">3</i></span><button class="p" aria-label="이전 의료진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><button class="n" aria-label="다음 의료진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
         <div class="doc-card" id="docCard">
-          <span class="tag" data-f="tag">마음건강센터</span>
-          <p class="say" data-f="say">아이가 하고 싶은 말을 먼저 듣습니다</p>
-          <h3 data-f="name">이서하 교수</h3>
-          <ul data-f="sp"><li>소아청소년정신과</li><li>불안 · 우울</li><li>ADHD</li></ul>
-          <div class="days" data-f="days"><span>월 오전</span><span>수 오후</span></div>
-          <div class="btns"><a class="pri" data-f="link" href="doctor.html">자세히 보기</a><a href="#">진료예약</a></div>
+          <div class="an" style="--d:.2s"><span class="tag" data-f="tag">마음건강센터</span></div>
+          <p class="say an" style="--d:.4s" data-f="say">아이가 하고 싶은 말을 먼저 듣습니다</p>
+          <h3 class="an" style="--d:.6s" data-f="name">이서하 교수</h3>
+          <ul class="an" style="--d:.8s" data-f="sp"><li>소아청소년정신과</li><li>불안 · 우울</li><li>ADHD</li></ul>
+          <div class="days an" style="--d:.8s" data-f="days"><span>월 오전</span><span>수 오후</span></div>
+          <div class="btns an" style="--d:.9s"><a data-f="link" href="doctor.html">자세히 보기</a><a href="#">진료예약</a></div>
         </div>
       </div>
+      <div class="doc-thumbs" aria-hidden="true"><div class="row" id="docThumbs"></div></div>
     </div>
   </section>
 
@@ -593,27 +615,45 @@
     {en:'Yoon Seojun',tag:'소아심장센터',say:'작은 심장 소리도 끝까지 듣습니다',name:'윤서준 교수',sp:['소아심장','선천성 심장병','부정맥'],days:['화 오전','목 오전'],link:'doctor-yoon.html',img:'B-02'},
     {en:'Oh Serin',tag:'발달센터',say:'아이의 속도에 맞춰 함께 걷습니다',name:'오세린 교수',sp:['소아신경','발달 지연','열성경련'],days:['월 오후','금 오전'],link:'doctor-oh.html',img:'B-03'}
   ],di=0,dc=document.querySelector('[data-doc]'),card=document.getElementById('docCard'),dn=document.getElementById('docName');
-  function showDoc(i){
-    di=(i+docs.length)%docs.length;var d=docs[di];
-    card.style.opacity=0;dn.style.opacity=0;document.getElementById('docImg').style.opacity=0;
-    setTimeout(function(){
-      dn.textContent=d.en;
-      card.querySelector('[data-f=tag]').textContent=d.tag;
-      card.querySelector('[data-f=say]').textContent=d.say;
-      card.querySelector('[data-f=name]').textContent=d.name;
-      card.querySelector('[data-f=sp]').innerHTML=d.sp.map(function(s){return '<li>'+s+'</li>'}).join('');
-      card.querySelector('[data-f=days]').innerHTML=d.days.map(function(s){return '<span>'+s+'</span>'}).join('');
-      card.querySelector('[data-f=link]').href=d.link;
-      var P='images/photos/',n=docs.length;
-      var im=document.getElementById('docImg');im.src=P+d.img+'-cut.webp';im.alt=d.name;
-      document.getElementById('docPrev').src=P+docs[(di-1+n)%n].img+'-cut.webp';
-      document.getElementById('docNext').src=P+docs[(di+1)%n].img+'-cut.webp';
-      dc.querySelector('.cur').textContent=di+1;
-      card.style.opacity=1;dn.style.opacity=1;document.getElementById('docImg').style.opacity=1;
-    },reduce?0:250);
+  var P='images/photos/',dPhoto=document.getElementById('docPhoto'),dImg=document.getElementById('docImg'),dRow=document.getElementById('docThumbs'),dAuto=null,dBusy=false;
+  // 오른쪽 썸네일: 의료진 목록을 두 번 이어 붙여 다음 사람들이 차례로 밀려 들어오게
+  dRow.innerHTML=docs.concat(docs).map(function(d){return '<div class="t"><img src="'+P+d.img+'-cut.webp" alt="" loading="lazy"></div>'}).join('');
+  function nameChars(t){
+    var order=[3,10,6,2,9,5,1,8,4,0,7];
+    dn.setAttribute('aria-label',t);
+    dn.innerHTML=t.split('').map(function(c,k){return '<span class="ch" style="--r:'+order[k%order.length]+'">'+(c===' '?'&nbsp;':c)+'</span>'}).join('');
   }
-  dc.querySelector('.p').onclick=function(){showDoc(di-1)};
-  dc.querySelector('.n').onclick=function(){showDoc(di+1)};
+  function fill(d){
+    nameChars(d.en);
+    card.querySelector('[data-f=tag]').textContent=d.tag;
+    card.querySelector('[data-f=say]').textContent=d.say;
+    card.querySelector('[data-f=name]').textContent=d.name;
+    card.querySelector('[data-f=sp]').innerHTML=d.sp.map(function(s){return '<li>'+s+'</li>'}).join('');
+    card.querySelector('[data-f=days]').innerHTML=d.days.map(function(s){return '<span>'+s+'</span>'}).join('');
+    card.querySelector('[data-f=link]').href=d.link;
+    dImg.src=P+d.img+'-cut.webp';dImg.alt=d.name;
+    dc.querySelector('.cur').textContent=di+1;
+    var tw=dRow.firstChild?dRow.firstChild.getBoundingClientRect().width+36:0;
+    dRow.style.transform='translateX('+(-((di+1)%docs.length)*tw)+'px)';
+  }
+  function enter(){requestAnimationFrame(function(){requestAnimationFrame(function(){dn.classList.add('on');card.classList.add('on');dPhoto.classList.add('on')})})}
+  function showDoc(i){
+    if(dBusy)return;dBusy=true;
+    di=(i+docs.length)%docs.length;
+    dn.classList.remove('on');card.classList.remove('on');dPhoto.classList.remove('on');
+    dn.classList.add('out');card.classList.add('out');
+    setTimeout(function(){
+      dn.classList.remove('out');card.classList.remove('out');
+      fill(docs[di]);enter();dBusy=false;
+    },reduce?0:500);
+  }
+  function dRestart(){clearInterval(dAuto);if(!reduce)dAuto=setInterval(function(){if(!document.hidden)showDoc(di+1)},6000)}
+  fill(docs[0]);
+  // 화면에 들어올 때 처음 등장
+  if('IntersectionObserver' in window&&!reduce){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){enter();dRestart();o.disconnect()}},{threshold:.35}).observe(document.getElementById('dband'))}else{enter()}
+  dc.querySelector('.p').onclick=function(){showDoc(di-1);dRestart()};
+  dc.querySelector('.n').onclick=function(){showDoc(di+1);dRestart()};
+  addEventListener('resize',function(){fill(docs[di])});
 
   // 소식 탭 (뼈대라 표시만 바뀜)
   [].slice.call(document.querySelectorAll('.tabs button')).forEach(function(b,i,all){
