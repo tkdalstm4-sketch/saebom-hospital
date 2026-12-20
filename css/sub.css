@@ -280,3 +280,32 @@ a.slot:hover{color:#fff;border-color:#9aa0a6}
 .ph.ill.c img{object-fit:contain;background:#fff}
 
 .xdl{display:grid;gap:10px;margin:2px 0}.xdl dt{font-size:12px;font-weight:700;color:var(--brand)}.xdl dd{font-size:14px;color:var(--ink);margin:2px 0 0}
+
+/* 새봄 소개 메뉴(body.about): 카드·사진 칸을 다른 메뉴 규격으로 키움 (2026-12-20) */
+.about .grid2,.about .grid3,.about .grid4{gap:24px}
+.about .card{padding:32px}
+.about .card small{font-size:13px !important}
+.about .card b,.about .card h3{font-size:20px !important;letter-spacing:-.02em}
+.about .card p{font-size:15px !important;line-height:1.65}
+.about .grid3>.card,.about .grid3>a.card{min-height:170px}
+.about .card .ph{height:auto !important;aspect-ratio:4/3}
+.about .grid2>.ph,.about .grid2>div>.ph{height:auto !important;aspect-ratio:4/3;min-height:300px}
+.about .ab-tree{padding:36px;gap:18px}
+.about .ab-row{gap:18px}
+.about .ab-node{padding:30px 24px;font-size:20px}
+.about .ab-node small,.about .ab-node span{font-size:14px}
+.about .ab-stat b{font-size:38px}
+.about .ab-stat h3{font-size:19px}
+.about .dzs{gap:18px}
+.about .dz{padding:24px 26px}
+.about .dz h3{font-size:20px}
+.about .dz p{font-size:14px}
+.about .note{font-size:15px;padding:22px 24px}
+.about .step{padding:32px 28px}
+.about .step h3{font-size:21px}
+.about .step p{font-size:15px}
+@media (max-width:900px){.about .card{padding:24px}.about .grid2>.ph,.about .grid2>div>.ph{min-height:0}}
+.about .paper-c{grid-template-columns:130px 1fr;gap:22px;padding:20px;border-radius:var(--r)}
+.about .paper-c .ph{height:170px !important;aspect-ratio:auto}
+.about .paper-c h4{font-size:18px}
+.about .paper-c p{font-size:14px !important}
