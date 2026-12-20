@@ -127,12 +127,12 @@ for code, t_, pr in (("KD-01", "병원 미리 보기", "children's hospital corr
                      ("KD-03", "10대 공간", "modern teen lounge in a hospital with sofas and study desks, calm light, no people")):
     add(code, "아이와 함께: " + t_, "3:2", t_ + " 안내 카드 이미지.", "밝고 따뜻한 톤", "사람 얼굴, 글자", "Photorealistic, " + pr, "홈 '아이와 함께' 카드")
 cols = [("CL-01", "아이 열, 몇 도부터 걱정해야 할까요", "16:9", "침대에 누운 아이 옆 체온계와 물컵, 담요. 이달 칼럼 대표 이미지.", "thermometer, a glass of water and soft blanket on a bedside table, warm light"),
-        ("CL-02", "입원 첫날, 보호자가 챙길 것", "3:2", "병실 침대 위에 펼쳐 놓은 파우치와 담요, 인형.", "overnight bag with blanket, toy and pouch on a hospital bed, warm light"),
-        ("CL-03", "수술 전날 밤 아이에게 해 줄 말", "3:2", "침대 옆에 놓인 인형과 어른의 손.", "a parent's hand resting on a child's blanket with a plush toy, evening lamp light"),
-        ("CL-04", "잠투정이 길어질 때", "3:2", "어두운 방의 수면등과 인형.", "child's bedroom with a soft night light and a plush toy on the pillow, no people"),
-        ("CL-05", "아이가 \"학교 가기 싫어\"라고 할 때", "3:2", "현관에 놓인 책가방과 작은 신발.", "school backpack and small shoes at the front door in morning light, no people"),
-        ("CL-06", "아픈 아이의 형제자매 마음", "3:2", "나란히 놓인 두 개의 작은 신발과 두 개의 컵.", "two pairs of small shoes and two cups on a table, window light, no people"),
-        ("CL-07", "보호자 칼럼 일곱 번째(여분)", "3:2", "칼럼 목록의 일곱 번째 카드 (현재 6개만 쓰이면 이 코드는 비어 있어도 돼요).", "an empty hospital waiting chair with a coat over it, warm light")]
+        ("CL-02", "아이 열, 몇 도부터 걱정해야 할까요 (목록 카드)", "3:2", "이달 칼럼(CL-01)과 같은 글의 목록 카드. 큰 사진과 겹치지 않게 다른 장면: 식탁 위 체온계와 해열제 대신 물병, 메모지.", "a digital thermometer, a water bottle and a small notepad on a kitchen table, soft morning light, no people"),
+        ("CL-03", "입원 첫날, 보호자가 챙길 것", "3:2", "병실 침대 위에 펼쳐 놓은 파우치와 담요, 인형.", "overnight bag with blanket, toy and pouch on a hospital bed, warm light"),
+        ("CL-04", "수술 전날 밤 아이에게 해 줄 말", "3:2", "침대 옆에 놓인 인형과 어른의 손.", "a parent's hand resting on a child's blanket with a plush toy, evening lamp light"),
+        ("CL-05", "잠투정이 길어질 때", "3:2", "어두운 방의 수면등과 인형.", "child's bedroom with a soft night light and a plush toy on the pillow, no people"),
+        ("CL-06", "아이가 \"학교 가기 싫어\"라고 할 때", "3:2", "현관에 놓인 책가방과 작은 신발.", "school backpack and small shoes at the front door in morning light, no people"),
+        ("CL-07", "아픈 아이의 형제자매 마음", "3:2", "나란히 놓인 두 개의 작은 신발과 두 개의 컵.", "two pairs of small shoes and two cups on a table, window light, no people")]
 for code, t_, ratio, sc, pr in cols:
     add(code, "칼럼: " + t_, ratio, sc, "한 가지 사물에 초점, 따뜻한 자연광", "사람 얼굴, 글자", "Photorealistic, " + pr + ", no text", "보호자 칼럼 카드")
 add("DZ-01", "열성경련 설명 이미지", "16:9", "아이가 이해할 수 있게 열이 나서 누운 아이 곁에 담요와 따뜻한 수건이 놓인 장면.", "담요, 수건, 따뜻한 조명", "사람 얼굴, 경련 장면", "bedside with warm blanket, damp towel and thermometer, soft evening light, comforting, no people", "'몸이 갑자기 떨려도 네 잘못이 아니에요' 카드")
