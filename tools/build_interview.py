@@ -17,10 +17,10 @@ LNB = [("인사말 · 비전", "greeting.html"), ("대학과 의료재단", "str
        ("후원 · 자원봉사", "give.html"), ("직업 인터뷰", "interview.html"), ("채용", "careers.html")]
 e = html.escape
 
-def ph(code, cls="", alt=""):
+def ph(code, cls="", alt="", lazy=True):
     p = os.path.join(ROOT, "images", "photos", code + ".webp")
     if os.path.exists(p):
-        return f'<div data-slot="{code}" class="ph ill {cls}"><img src="images/photos/{code}.webp" alt="{e(alt)}" loading="lazy"></div>'
+        return f'<div data-slot="{code}" class="ph ill {cls}"><img src="images/photos/{code}.webp" alt="{e(alt)}" loading="{'lazy' if lazy else 'eager'}"></div>'
     return f'<div data-slot="{code}" class="ph {cls}" role="img" aria-label="{e(alt)}"></div>'
 
 def page(fname, title, crumb_last, en, h1, lead, body, crumbs_mid=True, script=""):
@@ -66,7 +66,7 @@ def detail(p, other):
         s += "</div></section>\n"
     if p.get("day_cards"):
         n = len(p["day_cards"])
-        cards = "".join(f'''<article class="cn-card">{ph(c["code"], "", c["scene"])}<div class="cn-b"><div class="cn-top"><span>{i+1:02d} / {n:02d}</span><span class="cn-fl">{c["place"]}</span></div><div class="cn-time">{c["time"]}</div><h3>{c["title"]}</h3><p class="cn-lead">{c["lead"]}</p><p class="cn-p">{c["desc"]}</p><div><small class="cn-k">이때 꼭 보는 것</small><ul>{"".join(f"<li>{x}</li>" for x in c["points"])}</ul></div><div class="cn-q"><small>{p.get("day_quote_label", "한마디")}</small>“{c["quote"]}”</div></div></article>''' for i, c in enumerate(p["day_cards"]))
+        cards = "".join(f'''<article class="cn-card">{ph(c["code"], "", c["scene"], lazy=False)}<div class="cn-b"><div class="cn-top"><span>{i+1:02d} / {n:02d}</span><span class="cn-fl">{c["place"]}</span></div><div class="cn-time">{c["time"]}</div><h3>{c["title"]}</h3><p class="cn-lead">{c["lead"]}</p><p class="cn-p">{c["desc"]}</p><div><small class="cn-k">이때 꼭 보는 것</small><ul>{"".join(f"<li>{x}</li>" for x in c["points"])}</ul></div><div class="cn-q"><small>{p.get("day_quote_label", "한마디")}</small>“{c["quote"]}”</div></div></article>''' for i, c in enumerate(p["day_cards"]))
         s += f"""<section class="iv-sec iv-daycn"><div class="iv-dh"><div><h2>{p['name']} {p['title']}의 하루</h2><p class="iv-sub">{p['day_note']}</p></div><div class="cn-nav"><button type="button" id="cnPrev" aria-label="이전">‹</button><span id="cnCnt">1 / {n}</span><button type="button" id="cnNext" aria-label="다음">›</button></div></div>
 <div class="cn" id="cn">{cards}</div></section>
 """
