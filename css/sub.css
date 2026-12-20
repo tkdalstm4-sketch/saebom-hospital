@@ -364,3 +364,15 @@ a.slot:hover{color:#fff;border-color:#9aa0a6}
 /* 교수 프로필 맨 위 사진도 2:3 그대로 (2026-12-20) */
 .doc-top img.doc-top-pic{height:auto!important;aspect-ratio:2/3;object-fit:cover;object-position:50% 0}
 @media (max-width:900px){.doc-top img.doc-top-pic{width:min(100%,340px)!important;margin:0 auto;display:block}}
+/* 진료과별 의료진: 동그란 썸네일 대신 2:3 세로 사진 카드 (2026-12-20) */
+.ddocs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.card.ddoc{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card.ddoc:hover{border-color:var(--brand);transform:translateY(-3px)}
+.ddoc-pic{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:50% 0;background:var(--brand-soft)}
+.ddoc-pic.mono{font-size:56px}
+.ddoc-b{display:flex;flex-direction:column;gap:4px;padding:18px 20px 20px}
+.ddoc-b small{font-size:14px;font-weight:600;color:var(--brand)}
+.ddoc-b b{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.ddoc-b em{font-style:normal;font-size:14px;font-weight:600;color:var(--sub);margin-top:6px}
+@media (max-width:1100px){.ddocs{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media (max-width:900px){.ddocs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ddoc-b{padding:14px 14px 16px}.ddoc-b small{font-size:12px}.ddoc-b b{font-size:18px}.ddoc-b em{font-size:13px}}

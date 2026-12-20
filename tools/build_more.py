@@ -166,11 +166,11 @@ for k, v in GROUPS:
     if not items:
         continue
     rows = "".join(
-        f'<a class="card" href="{d[0]}" style="display:flex;gap:14px;align-items:center">'
-        + (f'<img src="images/photos/{d[12]}.webp" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 8%">' if d[12]
-           else f'<span class="mono sm" aria-hidden="true">{ini(d[2])}</span>')
-        + f'<span><small style="color:var(--sub)">{d[3]}</small><b style="display:block">{d[1]} {d[5].split(" ")[0]}</b></span></a>' for d in items)
-    dd_html += blk("", v, f'<div class="grid3">{rows}</div>', more=f'<a class="more" href="doctor-find.html?dept={k}">이 분야 의료진 카드로 보기 →</a>')
+        f'<a class="card ddoc" href="{d[0]}">'
+        + (f'<img class="ddoc-pic" src="images/photos/{d[12]}.webp" alt="{d[1]} {d[5].split(" ")[0]}" loading="lazy">' if d[12]
+           else f'<span class="ddoc-pic mono" aria-hidden="true">{ini(d[2])}</span>')
+        + f'<span class="ddoc-b"><small>{d[3]}</small><b>{d[1]} {d[5].split(" ")[0]}</b><em>프로필 보기 →</em></span></a>' for d in items)
+    dd_html += blk("", v, f'<div class="ddocs">{rows}</div>', more=f'<a class="more" href="doctor-find.html?dept={k}">이 분야 의료진 카드로 보기 →</a>')
 make("doctor-dept.html", "진료과별 의료진", "의료진", ["의료진", "진료과별 의료진"], "Doctors by Department", "진료과별 의료진",
      "진료과를 먼저 고르고 의료진을 찾아보세요.", DOC_LNB, "진료과별 의료진", dd_html)
 
