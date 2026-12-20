@@ -209,3 +209,12 @@ add("IV-13", "항암제 이중 확인", "3:2", "다른 간호사와 둘이서 �
 add("IV-14", "퇴원하는 날의 박수", "3:2", "병동 복도에서 풍선을 든 아이와 보호자가 엘리베이터 쪽으로 걸어가고(뒷모습), 양옆에 간호사와 의료진이 박수를 쳐요. 장도윤 간호사는 앞쪽에서 웃으며 박수.", "P-05와 같은 얼굴, 풍선, 복도 양옆에 선 의료진, 기쁜 분위기, 밝은 빛", "아이 얼굴 정면, 글자, 어두운 복도", f"Photorealistic photo of a joyful hospital discharge moment in a bright pediatric ward corridor, a child holding balloons walking toward the elevator with a parent, both seen from behind, nurses and staff lining both sides applauding, a {IV_JANG} in the foreground clapping and smiling, 3:2", "Q5 '기억에 남는 아이' 아래. " + JANG_REF)
 add("IV-15", "밤 근무 라운딩", "3:2", "불을 켜지 않은 밤 병실에서 작은 침대 조명 아래 잠든 아이의 수액 속도를 확인하는 장도윤 간호사. 어둡지만 따뜻하고 안전한 느낌.", "P-05와 같은 얼굴(옆모습), 작은 조명, 잠든 아이(담요에 가려 얼굴 안 보임), 따뜻한 빛", "공포스러운 어둠, 바늘, 아이 얼굴", f"Photorealistic night photo of a {IV_JANG}, seen in profile, quietly checking an IV pump beside a sleeping child covered with a blanket in a dark hospital room lit only by a small warm bedside light, calm and safe atmosphere, 3:2", "Q7 '나만의 방식' 아래. " + JANG_REF)
 add("IV-16", "목록 카드: 장도윤 간호사", "4:5", "직업 인터뷰 목록 카드 사진. IV-11과 같은 사진을 써도 되고, 병동 창가에서 웃는 다른 상반신 컷이어도 좋아요.", "P-05와 같은 얼굴, 민트 간호복, 밝은 배경", "다른 사람 얼굴, 글자", f"Photorealistic half-body portrait of a {IV_JANG}, standing by a bright window in a pediatric ward, warm smile, soft mint background tones, portrait 4:5", "IV-11과 같은 사진을 써도 돼요. " + JANG_REF)
+# ---- 장도윤 간호사의 하루 카드뉴스 (interview-jang.html) — 2026-12-20 추가, 비율 5:3
+from interview_data import JANG as _J
+for _i, _c in enumerate(_J["day_cards"]):
+    SLOT_MAP.append((_c["code"], "interview-jang.html", -1, F_IV))
+    add(_c["code"], f"하루 카드 {_i+1:02d} · {_c['time']} {_c['title']}", "5:3", _c["scene"] + ".",
+        "P-05와 같은 얼굴, 민트 반팔 V넥 간호복, 밝고 따뜻한 병동 빛, 피사체는 가운데(위아래가 조금 잘려도 괜찮게)",
+        "아이 얼굴 정면, 바늘, 피, 읽히는 글자, 실제 병원 로고",
+        f"Photorealistic photo of a {IV_JANG}, {_c['prompt']}, mint accents, 5:3 composition, no readable text, no logos",
+        f"장도윤 간호사의 하루 카드뉴스 {_i+1}번째 카드 ({_c['time']} {_c['title']}). " + JANG_REF)

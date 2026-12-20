@@ -23,7 +23,7 @@ def ph(code, cls="", alt=""):
         return f'<div data-slot="{code}" class="ph ill {cls}"><img src="images/photos/{code}.webp" alt="{e(alt)}" loading="lazy"></div>'
     return f'<div data-slot="{code}" class="ph {cls}" role="img" aria-label="{e(alt)}"></div>'
 
-def page(fname, title, crumb_last, en, h1, lead, body, crumbs_mid=True):
+def page(fname, title, crumb_last, en, h1, lead, body, crumbs_mid=True, script=""):
     lnb = "".join(f'<a href="{h}"{" class=\"on\"" if h == "interview.html" else ""}>{t}</a>' for t, h in LNB)
     crumb = '<a href="index.html">홈</a><a href="greeting.html">새봄 소개</a>'
     if fname != "interview.html": crumb += '<a href="interview.html">직업 인터뷰</a>'
@@ -38,7 +38,7 @@ def page(fname, title, crumb_last, en, h1, lead, body, crumbs_mid=True):
 <main class="page"><div class="wrap">
 """
     head = re.sub(r"<title>.*?</title>", f"<title>{title} | 새봄대학교병원</title>", HEAD)
-    out = head + top + body + "\n</div></main>\n" + FOOT + "</body>\n</html>\n"
+    out = head + top + body + "\n</div></main>\n" + FOOT + script + "</body>\n</html>\n"
     open(os.path.join(ROOT, fname), "w", encoding="utf-8").write(out)
     print("wrote", fname)
 
@@ -64,9 +64,17 @@ def detail(p, other):
             code, ratio, cap = qa["photo"]
             s += f'<figure class="iv-fig {"w169" if ratio == "16:9" else "w32"}">{ph(code, "", cap)}<figcaption>{cap}</figcaption></figure>'
         s += "</div></section>\n"
-    s += f"""<section class="iv-sec"><h2>{p['name']} {p['title']}의 하루</h2><p class="iv-sub">{'월요일, 진료가 있는 날을 기준으로 적었어요.' if p['key'] == 'lee' else '낮 근무(데이) 날을 기준으로 적었어요. 이브닝과 나이트 근무는 시간이 달라요.'}</p>
+    if p.get("day_cards"):
+        n = len(p["day_cards"])
+        cards = "".join(f'''<article class="cn-card">{ph(c["code"], "", c["scene"])}<div class="cn-b"><div class="cn-top"><span>{i+1:02d} / {n:02d}</span><span class="cn-fl">{c["place"]}</span></div><div class="cn-time">{c["time"]}</div><h3>{c["title"]}</h3><p class="cn-lead">{c["lead"]}</p><p class="cn-p">{c["desc"]}</p><div><small class="cn-k">이때 꼭 보는 것</small><ul>{"".join(f"<li>{x}</li>" for x in c["points"])}</ul></div><div class="cn-q"><small>도윤 선생님 한마디</small>“{c["quote"]}”</div></div></article>''' for i, c in enumerate(p["day_cards"]))
+        s += f"""<section class="iv-sec iv-daycn"><div class="iv-dh"><div><h2>{p['name']} {p['title']}의 하루</h2><p class="iv-sub">낮 근무(데이) 날의 하루를 카드 {n}장에 담았어요. 옆으로 넘기면 출근부터 퇴근 전 안부 전화까지 차례로 볼 수 있어요. 이브닝과 나이트 근무는 시간이 달라요.</p></div><div class="cn-nav"><button type="button" id="cnPrev" aria-label="이전">‹</button><span id="cnCnt">1 / {n}</span><button type="button" id="cnNext" aria-label="다음">›</button></div></div>
+<div class="cn" id="cn">{cards}</div></section>
+"""
+    else:
+        s += f"""<section class="iv-sec"><h2>{p['name']} {p['title']}의 하루</h2><p class="iv-sub">{'월요일, 진료가 있는 날을 기준으로 적었어요.' if p['key'] == 'lee' else '낮 근무(데이) 날을 기준으로 적었어요. 이브닝과 나이트 근무는 시간이 달라요.'}</p>
 <ol class="iv-day">{''.join(f'<li><time>{t}</time><b>{h}</b><p>{d}</p></li>' for t, h, d in p['day'])}</ol></section>
-<section class="iv-sec"><h2>동료가 말하는 {p['name']}</h2><p class="iv-sub">가까이에서 함께 일하는 두 사람에게 물었어요.</p>
+"""
+    s += f"""<section class="iv-sec"><h2>동료가 말하는 {p['name']}</h2><p class="iv-sub">가까이에서 함께 일하는 두 사람에게 물었어요.</p>
 <div class="iv-col">{''.join(f'<a href="{h}"><p>{t}</p><b>{n}</b><small>{r}</small></a>' for n, r, t, h in p['colleagues'])}</div></section>
 <section class="iv-close"><h2>{p['closing'][0]}</h2>{''.join(f'<p>{x}</p>' for x in p['closing'][1])}
 <div class="btns">{''.join(f'<a href="{h}">{t}</a>' for t, h in p['links'])}</div></section>
@@ -74,7 +82,23 @@ def detail(p, other):
 <a class="iv-next" href="{other['file']}"><div class="mono">{''.join(w[0] for w in other['en'].split())}</div><div><small>다음 인터뷰 · {other['job']}</small><h3>{other['headline']}</h3><p>{other['name']} {other['title']} · {other['role']}</p></div></a>
 """
     page(p["file"], f"{p['name']} {p['title']} 인터뷰", f"{p['name']} {p['title']}", "Interview", f"{p['name']} {p['title']} 인터뷰",
-         p["card_lead"], s)
+         p["card_lead"], s, script=CN_JS if p.get("day_cards") else "")
+
+# 하루 카드뉴스: 간호부 '장소별 간호'와 같은 동작 (2초마다 넘김, 마우스·손가락을 올리면 멈춤, 마지막 다음 처음으로)
+CN_JS = """<script>
+(function(){var c=document.getElementById('cn');if(!c)return;var cards=c.querySelectorAll('.cn-card'),n=cards.length,cnt=document.getElementById('cnCnt'),i=0,t=null,hold=false,st;
+function pos(k){return cards[k].offsetLeft-cards[0].offsetLeft}
+function show(){cnt.textContent=(i+1)+' / '+n}
+function go(k){i=(k+n)%n;c.scrollTo({left:pos(i),behavior:'smooth'});show()}
+function upd(){var s=c.scrollLeft,b=0,d=1e9;for(var k=0;k<n;k++){var x=Math.abs(pos(k)-s);if(x<d){d=x;b=k}}i=b;show()}
+function restart(){clearInterval(t);t=setInterval(function(){if(!hold&&!document.hidden)go(i+1)},2000)}
+c.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(upd,120)});
+document.getElementById('cnPrev').onclick=function(){go(i-1);restart()};document.getElementById('cnNext').onclick=function(){go(i+1);restart()};
+c.addEventListener('mouseenter',function(){hold=true});c.addEventListener('mouseleave',function(){hold=false;restart()});
+c.addEventListener('touchstart',function(){hold=true},{passive:true});c.addEventListener('touchend',function(){hold=false;restart()},{passive:true});
+show();restart()})();
+</script>
+"""
 
 LIST_CODE = {"lee": "IV-05", "jang": "IV-16"}
 

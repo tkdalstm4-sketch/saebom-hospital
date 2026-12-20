@@ -13,7 +13,9 @@ for f in sorted(os.listdir(ROOT)):
     if not f.endswith(".html"): continue
     t = open(os.path.join(ROOT, f), encoding="utf-8").read()
     for m in pat.finditer(t):
-        hs = re.findall(r"<h[123][^>]*>(.*?)</h[123]>", t[:m.start()], re.S)
+        before = t[:m.start()]; k = before.rfind('<article class="cn-card">')
+        in_card = k != -1 and "</article>" not in before[k:]   # 카드뉴스 안 사진은 카드 제목이 사진 뒤에 와서, 섹션 제목(h2)을 써요
+        hs = re.findall(r"<h[12][^>]*>(.*?)</h[12]>" if in_card else r"<h[123][^>]*>(.*?)</h[123]>", before, re.S)
         sec = re.sub(r"<[^>]+>", "", hs[-1]).strip() if hs else ""
         empty[m.group(1)] = (f, sec)
 # 간호사 프로필(P-xx)은 이니셜 원이라 별도: 사진이 아직 안 들어갔으면 요청에 포함
