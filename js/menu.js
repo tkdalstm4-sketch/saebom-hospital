@@ -16,7 +16,7 @@ var css="\
 .mm-full .top b{font-family:var(--title,inherit);font-size:24px;font-weight:400}\
 .mm-full .x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line,#e5e7ea);background:#fff;font-size:22px;line-height:1;cursor:pointer}\
 .mm-full .grid{max-width:var(--max,1240px);margin:0 auto;padding:8px 32px 60px;display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px}\
-.mm-full h3{font-size:17px;font-weight:700;padding-bottom:10px;margin-bottom:10px;border-bottom:2px solid var(--brand-key,#8FCFCB)}\
+.mm-full section{padding:0!important;margin:0;background:none}.mm-full h3{font-size:17px;font-weight:700;padding-bottom:10px;margin-bottom:10px;border-bottom:2px solid var(--brand-key,#8FCFCB)}\
 .mm-full h3 a{font-size:17px;font-weight:700}\
 .mm-full ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}\
 .lnb .soon{color:#a3a8ae;cursor:default}\
