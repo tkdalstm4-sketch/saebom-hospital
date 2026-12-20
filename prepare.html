@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진료 준비 가이드 | 새봄대학교병원</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap">
+<link rel="stylesheet" href="css/sub.css">
+
+</head>
+<body>
+<div class="util"><div class="wrap">
+  <div class="util-l"><span>대표전화 <b>[미정]</b></span><a class="er-btn" href="index.html#er">소아응급 24시</a><a href="#">진료협력(의료인)</a></div>
+  <div class="util-r"><a href="#">로그인</a><a href="#">내 아이 차트</a><a href="#">글자 크기 +</a><a href="#">EN</a></div>
+</div></div>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html"><span class="mark">로고</span>새봄대학교병원</a>
+  <nav class="gnb" aria-label="주요 메뉴"><a href="first-visit.html">진료 안내</a><a href="dept.html">진료과·센터</a><a href="doctor.html">의료진</a><a href="prepare.html" class="on">보호자 안내</a><a href="#">아이와 함께</a><a href="#">건강정보</a><a href="#">새봄 소개</a></nav>
+  <div class="nav-r">
+    <a class="pill" href="dept.html">마음건강센터</a>
+    <a class="ico s" href="#" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+    <a class="ico" href="#" aria-label="전체 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
+  </div>
+</div></header>
+<div class="sub-top"><div class="wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span>보호자 안내</span><span>진료 준비 가이드</span></nav>
+  <div class="en">Prepare for Your Visit</div>
+  <h1>진료 준비 가이드</h1>
+  <p class="lead">방문 유형과 아이 나이를 고르면 맞는 안내가 나와요.</p>
+  <nav class="lnb" aria-label="하위 메뉴"><a href="first-visit.html">처음 오셨나요</a><a href="prepare.html" class="on">진료 준비 가이드</a><a href="#">입원 생활</a><a href="#">편의시설</a><a href="#">보호자 지원</a><a href="#">자주 묻는 질문</a></nav>
+</div></div>
+<main class="page"><div class="wrap">
+
+<!-- ① 방문 유형 -->
+<section class="blk">
+  <span class="no">① 방문 유형</span>
+  <h2 style="font-size:24px;font-weight:700;margin-bottom:18px">어떤 일로 오시나요?</h2>
+  <div class="pick" id="pickType">
+    <button aria-pressed="true" data-v="외래">외래 진료<small>진료실에서 만나요</small></button>
+    <button aria-pressed="false" data-v="검사">검사<small>채혈 · MRI · 심리검사</small></button>
+    <button aria-pressed="false" data-v="수술·시술">수술 · 시술<small>당일 · 입원 수술</small></button>
+    <button aria-pressed="false" data-v="입원">입원<small>병실에서 지내요</small></button>
+    <button aria-pressed="false" data-v="응급">응급<small>지금 아파요</small></button>
+  </div>
+</section>
+
+<!-- ② 아이 나이 -->
+<section class="blk">
+  <span class="no">② 아이 나이</span>
+  <h2 style="font-size:24px;font-weight:700;margin-bottom:18px">아이는 몇 살인가요?</h2>
+  <div class="pick" id="pickAge">
+    <button aria-pressed="false" data-v="0–2세">0–2세<small>신생아 · 영아</small></button>
+    <button aria-pressed="true" data-v="3–5세">3–5세<small>유아</small></button>
+    <button aria-pressed="false" data-v="6–12세">6–12세<small>어린이</small></button>
+    <button aria-pressed="false" data-v="13–18세">13–18세<small>청소년</small></button>
+  </div>
+</section>
+
+<!-- ③ 결과: 보호자용 / 아이와 함께 읽기 -->
+<section class="blk" id="result">
+  <span class="no">③ 준비 안내</span>
+  <h2 style="font-size:26px;font-weight:700;letter-spacing:-.03em" id="resTitle">외래 진료 · 3–5세</h2>
+  <div class="seg no-print" role="tablist" style="margin-top:20px">
+    <button role="tab" aria-selected="true" data-tab="g">보호자용</button>
+    <button role="tab" aria-selected="false" data-tab="k">아이와 함께 읽기</button>
+    <button role="tab" aria-selected="false" data-tab="s">형제자매</button>
+  </div>
+
+  <div data-pane="g" style="margin-top:28px" class="grid2">
+    <div>
+      <h3 style="font-size:19px;font-weight:700">언제, 어떻게 이야기할까요</h3>
+      <p style="margin-top:8px;color:var(--sub)" id="talkWhen">[나이별 안내 자리] 이 나이는 하루 전에 짧고 쉽게 이야기해 주세요.</p>
+      <h3 style="font-size:19px;font-weight:700;margin-top:28px">준비물 체크리스트</h3>
+      <div class="check" style="margin-top:12px">
+        <label><input type="checkbox">건강보험 정보 · 이전 진료 기록</label>
+        <label><input type="checkbox">먹고 있는 약 (이름 사진도 괜찮아요)</label>
+        <label><input type="checkbox">아이가 좋아하는 장난감이나 책 하나</label>
+        <label><input type="checkbox">간식 · 물 <span class="tbd" id="fastTag">금식 여부 확인</span></label>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:19px;font-weight:700">보호자도 챙겨요</h3>
+      <p style="margin-top:8px;color:var(--sub)">보호자가 편안하면 아이도 덜 긴장해요. 궁금한 점은 미리 적어 오세요.</p>
+      <div class="note" style="margin-top:18px"><b>금식 안내</b> · 검사·수술은 금식 시간이 따로 있어요. 예약 문자의 안내를 따라 주세요.</div>
+      <div class="btns no-print" style="margin-top:22px"><a class="btn" href="#">놀이·준비 전문가에게 묻기</a><button class="btn" onclick="print()">체크리스트 인쇄</button></div>
+    </div>
+  </div>
+
+  <div data-pane="k" hidden style="margin-top:28px">
+    <div class="grid2" style="align-items:center">
+      <div class="ph" style="height:320px;border-radius:var(--r)"><span>그림책 · 영상 자리<br>(캐릭터 미정)</span></div>
+      <div>
+        <p class="calm">병원에 가는 건 벌이 아니에요.</p>
+        <p style="margin-top:16px;font-size:18px;line-height:1.8" id="kidText">[아이에게 읽어 주는 쉬운 문장 자리]<br>오늘은 의사 선생님을 만나요.<br>선생님은 몸이 어떤지 물어보고, 살펴봐요.</p>
+        <div class="btns" style="margin-top:20px"><a class="btn" href="#">사진으로 미리 보기</a><a class="btn" href="#">영상 보기</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div data-pane="s" hidden style="margin-top:28px">
+    <p style="font-size:17px">형제자매도 걱정하고 있어요. 아픈 아이가 왜 병원에 가는지, 언제 돌아오는지 짧게 알려 주세요.</p>
+    <div class="ph" style="height:200px;border-radius:var(--r);margin-top:20px"><span>형제자매용 그림 자리</span></div>
+  </div>
+</section>
+
+</div></main>
+<footer><div class="wrap">
+  <div class="f-top">
+    <div><b>새봄대학교병원</b>새봄대학교 · 온마루 의료재단 <span class="tbd">합류 예정</span><br>주소 [미정]</div>
+    <div class="f-call">대표전화<strong>[미정]</strong><span class="er-line">소아응급실 24시간 [미정]</span></div>
+  </div>
+  <div class="f-links"><a href="#">개인정보 처리방침</a><a href="#">환자 권리와 의무</a><a href="#">웹 접근성</a><a href="#">진료협력</a><a href="#">채용</a><a href="#">후원</a></div>
+  <div class="f-group"><span>함께하는 곳</span><span class="slot">온마루 그룹 로고</span><span class="slot">새봄대학교 로고</span><span class="slot">온마루 의료재단</span></div>
+</div></footer>
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="first-visit.html"><i></i>예약</a><a href="doctor.html"><i></i>의료진</a><a class="er-t" href="index.html#er"><i></i>응급</a><a href="#"><i></i>내 아이</a><a href="#"><i></i>메뉴</a>
+</nav>
+<script>
+(function(){
+  var type='외래',age='3–5세';
+  var talk={'0–2세':'말보다 안아 주기와 익숙한 물건이 도움이 돼요.','3–5세':'하루 전에 짧고 쉽게 이야기해 주세요.','6–12세':'2–3일 전에 무엇을 하는지 솔직하게 알려 주세요.','13–18세':'아이가 직접 묻고 정할 수 있게 해 주세요.'};
+  var kid={'외래':'오늘은 의사 선생님을 만나요.<br>선생님은 몸이 어떤지 물어보고, 살펴봐요.','검사':'오늘은 몸 안을 사진 찍듯이 살펴봐요.<br>움직이지 않으면 금방 끝나요.','수술·시술':'자는 동안 선생님이 아픈 곳을 고쳐 줘요.<br>일어나면 엄마 아빠가 옆에 있어요.','입원':'며칠 동안 병원에서 자요.<br>좋아하는 물건을 가져가도 돼요.','응급':'지금 아픈 곳을 빨리 봐 줄 선생님이 있어요.<br>무서우면 손을 꼭 잡아요.'};
+  function upd(){
+    document.getElementById('resTitle').textContent=(type==='외래'?'외래 진료':type)+' · '+age;
+    document.getElementById('talkWhen').textContent='[나이별 안내 자리] '+talk[age];
+    document.getElementById('kidText').innerHTML='[아이에게 읽어 주는 쉬운 문장 자리]<br>'+kid[type];
+    document.getElementById('fastTag').style.display=(type==='검사'||type==='수술·시술')?'inline-block':'none';
+  }
+  function bind(id,set){
+    var bs=[].slice.call(document.querySelectorAll('#'+id+' button'));
+    bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});set(b.dataset.v);upd()}});
+  }
+  bind('pickType',function(v){type=v});bind('pickAge',function(v){age=v});
+  var tabs=[].slice.call(document.querySelectorAll('.seg button'));
+  tabs.forEach(function(t){t.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t)});
+    [].slice.call(document.querySelectorAll('[data-pane]')).forEach(function(p){p.hidden=p.dataset.pane!==t.dataset.tab})}});
+  upd();
+})();
+</script>
+</body>
+</html>
