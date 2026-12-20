@@ -334,3 +334,30 @@ a.slot:hover{color:#fff;border-color:#9aa0a6}
 .ab-row.r5{grid-template-columns:repeat(5,1fr)}
 .about .ab-row.r5 .ab-node{font-size:17px;padding:22px 14px}
 @media (max-width:900px){.ab-row.r5{grid-template-columns:repeat(2,1fr)}}
+
+/* 의료진 소개 카드: 사진을 자르지 않는 가로형 큰 카드 (2026-12-20)
+   교수 사진은 2:3 세로 비율이라, 사진 칸도 2:3으로 맞춰 얼굴부터 가운까지 다 보이게 해요. */
+.grid2:has(>.doc),.grid3:has(>.doc){grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.doc{flex-direction:row;align-items:stretch;background:#fff}
+.doc[hidden]{display:none}
+.doc .doc-pic{flex:0 0 42%;width:42%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:50% 0;align-self:flex-start}
+.doc .b{padding:28px 28px 26px;gap:6px;justify-content:flex-start}
+.doc small{font-size:14px;font-weight:600;color:var(--brand)}
+.doc h3{font-size:24px;margin-top:2px}
+.doc p{font-size:15px;line-height:1.6;color:#3a3e43}
+.doc .days{margin-top:10px}
+.doc .days span{font-size:13px;padding:2px 9px}
+.doc .btns{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px}
+.doc .btns a{font-size:14px;padding:8px 16px}
+.grid2:has(>.doc)>.card{align-self:start}
+@media (max-width:1100px){.grid2:has(>.doc),.grid3:has(>.doc){gap:18px}.doc .b{padding:22px 20px}.doc h3{font-size:21px}}
+@media (max-width:900px){
+  .grid2:has(>.doc),.grid3:has(>.doc){grid-template-columns:1fr;gap:16px}
+  .doc .doc-pic{flex-basis:40%;width:40%}
+  .doc .b{padding:18px 18px 18px}
+  .doc small{font-size:13px}
+  .doc h3{font-size:20px}
+  .doc p{font-size:14px}
+  .doc .btns{padding-top:14px;gap:6px}
+  .doc .btns a{font-size:13px;padding:7px 13px}
+}
