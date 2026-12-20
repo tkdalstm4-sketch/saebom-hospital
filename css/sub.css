@@ -361,3 +361,6 @@ a.slot:hover{color:#fff;border-color:#9aa0a6}
   .doc .btns{padding-top:14px;gap:6px}
   .doc .btns a{font-size:13px;padding:7px 13px}
 }
+/* 교수 프로필 맨 위 사진도 2:3 그대로 (2026-12-20) */
+.doc-top img.doc-top-pic{height:auto!important;aspect-ratio:2/3;object-fit:cover;object-position:50% 0}
+@media (max-width:900px){.doc-top img.doc-top-pic{width:min(100%,340px)!important;margin:0 auto;display:block}}
