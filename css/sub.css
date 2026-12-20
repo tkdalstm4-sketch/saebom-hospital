@@ -1,8 +1,9 @@
-/* 새봄대학교병원 하위 페이지 공통 (회색 뼈대)
-   브랜드 색이 정해지면 --brand 한 줄만 바꿔요. 홈(index.html)과 같은 값이에요. */
+/* 새봄대학교병원 하위 페이지 공통
+   브랜드 색: 로빈 민트 (2026-12-20 정함). 홈(index.html)과 같은 값이에요. */
 :root{
-  --brand:#5f6368;
-  --brand-soft:#eceef0;
+  --brand:#2B7470;        /* 진한 민트: 버튼, 링크, 강조 글자 */
+    --brand-key:#8FCFCB;    /* 로빈 민트: 큰 면, 띠, 도형 */
+  --brand-soft:#EAF6F5;   /* 옅은 민트 바탕 */
   --ink:#1b1d1f;
   --sub:#6b7076;
   --faint:#a3a8ae;
@@ -13,6 +14,7 @@
   --max:1240px;
   --r:20px;
   --serif:"Marcellus","Times New Roman",serif;
+    --title:"Gowun Dodum","Pretendard Variable",Pretendard,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -238,3 +240,7 @@ footer{background:#25282b;color:#9aa0a6;font-size:14px;padding:64px 0 120px}
 .paper-c p{font-size:13px;color:var(--sub);margin-top:4px}
 a.slot:hover{color:#fff;border-color:#9aa0a6}
 @media (max-width:900px){.ab-row{grid-template-columns:1fr}}
+
+/* 브랜드 서체: 제목과 아이용 문장은 고운돋움 (굵기 하나뿐이라 400) */
+.sub-top h1,.blk-h h2{font-family:var(--title);font-weight:400}
+[data-pane="k"] p,[data-pane="k"] h2,[data-pane="k"] h3,[data-pane="k"] li{font-family:var(--title)}
