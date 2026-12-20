@@ -596,7 +596,16 @@
   function upd(){var i=Math.round(tr.scrollLeft/step());if(tr.scrollLeft>=tr.scrollWidth-tr.clientWidth-4)i=tr.children.length-1;cc.querySelector('.cur').textContent=i+1}
   tr.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
   cc.querySelector('.p').onclick=function(){tr.scrollBy({left:-step(),behavior:'smooth'})};
-  cc.querySelector('.n').onclick=function(){tr.scrollBy({left:step(),behavior:'smooth'})};
+  cc.querySelector('.n').onclick=function(){next();restart()};
+  // 3초마다 다음 카드로 (마지막 다음은 처음으로). 마우스를 올리거나 버튼에 초점이 있으면 잠시 멈춰요.
+  function next(){if(tr.scrollLeft>=tr.scrollWidth-tr.clientWidth-4)tr.scrollTo({left:0,behavior:'smooth'});else tr.scrollBy({left:step(),behavior:'smooth'})}
+  var auto=null,hold=false;
+  function restart(){clearInterval(auto);if(!reduce)auto=setInterval(function(){if(!hold&&!document.hidden)next()},3000)}
+  var csec=tr;
+  csec.addEventListener('mouseenter',function(){hold=true});csec.addEventListener('mouseleave',function(){hold=false});
+  csec.addEventListener('focusin',function(){hold=true});csec.addEventListener('focusout',function(){hold=false});
+  cc.querySelector('.p').addEventListener('click',restart);
+  restart();
 
   // 의료진 슬라이더 (자리표시 데이터, 이름은 이서하 원장만 확정)
   var docs=[
