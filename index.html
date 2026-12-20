@@ -76,6 +76,7 @@
   .ticker button{color:#fff;opacity:.7;font-size:16px;line-height:1}
   .widget{position:fixed;right:24px;top:180px;z-index:40;width:150px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.12)}
   .widget .ph{height:84px}
+  .widget img{display:block;width:100%;height:84px;object-fit:cover}
   .widget div.t{padding:10px 12px 12px;font-size:13px;font-weight:700;line-height:1.4}
   .widget a{display:block;margin-top:8px;text-align:center;background:var(--brand);color:#fff;border-radius:99px;padding:6px 0;font-size:12px}
   .popup{position:fixed;right:24px;bottom:24px;z-index:45;width:270px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.16)}
@@ -86,6 +87,9 @@
   /* ---------- 2. 히어로 ---------- */
   .hero{position:relative;height:calc(100svh - 116px);min-height:560px;overflow:hidden}
   .hero .ph{position:absolute;inset:0;font-size:15px}
+  .hero .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to top,rgba(255,255,255,.9) 0,rgba(255,255,255,.65) 40%,rgba(255,255,255,0) 100%);pointer-events:none}
+  .hero-txt,.hero .marquee{z-index:2}
   .hero-txt{position:absolute;left:0;right:0;bottom:150px}
   .hero-txt .kick{font-size:15px;font-weight:600;color:#3a3e43}
   .hero-txt h1{margin-top:12px;font-size:clamp(30px,3.6vw,46px);font-weight:700;letter-spacing:-.035em;line-height:1.3}
@@ -152,6 +156,8 @@
   .docs .stage{position:relative;margin-top:40px;height:560px}
   .doc-name{position:absolute;left:50%;top:70px;transform:translateX(-50%);white-space:nowrap;font-family:var(--serif);font-size:clamp(80px,11vw,170px);color:#e3e5e8;line-height:1;pointer-events:none;transition:opacity .4s}
   .doc-photo{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:300px;height:470px;border-radius:150px 150px 0 0}
+  .doc-photo.has,.doc-side.has{background:var(--brand-soft)}
+  .doc-photo img,.doc-side img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:opacity .4s}
   .doc-card{position:absolute;left:0;top:120px;width:300px;padding:0;transition:opacity .4s}
   .doc-card .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:99px;padding:4px 12px}
   .doc-card .say{margin-top:16px;font-size:14px;color:var(--sub)}
@@ -221,6 +227,8 @@
   .why-body{position:relative;background:#4a4f55;color:#fff;padding:110px 0}
   .why-body .ph{position:absolute;inset:0;background:#4a4f55;color:#9aa0a6;align-items:flex-start;padding-top:20px}
   .why-body .ph span{background:transparent;border-color:#6b7076}
+  .why-body .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .why-body .bg-dim{position:absolute;inset:0;background:rgba(27,29,31,.72)}
   .why-in{position:relative;display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
   .why-in .q{font-size:18px;font-weight:600}
   .why-in .big{font-family:var(--serif);font-size:clamp(80px,9vw,140px);line-height:1}
@@ -277,6 +285,7 @@
     .popup .ph{height:220px}
     .hero{height:76svh;min-height:480px}
     .hero-txt{bottom:90px}
+    .hero .photo{object-position:18% 40%}
     .tasks .wrap{grid-template-columns:repeat(3,1fr);padding:0}
     .task{border-bottom:1px solid var(--line);padding:18px 6px;font-size:14px}
     .task:first-child{border-left:0}
@@ -314,6 +323,7 @@
   /* 브랜드 서체: 제목은 고운돋움 (굵기 하나뿐이라 400) */
   .hero-txt h1,.sh h2{font-family:var(--title);font-weight:400}
 </style>
+<script src="js/menu.js" defer></script>
 </head>
 <body>
 
@@ -349,7 +359,7 @@
 <!-- 1. 공지 티커 + 첫방문 상담 위젯 + 팝업(최대 3장) -->
 <div class="ticker" id="ticker"><span id="tickerText">[공지] 진료 일정 변경 안내</span><button aria-label="공지 닫기" onclick="this.parentNode.remove()">×</button></div>
 <aside class="widget" aria-label="첫방문 상담">
-  <div class="ph"><span>사진</span></div>
+  <img src="images/photos/A-03.webp" alt="접수대에서 웃으며 안내하는 상담 간호사">
   <div class="t">처음이세요?<br>상담 간호사가 예약을 도와드려요<a href="first-visit.html">첫방문 상담</a></div>
 </aside>
 <aside class="popup" id="popup" aria-label="알림">
@@ -360,7 +370,7 @@
 <main>
   <!-- 2. 히어로 -->
   <section class="hero" style="padding:0">
-    <div class="ph"><span>히어로 사진 (가로 전체)<br>아이 · 보호자 · 의료진이 눈높이를 맞춘 장면</span></div>
+    <img class="photo" src="images/photos/A-01.webp" alt="밝은 진료실에서 의사가 무릎을 꿇고 아이와 눈높이를 맞추고, 보호자가 아이 곁에 서 있는 모습">
     <div class="hero-txt">
       <div class="wrap">
         <div class="kick rv">소아청소년과 · 소아외과 · 소아청소년정신과 · 소아응급</div>
@@ -428,10 +438,10 @@
       <div class="track-x" id="centerTrack">
         <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">Pediatric Emergency</span><h3>소아응급의료센터</h3><p>365일 24시간, 아이만을 위한 응급실</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="#">의료진</a><a href="#">예약</a></div></div></article>
         <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">NICU</span><h3>신생아집중치료센터</h3><p>가장 작은 아기를 위한 집중 치료</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="#">의료진</a><a href="#">예약</a></div></div></article>
-        <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">Heart</span><h3>소아심장센터</h3><p>선천성 심장병 진단부터 수술까지</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="#">의료진</a><a href="#">예약</a></div></div></article>
+        <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">Heart</span><h3>소아심장센터</h3><p>선천성 심장병 진단부터 수술까지</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="doctor-yoon.html">의료진</a><a href="#">예약</a></div></div></article>
         <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">Cancer · Blood</span><h3>소아암·혈액센터</h3><p>긴 치료를 함께 걷는 팀</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="#">의료진</a><a href="#">예약</a></div></div></article>
-        <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">Development</span><h3>발달센터</h3><p>말, 움직임, 배움이 느린 아이</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="#">의료진</a><a href="#">예약</a></div></div></article>
-        <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">Mind</span><h3>마음건강센터</h3><p>소아청소년정신과와 마음 돌봄</p><div class="btns"><a class="pri" href="dept.html">센터 보기</a><a href="#">의료진</a><a href="#">예약</a></div></div></article>
+        <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">Development</span><h3>발달센터</h3><p>말, 움직임, 배움이 느린 아이</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="doctor-oh.html">의료진</a><a href="#">예약</a></div></div></article>
+        <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">Mind</span><h3>마음건강센터</h3><p>소아청소년정신과와 마음 돌봄</p><div class="btns"><a class="pri" href="dept.html">센터 보기</a><a href="dept.html#docs">의료진</a><a href="#">예약</a></div></div></article>
         <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">Day Surgery</span><h3>소아외과·당일수술센터</h3><p>짧게 입원하고 빨리 집으로</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="#">의료진</a><a href="#">예약</a></div></div></article>
       </div>
     </div>
@@ -443,9 +453,9 @@
       <div class="sh rv"><div class="en">Medical Specialists</div><h2>아이 곁의 의료진</h2><p>소아 각 분야의 대학 교수진이 진료합니다.</p></div>
       <div class="stage">
         <div class="doc-name" id="docName">Lee Seoha</div>
-        <div class="doc-photo ph"><span>교수 누끼 사진</span></div>
-        <div class="doc-side l ph"><span>사진</span></div>
-        <div class="doc-side r ph"><span>사진</span></div>
+        <div class="doc-photo has"><img id="docImg" src="images/photos/B-01-cut.webp" alt="이서하 교수"></div>
+        <div class="doc-side l has"><img id="docPrev" src="images/photos/B-03-cut.webp" alt="" loading="lazy"></div>
+        <div class="doc-side r has"><img id="docNext" src="images/photos/B-02-cut.webp" alt="" loading="lazy"></div>
         <div class="ctrl" data-doc><b class="cur">1</b><span>· <i class="tot" style="font-style:normal">3</i></span><button class="p" aria-label="이전 의료진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><button class="n" aria-label="다음 의료진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
         <div class="doc-card" id="docCard">
           <span class="tag" data-f="tag">마음건강센터</span>
@@ -495,7 +505,7 @@
     <div class="wrap">
       <div class="sh rv"><div class="en">With Kids</div><h2>병원 가기 전, 같이 봐요</h2><p>아이 눈높이로 만든 그림책과 영상이에요.</p></div>
       <div class="kgrid">
-        <a class="k rv" href="tour.html"><div class="ph"><span>봄 아기 곰 그림 자리</span></div><div class="b"><h3>병원 미리 보기</h3><p>사진과 가상 투어로 병원을 먼저 둘러봐요.</p></div></a>
+        <a class="k rv" href="tour.html"><div class="ph"><span>병원 입구 사진 자리 (C-08)</span></div><div class="b"><h3>병원 미리 보기</h3><p>사진과 가상 투어로 병원을 먼저 둘러봐요.</p></div></a>
         <a class="k rv" style="--d:.06s" href="books.html"><div class="ph"><span>그림책 표지</span></div><div class="b"><h3>그림책 · 영상</h3><p>주사, 채혈, MRI, 수술, 입원 첫날</p></div></a>
         <a class="k rv" style="--d:.12s" href="teens.html"><div class="ph"><span>사진</span></div><div class="b"><h3>10대 공간</h3><p>청소년 본인이 직접 읽는 페이지</p></div></a>
       </div>
@@ -521,7 +531,7 @@
   <section class="why">
     <div class="marq2" aria-hidden="true"><div class="track">Spring for every child · Spring for every child · Spring for every child · Spring for every child · </div></div>
     <div class="why-body">
-      <div class="ph"><span>배경 사진</span></div>
+      <img class="bg" src="images/photos/A-02.webp" alt="" loading="lazy"><div class="bg-dim"></div>
       <div class="wrap why-in">
         <div><p class="q">왜 새봄인가요?</p><div class="big">Why?</div></div>
         <div>
@@ -611,13 +621,13 @@
 
   // 의료진 슬라이더 (이서하 원장, 윤서준·오세린 교수 2026-12-20 추가)
   var docs=[
-    {en:'Lee Seoha',tag:'마음건강센터',say:'아이가 하고 싶은 말을 먼저 듣습니다',name:'이서하 교수',sp:['소아청소년정신과','불안 · 우울','ADHD'],days:['월 오전','수 오후'],link:'doctor.html'},
-    {en:'Yoon Seojun',tag:'소아심장센터',say:'작은 심장 소리도 끝까지 듣습니다',name:'윤서준 교수',sp:['소아심장','선천성 심장병','부정맥'],days:['화 오전','목 오전'],link:'doctor-yoon.html'},
-    {en:'Oh Serin',tag:'발달센터',say:'아이의 속도에 맞춰 함께 걷습니다',name:'오세린 교수',sp:['소아신경','발달 지연','열성경련'],days:['월 오후','금 오전'],link:'doctor-oh.html'}
+    {en:'Lee Seoha',tag:'마음건강센터',say:'아이가 하고 싶은 말을 먼저 듣습니다',name:'이서하 교수',sp:['소아청소년정신과','불안 · 우울','ADHD'],days:['월 오전','수 오후'],link:'doctor.html',img:'B-01'},
+    {en:'Yoon Seojun',tag:'소아심장센터',say:'작은 심장 소리도 끝까지 듣습니다',name:'윤서준 교수',sp:['소아심장','선천성 심장병','부정맥'],days:['화 오전','목 오전'],link:'doctor-yoon.html',img:'B-02'},
+    {en:'Oh Serin',tag:'발달센터',say:'아이의 속도에 맞춰 함께 걷습니다',name:'오세린 교수',sp:['소아신경','발달 지연','열성경련'],days:['월 오후','금 오전'],link:'doctor-oh.html',img:'B-03'}
   ],di=0,dc=document.querySelector('[data-doc]'),card=document.getElementById('docCard'),dn=document.getElementById('docName');
   function showDoc(i){
     di=(i+docs.length)%docs.length;var d=docs[di];
-    card.style.opacity=0;dn.style.opacity=0;
+    card.style.opacity=0;dn.style.opacity=0;document.getElementById('docImg').style.opacity=0;
     setTimeout(function(){
       dn.textContent=d.en;
       card.querySelector('[data-f=tag]').textContent=d.tag;
@@ -626,8 +636,12 @@
       card.querySelector('[data-f=sp]').innerHTML=d.sp.map(function(s){return '<li>'+s+'</li>'}).join('');
       card.querySelector('[data-f=days]').innerHTML=d.days.map(function(s){return '<span>'+s+'</span>'}).join('');
       card.querySelector('[data-f=link]').href=d.link;
+      var P='images/photos/',n=docs.length;
+      var im=document.getElementById('docImg');im.src=P+d.img+'-cut.webp';im.alt=d.name;
+      document.getElementById('docPrev').src=P+docs[(di-1+n)%n].img+'-cut.webp';
+      document.getElementById('docNext').src=P+docs[(di+1)%n].img+'-cut.webp';
       dc.querySelector('.cur').textContent=di+1;
-      card.style.opacity=1;dn.style.opacity=1;
+      card.style.opacity=1;dn.style.opacity=1;document.getElementById('docImg').style.opacity=1;
     },reduce?0:250);
   }
   dc.querySelector('.p').onclick=function(){showDoc(di-1)};

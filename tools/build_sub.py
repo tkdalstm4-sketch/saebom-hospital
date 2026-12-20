@@ -16,6 +16,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Marcellus&display=swap">
 <link rel="stylesheet" href="css/sub.css">
+<script src="js/menu.js" defer></script>
 {extra_css}
 </head>
 <body>
@@ -64,8 +65,11 @@ FOOT = """
 def page(fname, title, active, crumb, en, h1, lead, lnb, lnb_on, body, script="", extra_css=""):
     on = ' class="on"'
     gnb = "".join(f'<a href="{h}"{on if t == active else ""}>{t}</a>' for t, h in GNB)
-    crumb_html = "".join(f"<span>{c}</span>" for c in crumb)
-    lnb_html = "".join(f'<a href="{h}"{on if t == lnb_on else ""}>{t}</a>' for t, h in lnb)
+    sec = dict(GNB)
+    crumb_html = "".join((f'<a href="{sec[c]}">{c}</a>' if i == 0 and c in sec else f"<span>{c}</span>")
+                         for i, c in enumerate(crumb))
+    lnb_html = "".join((f'<a href="{h}"{on if t == lnb_on else ""}>{t}</a>' if h != "#"
+                        else f'<span class="soon" title="준비 중인 페이지예요">{t}</span>') for t, h in lnb)
     html = HEAD.format(title=title, extra_css=extra_css, gnb=gnb, crumb=crumb_html, en=en, h1=h1,
                        lead=lead, lnb=lnb_html) + body + FOOT.format(script=script)
     with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
@@ -75,11 +79,13 @@ def page(fname, title, active, crumb, en, h1, lead, lnb, lnb_on, body, script=""
 
 # ---------------------------------------------------------------- 1. 진료과
 DEPT_LNB = [("소아청소년과", "#"), ("소아외과계", "#"), ("소아청소년정신과", "dept.html"), ("진료지원과", "#"),
-            ("전문센터", "#"), ("질환·증상으로 찾기", "#")]
+            ("전문센터", "#"), ("질환·증상으로 찾기", "diseases.html")]
 
-def doc_card(name, role, sp, days, link="doctor.html"):
+def doc_card(name, role, sp, days, link="doctor.html", img=None):
     d = "".join(f"<span>{x}</span>" for x in days)
-    return f"""<article class="doc"><div class="ph"><span>교수 사진</span></div><div class="b"><small>{role}</small><h3>{name}</h3><p>{sp}</p><div class="days">{d}</div><div class="btns"><a class="pri" href="{link}">자세히 보기</a><a href="#">진료예약</a></div></div></article>"""
+    pic = (f'<img class="doc-pic" src="images/photos/{img}.webp" alt="{name}" loading="lazy">' if img
+           else '<div class="ph"><span>교수 사진</span></div>')
+    return f"""<article class="doc">{pic}<div class="b"><small>{role}</small><h3>{name}</h3><p>{sp}</p><div class="days">{d}</div><div class="btns"><a class="pri" href="{link}">자세히 보기</a><a href="#">진료예약</a></div></div></article>"""
 
 dept_body = f"""
 <!-- ① 과 소개 + 버튼 -->
@@ -105,9 +111,9 @@ dept_body = f"""
 <section class="blk" id="docs">
   <div class="blk-h"><div><span class="no">③ 의료진</span><h2>소아청소년정신과 의료진</h2></div><a class="more" href="doctor.html">전체 보기 →</a></div>
   <div class="grid3">
-    {doc_card("이서하 교수", "병원장 · 소아청소년정신과", "불안 · 우울 · ADHD", ["월 오전", "수 오후"])}
-    {doc_card("[의료진 이름] 교수", "소아청소년정신과", "[전문분야]", ["화 오전", "목 오후"], "#")}
-    {doc_card("[의료진 이름] 교수", "소아청소년정신과", "[전문분야]", ["수 오전", "금 오전"], "#")}
+    {doc_card("이서하 교수", "병원장 · 소아청소년정신과", "불안 · 우울 · ADHD", ["월 오전", "수 오후"], img="B-01")}
+    {doc_card("[의료진 이름] 교수", "소아청소년정신과", "[전문분야]", ["화 오전", "목 오후"], "#", img="B-04")}
+    {doc_card("[의료진 이름] 교수", "소아청소년정신과", "[전문분야]", ["수 오전", "금 오전"], "#", img="B-05")}
   </div>
 </section>
 
@@ -182,7 +188,7 @@ def doc_body_for(name, role, dept_line, promise, age, slots, chips, career1):
 <!-- ① 기본 정보 -->
 <section class="blk">
   <div style="display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:start" class="doc-top">
-    <div class="ph" style="height:420px;border-radius:var(--r)"><span>교수 사진 (가능하면 짧은 영상)</span></div>
+    <img class="doc-top-pic" src="images/photos/{DOC_IMG[name]}.webp" alt="{name} 교수" style="width:100%;height:420px;object-fit:cover;object-position:50% 0;border-radius:var(--r);background:var(--brand-soft)">
     <div>
       <span class="no">① 기본 정보</span>
       <p style="font-size:14px;color:var(--sub)">{dept_line}</p>
@@ -240,7 +246,8 @@ def doc_body_for(name, role, dept_line, promise, age, slots, chips, career1):
 </section>
 """
 
-doc_css = "<style>@media (max-width:900px){.doc-top{grid-template-columns:1fr!important}.doc-top .ph{height:300px!important}}</style>"
+DOC_IMG = {"이서하": "B-01", "윤서준": "B-02", "오세린": "B-03"}
+doc_css = "<style>@media (max-width:900px){.doc-top{grid-template-columns:1fr!important}.doc-top .ph,.doc-top .doc-top-pic{height:340px!important}}</style>"
 DOCTORS = [
     # 파일, 이름, 직함, 소속 줄, 진료 약속, 대상 연령, 외래, 진료 질환, 첫 경력
     ("doctor.html", "이서하", "교수 · 병원장", "소아청소년정신과 · 마음건강센터", "아이가 하고 싶은 말을 먼저 듣습니다",
@@ -1270,7 +1277,7 @@ greet_body = f"""
 <!-- ① 병원장 인사말 -->
 <section class="blk">
   <div class="grid2" style="align-items:center">
-    <div class="ph" style="height:380px;border-radius:var(--r)"><span>병원장 사진</span></div>
+    <img src="images/photos/B-01.webp" alt="새봄대학교병원 병원장 이서하" style="width:100%;height:380px;object-fit:cover;object-position:50% 0;border-radius:var(--r)">
     <div>
       <span class="no">① 병원장 인사말</span>
       <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">[인사말 제목 자리]</h2>
@@ -1650,3 +1657,75 @@ career_body = f"""
 </section>
 """
 about("careers.html", "채용", "Careers", "새봄대학교병원에서 함께 일할 사람을 찾아요.", career_body, script=FILTER_JS)
+
+
+# ---------------------------------------------------------------- 메뉴 스크립트 (모든 페이지 공통)
+# 위 메뉴(GNB)에 마우스를 올리면 하위 메뉴가 펼쳐지고, ☰ 전체 메뉴와 모바일 '메뉴'는 전체 메뉴를 열어요.
+# 아직 없는 페이지("#")는 '준비 중'으로 보여 줘요. 메뉴를 바꿀 땐 위 *_LNB 목록만 고치고 이 스크립트를 다시 돌려요.
+import json
+SECTIONS = [
+    ("진료 안내", "first-visit.html", CARE_LNB),
+    ("진료과·센터", "dept.html", DEPT_LNB),
+    ("의료진", "doctor.html", DOC_LNB + [("이서하 교수", "doctor.html"), ("윤서준 교수", "doctor-yoon.html"), ("오세린 교수", "doctor-oh.html")]),
+    ("보호자 안내", "prepare.html", GUARD_LNB),
+    ("아이와 함께", "tour.html", KIDS_LNB),
+    ("건강정보", "diseases.html", HEALTH_LNB),
+    ("새봄 소개", "greeting.html", ABOUT_LNB),
+]
+menu_data = [{"t": t, "h": h, "c": [[a, b] for a, b in c]} for t, h, c in SECTIONS]
+MENU_JS = """/* 새봄대학교병원 메뉴 (tools/build_sub.py가 만들어요. 직접 고치지 말고 build_sub.py의 메뉴 목록을 고쳐 주세요) */
+(function(){
+var M=%s;
+var css="\\
+.mm-drop{position:absolute;left:0;right:0;top:100%%;background:#fff;border-bottom:1px solid var(--line,#e5e7ea);box-shadow:0 10px 24px rgba(0,0,0,.06);display:none}\\
+.mm-drop.on{display:block}\\
+.mm-drop .in{max-width:var(--max,1240px);margin:0 auto;padding:22px 32px 26px;display:flex;align-items:flex-start;gap:40px}\\
+.mm-drop .ttl{font-family:var(--title,inherit);font-size:22px;min-width:150px}\\
+.mm-drop ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(150px,auto));gap:10px 32px}\\
+.mm-drop a,.mm-full a{color:var(--ink,#1b1d1f);font-size:15px;font-weight:500}\\
+.mm-drop a:hover,.mm-full a:hover{color:var(--brand,#2B7470);text-decoration:underline}\\
+.mm-soon{color:#a3a8ae;font-size:15px}.mm-soon em{font-style:normal;font-size:11px;margin-left:6px;border:1px solid #d5d8dc;border-radius:99px;padding:1px 6px}\\
+.mm-full{position:fixed;inset:0;z-index:200;background:#fff;overflow:auto;display:none}\\
+.mm-full.on{display:block}\\
+.mm-full .top{display:flex;justify-content:space-between;align-items:center;max-width:var(--max,1240px);margin:0 auto;padding:22px 32px}\\
+.mm-full .top b{font-family:var(--title,inherit);font-size:24px;font-weight:400}\\
+.mm-full .x{width:42px;height:42px;border-radius:50%%;border:1px solid var(--line,#e5e7ea);background:#fff;font-size:22px;line-height:1;cursor:pointer}\\
+.mm-full .grid{max-width:var(--max,1240px);margin:0 auto;padding:8px 32px 60px;display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px}\\
+.mm-full h3{font-size:17px;font-weight:700;padding-bottom:10px;margin-bottom:10px;border-bottom:2px solid var(--brand-key,#8FCFCB)}\\
+.mm-full h3 a{font-size:17px;font-weight:700}\\
+.mm-full ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}\\
+.lnb .soon{color:#a3a8ae;cursor:default}\\
+@media (max-width:900px){.mm-drop{display:none!important}.mm-full .grid{grid-template-columns:1fr 1fr;gap:28px 20px;padding:4px 20px 100px}.mm-full .top{padding:18px 20px}}\\
+@media (max-width:560px){.mm-full .grid{grid-template-columns:1fr}}";
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+function li(c){return '<li>'+(c[1]==='#'?'<span class="mm-soon">'+c[0]+'<em>준비 중</em></span>':'<a href="'+c[1]+'">'+c[0]+'</a>')+'</li>';}
+var hd=document.querySelector('header'),gnb=document.querySelector('.gnb');
+if(hd&&gnb){
+  var dp=document.createElement('div');dp.className='mm-drop';dp.setAttribute('role','region');dp.setAttribute('aria-label','하위 메뉴');hd.appendChild(dp);
+  var t;function show(i){clearTimeout(t);var m=M[i];dp.innerHTML='<div class="in"><div class="ttl">'+m.t+'</div><ul>'+m.c.map(li).join('')+'</ul></div>';dp.classList.add('on');}
+  function hide(){t=setTimeout(function(){dp.classList.remove('on')},120);}
+  [].slice.call(gnb.querySelectorAll('a')).forEach(function(a){
+    var i=-1;M.forEach(function(m,k){if(m.t===a.textContent.trim())i=k});if(i<0)return;
+    a.setAttribute('aria-haspopup','true');
+    a.addEventListener('mouseenter',function(){show(i)});a.addEventListener('focus',function(){show(i)});
+  });
+  gnb.addEventListener('mouseleave',hide);dp.addEventListener('mouseenter',function(){clearTimeout(t)});dp.addEventListener('mouseleave',hide);
+  dp.addEventListener('focusout',function(e){if(!dp.contains(e.relatedTarget)&&!gnb.contains(e.relatedTarget))hide()});
+}
+var fm=document.createElement('div');fm.className='mm-full';fm.setAttribute('role','dialog');fm.setAttribute('aria-modal','true');fm.setAttribute('aria-label','전체 메뉴');
+fm.innerHTML='<div class="top"><b>전체 메뉴</b><button class="x" type="button" aria-label="전체 메뉴 닫기">×</button></div><div class="grid">'+
+  M.map(function(m){return '<section><h3><a href="'+m.h+'">'+m.t+'</a></h3><ul>'+m.c.map(li).join('')+'</ul></section>'}).join('')+'</div>';
+document.body.appendChild(fm);
+var last=null;
+function open(e){if(e)e.preventDefault();last=document.activeElement;fm.classList.add('on');document.body.style.overflow='hidden';fm.querySelector('.x').focus();}
+function close(){fm.classList.remove('on');document.body.style.overflow='';if(last&&last.focus)last.focus();}
+fm.querySelector('.x').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(fm.classList.contains('on'))close();var d=document.querySelector('.mm-drop');if(d)d.classList.remove('on');}});
+[].slice.call(document.querySelectorAll('[aria-label="전체 메뉴"]')).forEach(function(b){b.addEventListener('click',open)});
+[].slice.call(document.querySelectorAll('.tabbar a')).forEach(function(a){if(a.textContent.trim()==='메뉴')a.addEventListener('click',open)});
+})();
+""" % json.dumps(menu_data, ensure_ascii=False)
+os.makedirs(os.path.join(ROOT, "js"), exist_ok=True)
+with open(os.path.join(ROOT, "js", "menu.js"), "w", encoding="utf-8") as f:
+    f.write(MENU_JS)
+print("wrote js/menu.js")
