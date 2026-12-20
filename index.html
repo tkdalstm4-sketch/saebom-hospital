@@ -9,15 +9,15 @@
 <meta property="og:image" content="https://saebom-hospital.pages.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<title>새봄대학교병원 | 홈 뼈대</title>
-<meta name="description" content="새봄대학교병원 홈페이지 뼈대 (회색 와이어프레임)">
+<title>새봄대학교병원 | 소아 중점 대학병원</title>
+<meta name="description" content="태어나서 열여덟 살까지, 아이의 몸과 마음 그리고 가족을 함께 돌보는 세종의 소아 중점 대학병원입니다.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Marcellus&display=swap">
 <style>
   /* ============================================================
      브랜드 색: 로빈 민트 (2026-12-20 정함, 브랜드 자산 정리본 기준)
-     사진·로고·캐릭터 자리는 아직 회색 상자예요.
+     빈 사진 칸은 옅은 민트로 둬요.
      ============================================================ */
   :root{
     --brand:#2B7470;        /* 진한 민트: 버튼, 링크, 강조 글자 */
@@ -28,7 +28,7 @@
     --faint:#a3a8ae;
     --line:#e5e7ea;
     --bg:#ffffff;
-    --ph:#dfe2e5;
+    --ph:#EAF6F5;
     --ph-ink:#7d838a;
     --alert:#c8372d;
     --max:1240px;
@@ -109,7 +109,8 @@
   .tasks .wrap{display:grid;grid-template-columns:repeat(6,1fr)}
   .task{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 8px;font-size:15px;font-weight:600;border-right:1px solid var(--line)}
   .task:first-child{border-left:1px solid var(--line)}
-  .task i{width:44px;height:44px;border-radius:14px;background:var(--brand-soft);display:grid;place-items:center;font-style:normal;font-size:11px;color:var(--faint)}
+  .task i{width:44px;height:44px;border-radius:14px;background:var(--brand-soft);display:grid;place-items:center;font-style:normal;color:var(--brand)}
+  .task i svg{width:24px;height:24px}
   .task:hover{background:#fafbfb}
   .er{background:#fbeceb;border-bottom:1px solid #f3d3d0}
   .er .wrap{display:flex;align-items:center;gap:24px;height:64px;font-size:15px}
@@ -189,7 +190,7 @@
   .team .sh{max-width:720px;margin:0 auto}
   .cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px;text-align:left}
   .c4{position:relative;height:380px;border-radius:var(--r);overflow:hidden;background:#3b3f44;color:#fff}
-  .c4 .ph{position:absolute;inset:0;background:#4a4f55;color:#b6bbc1;align-items:flex-start;padding-top:64px}
+  .c4 .ph{position:absolute;inset:0;background:#2f6f6b}
   .c4 .ph span{background:rgba(0,0,0,.2);border-color:#6b7076}
   .c4 .en{position:absolute;right:22px;top:20px;font-family:var(--serif);font-size:22px}
   .c4 .t{position:absolute;left:24px;right:24px;bottom:26px}
@@ -270,7 +271,7 @@
   .f-links{display:flex;flex-wrap:wrap;gap:18px;padding:24px 0;border-bottom:1px solid #3a3e43}
   .f-links a:first-child{color:#fff;font-weight:700}
   .f-group{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:24px}
-  .f-group .slot{border:1px dashed #555a60;border-radius:8px;padding:8px 14px;font-size:12px}
+  .f-group .slot{font-size:13px;color:#c5c9ce}
 
   /* 모바일 하단 탭 */
   .tabbar{display:none}
@@ -335,7 +336,7 @@
     .f-call{text-align:left}
     .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;height:64px;background:#fff;border-top:1px solid var(--line)}
     .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600}
-    .tabbar i{width:22px;height:22px;border-radius:7px;background:var(--brand-soft)}
+    .tabbar i{width:22px;height:22px;display:grid;place-items:center;color:var(--brand)}.tabbar i svg{width:22px;height:22px}.tabbar .er-t i{color:currentColor}
     .tabbar a.er-t{color:var(--alert)}
     .tabbar a.er-t i{background:#fbeceb}
   }
@@ -355,7 +356,7 @@
 <!-- 헤더 유틸 바 -->
 <div class="util">
   <div class="wrap">
-    <div class="util-l"><span>대표전화 <b>[미정]</b></span><a class="er-btn" href="#er">소아응급 24시</a><a href="#">진료협력(의료인)</a></div>
+    <div class="util-l"><span>대표전화 <b>1500-0000</b></span><a class="er-btn" href="#er">소아응급 24시</a><a href="#">진료협력(의료인)</a></div>
     <div class="util-r"><a href="#">로그인</a><a href="#">내 아이 차트</a><a href="#">글자 크기 +</a><a href="#">EN</a></div>
   </div>
 </div>
@@ -382,13 +383,13 @@
 </header>
 
 <!-- 1. 공지 티커 + 첫방문 상담 위젯 + 팝업(최대 3장) -->
-<div class="ticker" id="ticker"><span id="tickerText">[공지] 진료 일정 변경 안내</span><button aria-label="공지 닫기" onclick="this.parentNode.remove()">×</button></div>
+<div class="ticker" id="ticker"><span id="tickerText">[공지] 연말연시 외래 진료 일정 변경 안내</span><button aria-label="공지 닫기" onclick="this.parentNode.remove()">×</button></div>
 <aside class="widget" aria-label="첫방문 상담">
   <img src="images/photos/A-03.webp" alt="접수대에서 웃으며 안내하는 상담 간호사">
   <div class="t">처음이세요?<br>상담 간호사가 예약을 도와드려요<a href="first-visit.html">첫방문 상담</a></div>
 </aside>
 <aside class="popup" id="popup" aria-label="알림">
-  <div class="ph"><span>팝업 이미지 자리<br>(응급·진료 변경만, 최대 3장)</span></div>
+  <div class="ph"></div>
   <div class="foot"><a href="#" onclick="document.getElementById('popup').remove();return false">다시 보지 않기</a><span><b>1 / 3</b> <a href="#" onclick="document.getElementById('popup').remove();return false">닫기</a></span></div>
 </aside>
 
@@ -408,19 +409,19 @@
   <!-- 3. 과업 바 6칸 -->
   <nav class="tasks" aria-label="자주 찾는 메뉴">
     <div class="wrap">
-      <a class="task" href="#"><i>아이콘</i>진료예약</a>
-      <a class="task" href="first-visit.html"><i>아이콘</i>첫방문 상담</a>
-      <a class="task" href="doctor.html"><i>아이콘</i>의료진 찾기</a>
-      <a class="task" href="#"><i>아이콘</i>진료시간표</a>
-      <a class="task" href="prepare.html"><i>아이콘</i>진료 준비 가이드</a>
-      <a class="task" href="#"><i>아이콘</i>오시는 길</a>
+      <a class="task" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>진료예약</a>
+      <a class="task" href="first-visit.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17H6.5A2.5 2.5 0 0 1 4 14.5z"/></svg></i>첫방문 상담</a>
+      <a class="task" href="doctor.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.4-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9"/><circle cx="17" cy="16.5" r="2.8"/><path d="M19 18.5l2 2"/></svg></i>의료진 찾기</a>
+      <a class="task" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i>진료시간표</a>
+      <a class="task" href="prepare.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.5 12.5l2.5 2.5 4.5-5"/></svg></i>진료 준비 가이드</a>
+      <a class="task" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></i>오시는 길</a>
     </div>
   </nav>
 
   <!-- 4. 소아응급 띠 -->
   <div class="er" id="er">
     <div class="wrap">
-      <b>지금 아이가 아파요</b><span>소아응급실 365일 24시간 · 대상 연령 <span class="tbd">미정</span></span>
+      <b>지금 아이가 아파요</b><span>소아응급실 365일 24시간 · 만 18세 이하</span>
       <div class="links"><a href="#">응급실 전화</a><a href="#">오시는 길</a><a href="emergency.html">응급실에 가야 할까요?</a></div>
     </div>
   </div>
@@ -430,10 +431,10 @@
     <div class="wrap">
       <div class="sh rv"><div class="en">By Age</div><h2>우리 아이는 몇 살인가요?</h2><p>나이에 맞는 진료 준비, 건강정보, 아이와 함께 볼 자료를 모았어요.</p></div>
       <div class="ages">
-        <a class="age rv" href="growth.html#age-0"><div class="ph"><span>일러스트</span></div><b>0–2세</b><small>신생아 · 영아</small><p>예방접종, 수유, 첫 열</p></a>
-        <a class="age rv" style="--d:.06s" href="growth.html#age-3"><div class="ph"><span>일러스트</span></div><b>3–5세</b><small>유아</small><p>성장 · 발달, 첫 병원 가기</p></a>
-        <a class="age rv" style="--d:.12s" href="growth.html#age-6"><div class="ph"><span>일러스트</span></div><b>6–12세</b><small>어린이</small><p>검사 · 수술 준비, 병원학교</p></a>
-        <a class="age rv" style="--d:.18s" href="growth.html#age-13"><div class="ph"><span>일러스트</span></div><b>13–18세</b><small>청소년</small><p>10대 공간, 마음건강</p></a>
+        <a class="age rv" href="growth.html#age-0"><div class="ph"></div><b>0–2세</b><small>신생아 · 영아</small><p>예방접종, 수유, 첫 열</p></a>
+        <a class="age rv" style="--d:.06s" href="growth.html#age-3"><div class="ph"></div><b>3–5세</b><small>유아</small><p>성장 · 발달, 첫 병원 가기</p></a>
+        <a class="age rv" style="--d:.12s" href="growth.html#age-6"><div class="ph"></div><b>6–12세</b><small>어린이</small><p>검사 · 수술 준비, 병원학교</p></a>
+        <a class="age rv" style="--d:.18s" href="growth.html#age-13"><div class="ph"></div><b>13–18세</b><small>청소년</small><p>10대 공간, 마음건강</p></a>
       </div>
     </div>
   </section>
@@ -446,13 +447,13 @@
         <div class="ctrl" data-for="centerTrack"><b class="cur">1</b><span>· <i class="tot" style="font-style:normal">7</i></span><button class="p" aria-label="이전 센터"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><button class="n" aria-label="다음 센터"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
       </div>
       <div class="track-x" id="centerTrack">
-        <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">Pediatric Emergency</span><h3>소아응급의료센터</h3><p>365일 24시간, 아이만을 위한 응급실</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="#">의료진</a><a href="#">예약</a></div></div></article>
-        <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">NICU</span><h3>신생아집중치료센터</h3><p>가장 작은 아기를 위한 집중 치료</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="#">의료진</a><a href="#">예약</a></div></div></article>
-        <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">Heart</span><h3>소아심장센터</h3><p>선천성 심장병 진단부터 수술까지</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="doctor-yoon.html">의료진</a><a href="#">예약</a></div></div></article>
-        <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">Cancer · Blood</span><h3>소아암·혈액센터</h3><p>긴 치료를 함께 걷는 팀</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="#">의료진</a><a href="#">예약</a></div></div></article>
-        <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">Development</span><h3>발달센터</h3><p>말, 움직임, 배움이 느린 아이</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="doctor-oh.html">의료진</a><a href="#">예약</a></div></div></article>
-        <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">Mind</span><h3>마음건강센터</h3><p>소아청소년정신과와 마음 돌봄</p><div class="btns"><a class="pri" href="dept.html">센터 보기</a><a href="dept.html#docs">의료진</a><a href="#">예약</a></div></div></article>
-        <article class="center"><div class="ph"><span>센터 사진</span></div><div class="b"><span class="en">Day Surgery</span><h3>소아외과·당일수술센터</h3><p>짧게 입원하고 빨리 집으로</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="#">의료진</a><a href="#">예약</a></div></div></article>
+        <article class="center"><div class="ph"></div><div class="b"><span class="en">Pediatric Emergency</span><h3>소아응급의료센터</h3><p>365일 24시간, 아이만을 위한 응급실</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="#">의료진</a><a href="#">예약</a></div></div></article>
+        <article class="center"><div class="ph"></div><div class="b"><span class="en">NICU</span><h3>신생아집중치료센터</h3><p>가장 작은 아기를 위한 집중 치료</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="#">의료진</a><a href="#">예약</a></div></div></article>
+        <article class="center"><div class="ph"></div><div class="b"><span class="en">Heart</span><h3>소아심장센터</h3><p>선천성 심장병 진단부터 수술까지</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="doctor-yoon.html">의료진</a><a href="#">예약</a></div></div></article>
+        <article class="center"><div class="ph"></div><div class="b"><span class="en">Cancer · Blood</span><h3>소아암·혈액센터</h3><p>긴 치료를 함께 걷는 팀</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="#">의료진</a><a href="#">예약</a></div></div></article>
+        <article class="center"><div class="ph"></div><div class="b"><span class="en">Development</span><h3>발달센터</h3><p>말, 움직임, 배움이 느린 아이</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="doctor-oh.html">의료진</a><a href="#">예약</a></div></div></article>
+        <article class="center"><div class="ph"></div><div class="b"><span class="en">Mind</span><h3>마음건강센터</h3><p>소아청소년정신과와 마음 돌봄</p><div class="btns"><a class="pri" href="dept.html">센터 보기</a><a href="dept.html#docs">의료진</a><a href="#">예약</a></div></div></article>
+        <article class="center"><div class="ph"></div><div class="b"><span class="en">Day Surgery</span><h3>소아외과·당일수술센터</h3><p>짧게 입원하고 빨리 집으로</p><div class="btns"><a class="pri" href="#">센터 보기</a><a href="#">의료진</a><a href="#">예약</a></div></div></article>
       </div>
     </div>
   </section>
@@ -485,10 +486,10 @@
     <div class="wrap">
       <div class="sh rv"><div class="en">Together Care</div><h2>한 아이를 한 팀이 봅니다</h2><p>여러 과가 한자리에서 함께 의논합니다.</p></div>
       <div class="cards4">
-        <article class="c4 rv"><div class="ph"><span>사진</span></div><span class="en">TEAM CARE</span><div class="t"><h3>다학제 협진</h3><p>여러 전문의가 함께 진단하고 치료를 정합니다.</p></div></article>
-        <article class="c4 rv" style="--d:.06s"><div class="ph"><span>사진</span></div><span class="en">24/7 CARE</span><div class="t"><h3>소아응급 · 소아중환자</h3><p>밤에도 주말에도 소아 전문의가 있습니다.</p></div></article>
-        <article class="c4 rv" style="--d:.12s"><div class="ph"><span>사진</span></div><span class="en">MIND CARE</span><div class="t"><h3>몸이 아픈 아이의 마음 돌봄</h3><p>치료하는 동안 마음도 함께 살핍니다.</p></div></article>
-        <article class="c4 rv" style="--d:.18s"><div class="ph"><span>사진</span></div><span class="en">SCHOOL &amp; PLAY</span><div class="t"><h3>병원학교 · 놀이</h3><p>입원해도 배우고 놀 수 있게 합니다.</p></div></article>
+        <article class="c4 rv"><div class="ph"></div><span class="en">TEAM CARE</span><div class="t"><h3>다학제 협진</h3><p>여러 전문의가 함께 진단하고 치료를 정합니다.</p></div></article>
+        <article class="c4 rv" style="--d:.06s"><div class="ph"></div><span class="en">24/7 CARE</span><div class="t"><h3>소아응급 · 소아중환자</h3><p>밤에도 주말에도 소아 전문의가 있습니다.</p></div></article>
+        <article class="c4 rv" style="--d:.12s"><div class="ph"></div><span class="en">MIND CARE</span><div class="t"><h3>몸이 아픈 아이의 마음 돌봄</h3><p>치료하는 동안 마음도 함께 살핍니다.</p></div></article>
+        <article class="c4 rv" style="--d:.18s"><div class="ph"></div><span class="en">SCHOOL &amp; PLAY</span><div class="t"><h3>병원학교 · 놀이</h3><p>입원해도 배우고 놀 수 있게 합니다.</p></div></article>
       </div>
     </div>
   </section>
@@ -516,9 +517,9 @@
     <div class="wrap">
       <div class="sh rv"><div class="en">With Kids</div><h2>병원 가기 전, 같이 봐요</h2><p>아이 눈높이로 만든 그림책과 영상이에요.</p></div>
       <div class="kgrid">
-        <a class="k rv" href="tour.html"><div class="ph"><span>병원 입구 사진 자리 (C-08)</span></div><div class="b"><h3>병원 미리 보기</h3><p>사진과 가상 투어로 병원을 먼저 둘러봐요.</p></div></a>
-        <a class="k rv" style="--d:.06s" href="books.html"><div class="ph"><span>그림책 표지</span></div><div class="b"><h3>그림책 · 영상</h3><p>주사, 채혈, MRI, 수술, 입원 첫날</p></div></a>
-        <a class="k rv" style="--d:.12s" href="teens.html"><div class="ph"><span>사진</span></div><div class="b"><h3>10대 공간</h3><p>청소년 본인이 직접 읽는 페이지</p></div></a>
+        <a class="k rv" href="tour.html"><div class="ph"></div><div class="b"><h3>병원 미리 보기</h3><p>사진과 가상 투어로 병원을 먼저 둘러봐요.</p></div></a>
+        <a class="k rv" style="--d:.06s" href="books.html"><div class="ph"></div><div class="b"><h3>그림책 · 영상</h3><p>주사, 채혈, MRI, 수술, 입원 첫날</p></div></a>
+        <a class="k rv" style="--d:.12s" href="teens.html"><div class="ph"></div><div class="b"><h3>10대 공간</h3><p>청소년 본인이 직접 읽는 페이지</p></div></a>
       </div>
     </div>
   </section>
@@ -528,10 +529,10 @@
     <div class="wrap">
       <div class="sh rv"><div class="en">Research &amp; Education</div><h2>연구가 아이의 내일을 바꿉니다</h2><p>대학병원이라서 할 수 있는 연구와 교육입니다.</p></div>
       <div class="rgrid">
-        <a class="story rv" href="research.html"><div class="ph"><span>환아 이야기 사진</span></div><div class="b"><small>연구가 바꾼 한 아이의 이야기</small><h3>[이야기 제목 미정]</h3></div></a>
+        <a class="story rv" href="research.html"><div class="ph"></div><div class="b"><small>연구가 바꾼 한 아이의 이야기</small><h3>1년 넘게 이름이 없던 병, 유전체 검사로 답을 찾은 아이</h3></div></a>
         <div class="papers">
-          <article class="paper rv"><div class="ph"><span>학술지 표지</span></div><div><span class="sci">SCI급 국제학술지</span><h4>[논문 제목 자리]</h4><p>저자 · 학술지 · 발행연월</p></div></article>
-          <article class="paper rv"><div class="ph"><span>학술지 표지</span></div><div><span class="sci">SCI급 국제학술지</span><h4>[논문 제목 자리]</h4><p>저자 · 학술지 · 발행연월</p></div></article>
+          <article class="paper rv"><div class="ph"></div><div><span class="sci">SCI급 국제학술지</span><h4>Long-term neurodevelopmental outcomes of very preterm infants: a 10-year single-centre cohort</h4><p>새봄대학교병원 신생아과 · 국제 소아과학 학술지 · 2026.09</p></div></article>
+          <article class="paper rv"><div class="ph"></div><div><span class="sci">SCI급 국제학술지</span><h4>Screen time, sleep and emotional symptoms in Korean adolescents: a prospective study</h4><p>새봄대학교병원 소아청소년정신과 · 국제 청소년의학 학술지 · 2026.06</p></div></article>
           <div class="edu"><a href="research.html#trials">임상시험</a><a href="education.html">전공의 · 학생 교육</a></div>
         </div>
       </div>
@@ -546,10 +547,10 @@
       <div class="wrap why-in">
         <div><p class="q">왜 새봄인가요?</p><div class="big">Why?</div></div>
         <div>
-          <div class="stat"><b>[미정]</b><div><h3>소아 세부분과</h3><p>아이의 몸을 나눠 깊게 봅니다.</p></div></div>
-          <div class="stat"><b>[미정]</b><div><h3>소아 전문 교수</h3><p>대학 교수진이 직접 진료합니다.</p></div></div>
+          <div class="stat"><b>16개</b><div><h3>소아 세부분과</h3><p>아이의 몸을 나눠 깊게 봅니다.</p></div></div>
+          <div class="stat"><b>90여 명</b><div><h3>소아 전문 교수</h3><p>대학 교수진이 직접 진료합니다.</p></div></div>
           <div class="stat"><b>24시간</b><div><h3>365일 소아응급</h3><p>밤과 주말에도 소아 전문의가 있습니다.</p></div></div>
-          <div class="stat"><b>[미정]</b><div><h3>병원학교 운영</h3><p>입원 중에도 학교는 이어집니다.</p></div></div>
+          <div class="stat"><b>2012년부터</b><div><h3>병원학교 운영</h3><p>개원한 해부터, 입원 중에도 학교는 이어집니다.</p></div></div>
         </div>
       </div>
     </div>
@@ -561,9 +562,9 @@
       <div class="sh rv"><div class="en">News &amp; Health</div><h2>새봄 소식과 건강정보</h2></div>
       <div class="tabs" role="tablist"><button class="on" role="tab" aria-selected="true">전체</button><button role="tab" aria-selected="false">건강정보</button><button role="tab" aria-selected="false">보호자 칼럼</button><button role="tab" aria-selected="false">공지</button></div>
       <div class="ngrid">
-        <a class="n rv" href="diseases.html"><small>건강정보</small><h3>[글 제목 자리] 아이 열, 몇 도부터 걱정해야 할까요</h3><p>날짜</p></a>
-        <a class="n rv" href="column.html"><small>보호자 칼럼</small><h3>[글 제목 자리] 입원 첫날, 보호자가 챙길 것</h3><p>날짜</p></a>
-        <a class="n rv" href="news.html#notice"><small>공지</small><h3>[글 제목 자리] 진료 일정 변경 안내</h3><p>날짜</p></a>
+        <a class="n rv" href="diseases.html"><small>건강정보</small><h3>아이 열, 몇 도부터 걱정해야 할까요</h3><p>2026.12.18</p></a>
+        <a class="n rv" href="column.html"><small>보호자 칼럼</small><h3>입원 첫날, 보호자가 챙길 것</h3><p>2026.12.11</p></a>
+        <a class="n rv" href="news.html#notice"><small>공지</small><h3>연말연시 외래 진료 일정 변경 안내</h3><p>2026.12.15</p></a>
       </div>
     </div>
   </section>
@@ -573,21 +574,21 @@
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <div><img class="f-logo" src="images/brand/saebom-hospital_horizontal_ko_white.svg" alt="새봄대학교병원" width="141" height="30">새봄대학교 · 온마루 의료재단 <span class="tbd">합류 예정</span><br>주소 [미정]</div>
-      <div class="f-call">대표전화<strong>[미정]</strong><span class="er-line">소아응급실 24시간 [미정]</span></div>
+      <div><img class="f-logo" src="images/brand/saebom-hospital_horizontal_ko_white.svg" alt="새봄대학교병원" width="141" height="30">새봄대학교 · 온마루 의료재단 · 온마루 그룹<br>세종특별자치시 새봄대학로 18</div>
+      <div class="f-call">대표전화<strong>1500-0000</strong><span class="er-line">소아응급실 24시간 044-000-0119</span></div>
     </div>
     <div class="f-links"><a href="#">개인정보 처리방침</a><a href="#">환자 권리와 의무</a><a href="#">웹 접근성</a><a href="#">진료협력</a><a href="careers.html">채용</a><a href="give.html">후원</a></div>
-    <div class="f-group"><span>함께하는 곳</span><a class="slot logo-slot" href="group.html"><img src="images/brand/onmaru-group_horizontal_ko_white.svg" alt="온마루 그룹" height="18"></a><a class="slot" href="structure.html">새봄대학교 로고</a><a class="slot" href="structure.html">온마루 의료재단</a></div>
+    <div class="f-group"><span>함께하는 곳</span><a class="slot logo-slot" href="group.html"><img src="images/brand/onmaru-group_horizontal_ko_white.svg" alt="온마루 그룹" height="18"></a><a class="slot" href="structure.html">새봄대학교</a><a class="slot" href="structure.html">온마루 의료재단</a></div>
   </div>
 </footer>
 
 <!-- 모바일 하단 탭 5개 -->
 <nav class="tabbar" aria-label="빠른 메뉴">
-  <a href="#"><i></i>예약</a>
-  <a href="#docs"><i></i>의료진</a>
-  <a class="er-t" href="#er"><i></i>응급</a>
-  <a href="#"><i></i>내 아이</a>
-  <a href="#"><i></i>메뉴</a>
+  <a href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>예약</a>
+  <a href="#docs"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.9-4 3.9-6 7.5-6s6.6 2 7.5 6"/></svg></i>의료진</a>
+  <a class="er-t" href="#er"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>응급</a>
+  <a href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.6-8 10.6z"/></svg></i>내 아이</a>
+  <a href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg></i>메뉴</a>
 </nav>
 
 <script>
@@ -600,7 +601,7 @@
   else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)});}
 
   // 공지 티커 (한 줄씩 바뀜)
-  var notes=['[공지] 진료 일정 변경 안내','[응급] 소아응급실 대기 현황','[휴진] 의료진 휴진 안내'],ni=0,tt=document.getElementById('tickerText');
+  var notes=['[공지] 연말연시 외래 진료 일정 변경 안내','[응급] 소아응급실 대기 현황 보기','[휴진] 12월 의료진 휴진 안내'],ni=0,tt=document.getElementById('tickerText');
   if(tt&&!reduce)setInterval(function(){ni=(ni+1)%notes.length;tt.textContent=notes[ni]},3500);
 
 
@@ -667,7 +668,7 @@
   dc.querySelector('.n').onclick=function(){showDoc(di+1);dRestart()};
   addEventListener('resize',function(){fill(docs[di])});
 
-  // 소식 탭 (뼈대라 표시만 바뀜)
+  // 소식 탭
   [].slice.call(document.querySelectorAll('.tabs button')).forEach(function(b,i,all){
     b.onclick=function(){all.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)})};
   });

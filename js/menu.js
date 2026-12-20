@@ -23,7 +23,7 @@ var css="\
 @media (max-width:900px){.mm-drop{display:none!important}.mm-full .grid{grid-template-columns:1fr 1fr;gap:28px 20px;padding:4px 20px 100px}.mm-full .top{padding:18px 20px}}\
 @media (max-width:560px){.mm-full .grid{grid-template-columns:1fr}}";
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-function li(c){return '<li>'+(c[1]==='#'?'<span class="mm-soon">'+c[0]+'<em>준비 중</em></span>':'<a href="'+c[1]+'">'+c[0]+'</a>')+'</li>';}
+function li(c){return '<li>'+(c[1]==='#'?'<span class="mm-soon">'+c[0]+'</span>':'<a href="'+c[1]+'">'+c[0]+'</a>')+'</li>';}
 var hd=document.querySelector('header'),gnb=document.querySelector('.gnb');
 if(hd&&gnb){
   var dp=document.createElement('div');dp.className='mm-drop';dp.setAttribute('role','region');dp.setAttribute('aria-label','하위 메뉴');hd.appendChild(dp);

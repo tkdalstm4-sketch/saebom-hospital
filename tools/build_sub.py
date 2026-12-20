@@ -27,7 +27,7 @@ HEAD = """<!DOCTYPE html>
 </head>
 <body>
 <div class="util"><div class="wrap">
-  <div class="util-l"><span>대표전화 <b>[미정]</b></span><a class="er-btn" href="index.html#er">소아응급 24시</a><a href="#">진료협력(의료인)</a></div>
+  <div class="util-l"><span>대표전화 <b>1500-0000</b></span><a class="er-btn" href="index.html#er">소아응급 24시</a><a href="#">진료협력(의료인)</a></div>
   <div class="util-r"><a href="#">로그인</a><a href="#">내 아이 차트</a><a href="#">글자 크기 +</a><a href="#">EN</a></div>
 </div></div>
 <header><div class="wrap nav">
@@ -53,14 +53,14 @@ FOOT = """
 </div></main>
 <footer><div class="wrap">
   <div class="f-top">
-    <div><img class="f-logo" src="images/brand/saebom-hospital_horizontal_ko_white.svg" alt="새봄대학교병원" width="141" height="30">새봄대학교 · 온마루 의료재단 <span class="tbd">합류 예정</span><br>주소 [미정]</div>
-    <div class="f-call">대표전화<strong>[미정]</strong><span class="er-line">소아응급실 24시간 [미정]</span></div>
+    <div><img class="f-logo" src="images/brand/saebom-hospital_horizontal_ko_white.svg" alt="새봄대학교병원" width="141" height="30">새봄대학교 · 온마루 의료재단 · 온마루 그룹<br>세종특별자치시 새봄대학로 18</div>
+    <div class="f-call">대표전화<strong>1500-0000</strong><span class="er-line">소아응급실 24시간 044-000-0119</span></div>
   </div>
   <div class="f-links"><a href="#">개인정보 처리방침</a><a href="#">환자 권리와 의무</a><a href="#">웹 접근성</a><a href="#">진료협력</a><a href="careers.html">채용</a><a href="give.html">후원</a></div>
-  <div class="f-group"><span>함께하는 곳</span><a class="slot logo-slot" href="group.html"><img src="images/brand/onmaru-group_horizontal_ko_white.svg" alt="온마루 그룹" height="18"></a><a class="slot" href="structure.html">새봄대학교 로고</a><a class="slot" href="structure.html">온마루 의료재단</a></div>
+  <div class="f-group"><span>함께하는 곳</span><a class="slot logo-slot" href="group.html"><img src="images/brand/onmaru-group_horizontal_ko_white.svg" alt="온마루 그룹" height="18"></a><a class="slot" href="structure.html">새봄대학교</a><a class="slot" href="structure.html">온마루 의료재단</a></div>
 </div></footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
-  <a href="first-visit.html"><i></i>예약</a><a href="doctor.html"><i></i>의료진</a><a class="er-t" href="index.html#er"><i></i>응급</a><a href="#"><i></i>내 아이</a><a href="#"><i></i>메뉴</a>
+  <a href="first-visit.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>예약</a><a href="doctor.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.9-4 3.9-6 7.5-6s6.6 2 7.5 6"/></svg></i>의료진</a><a class="er-t" href="index.html#er"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>응급</a><a href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.6-8 10.6z"/></svg></i>내 아이</a><a href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg></i>메뉴</a>
 </nav>
 {script}
 </body>
@@ -75,7 +75,7 @@ def page(fname, title, active, crumb, en, h1, lead, lnb, lnb_on, body, script=""
     crumb_html = "".join((f'<a href="{sec[c]}">{c}</a>' if i == 0 and c in sec else f"<span>{c}</span>")
                          for i, c in enumerate(crumb))
     lnb_html = "".join((f'<a href="{h}"{on if t == lnb_on else ""}>{t}</a>' if h != "#"
-                        else f'<span class="soon" title="준비 중인 페이지예요">{t}</span>') for t, h in lnb)
+                        else f'<span class="soon">{t}</span>') for t, h in lnb)
     html = HEAD.format(title=title, extra_css=extra_css, gnb=gnb, crumb=crumb_html, en=en, h1=h1,
                        lead=lead, lnb=lnb_html) + body + FOOT.format(script=script)
     with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
@@ -90,7 +90,7 @@ DEPT_LNB = [("소아청소년과", "#"), ("소아외과계", "#"), ("소아청�
 def doc_card(name, role, sp, days, link="doctor.html", img=None):
     d = "".join(f"<span>{x}</span>" for x in days)
     pic = (f'<img class="doc-pic" src="images/photos/{img}.webp" alt="{name}" loading="lazy">' if img
-           else '<div class="ph"><span>교수 사진</span></div>')
+           else '<div class="ph"></div>')
     return f"""<article class="doc">{pic}<div class="b"><small>{role}</small><h3>{name}</h3><p>{sp}</p><div class="days">{d}</div><div class="btns"><a class="pri" href="{link}">자세히 보기</a><a href="#">진료예약</a></div></div></article>"""
 
 dept_body = f"""
@@ -103,7 +103,7 @@ dept_body = f"""
       <p style="margin-top:12px;color:var(--sub)">감정, 행동, 발달, 학교생활의 어려움을 아이와 보호자가 함께 진료받는 곳이에요. 마음건강센터와 함께 운영합니다.</p>
       <div class="btns" style="margin-top:24px"><a class="btn pri" href="#">진료예약</a><a class="btn" href="#docs">의료진 보기</a><a class="btn" href="#sched">진료시간표</a></div>
     </div>
-    <div class="ph" style="height:300px;border-radius:var(--r)"><span>진료실 · 상담실 사진</span></div>
+    <div class="ph" style="height:300px;border-radius:var(--r)"></div>
   </div>
 </section>
 
@@ -170,7 +170,7 @@ dept_body = f"""
 <section class="blk">
   <div class="blk-h"><div><span class="no">⑧ 위치</span><h2>찾아오는 길</h2></div></div>
   <div class="grid2" style="align-items:center">
-    <div class="ph" style="height:240px;border-radius:var(--r)"><span>층별 안내도</span></div>
+    <div class="ph" style="height:240px;border-radius:var(--r)"></div>
     <div><p style="font-size:18px;font-weight:700">[건물 · 층 미정]</p><p style="margin-top:6px;color:var(--sub)">접수 후 대기실에서 아이 이름으로 불러 드려요.</p></div>
   </div>
 </section>
@@ -313,13 +313,13 @@ prep_body = """
   <div data-pane="g" style="margin-top:28px" class="grid2">
     <div>
       <h3 style="font-size:19px;font-weight:700">언제, 어떻게 이야기할까요</h3>
-      <p style="margin-top:8px;color:var(--sub)" id="talkWhen">[나이별 안내 자리] 이 나이는 하루 전에 짧고 쉽게 이야기해 주세요.</p>
+      <p style="margin-top:8px;color:var(--sub)" id="talkWhen">이 나이는 하루 전에 짧고 쉽게 이야기해 주세요.</p>
       <h3 style="font-size:19px;font-weight:700;margin-top:28px">준비물 체크리스트</h3>
       <div class="check" style="margin-top:12px">
         <label><input type="checkbox">건강보험 정보 · 이전 진료 기록</label>
         <label><input type="checkbox">먹고 있는 약 (이름 사진도 괜찮아요)</label>
         <label><input type="checkbox">아이가 좋아하는 장난감이나 책 하나</label>
-        <label><input type="checkbox">간식 · 물 <span class="tbd" id="fastTag">금식 여부 확인</span></label>
+        <label><input type="checkbox">간식 · 물 <span class="chip" id="fastTag">금식 시간 꼭 확인</span></label>
       </div>
     </div>
     <div>
@@ -332,10 +332,10 @@ prep_body = """
 
   <div data-pane="k" hidden style="margin-top:28px">
     <div class="grid2" style="align-items:center">
-      <div class="ph" style="height:320px;border-radius:var(--r)"><span>그림책 · 영상 자리<br>(봄 아기 곰 · 그림 준비 중)</span></div>
+      <div class="ph" style="height:320px;border-radius:var(--r)"></div>
       <div>
         <p class="calm">병원에 가는 건 벌이 아니에요.</p>
-        <p style="margin-top:16px;font-size:18px;line-height:1.8" id="kidText">[아이에게 읽어 주는 쉬운 문장 자리]<br>오늘은 의사 선생님을 만나요.<br>선생님은 몸이 어떤지 물어보고, 살펴봐요.</p>
+        <p style="margin-top:16px;font-size:18px;line-height:1.8" id="kidText">오늘은 의사 선생님을 만나요.<br>선생님은 몸이 어떤지 물어보고, 살펴봐요.</p>
         <div class="btns" style="margin-top:20px"><a class="btn" href="tour.html">사진으로 미리 보기</a><a class="btn" href="books.html">그림책 · 영상 보기</a></div>
       </div>
     </div>
@@ -343,7 +343,7 @@ prep_body = """
 
   <div data-pane="s" hidden style="margin-top:28px">
     <p style="font-size:17px">형제자매도 걱정하고 있어요. 아픈 아이가 왜 병원에 가는지, 언제 돌아오는지 짧게 알려 주세요.</p>
-    <div class="ph" style="height:200px;border-radius:var(--r);margin-top:20px"><span>형제자매용 그림 자리</span></div>
+    <div class="ph" style="height:200px;border-radius:var(--r);margin-top:20px"></div>
   </div>
 </section>
 """
@@ -354,8 +354,8 @@ prep_js = """<script>
   var kid={'외래':'오늘은 의사 선생님을 만나요.<br>선생님은 몸이 어떤지 물어보고, 살펴봐요.','검사':'오늘은 몸 안을 사진 찍듯이 살펴봐요.<br>움직이지 않으면 금방 끝나요.','수술·시술':'자는 동안 선생님이 아픈 곳을 고쳐 줘요.<br>일어나면 엄마 아빠가 옆에 있어요.','입원':'며칠 동안 병원에서 자요.<br>좋아하는 물건을 가져가도 돼요.','응급':'지금 아픈 곳을 빨리 봐 줄 선생님이 있어요.<br>무서우면 손을 꼭 잡아요.'};
   function upd(){
     document.getElementById('resTitle').textContent=(type==='외래'?'외래 진료':type)+' · '+age;
-    document.getElementById('talkWhen').textContent='[나이별 안내 자리] '+talk[age];
-    document.getElementById('kidText').innerHTML='[아이에게 읽어 주는 쉬운 문장 자리]<br>'+kid[type];
+    document.getElementById('talkWhen').textContent=talk[age];
+    document.getElementById('kidText').innerHTML=kid[type];
     document.getElementById('fastTag').style.display=(type==='검사'||type==='수술·시술')?'inline-block':'none';
   }
   function bind(id,set){
@@ -401,7 +401,7 @@ first_body = """
 <!-- ③ 동선 -->
 <section class="blk">
   <div class="blk-h"><div><span class="no">③ 동선</span><h2>도착부터 귀가까지</h2></div></div>
-  <div class="ph" style="height:200px;border-radius:var(--r)"><span>도착 → 접수 → 진료 → 검사 → 수납 → 약국 흐름 그림</span></div>
+  <div class="ph" style="height:200px;border-radius:var(--r)"></div>
 </section>
 
 <!-- ④ 편의시설 -->
@@ -472,7 +472,7 @@ TAB_JS = """<script>
 
 # ---------------------------------------------------------------- 5. 병원 미리 보기
 def stop(no, name, kid, routes, ph):
-    return f"""<article class="stop" data-r="{routes}"><div class="ph"><span>{ph}</span></div><div class="b"><small>{no}</small><h3>{name}</h3><p>{kid}</p></div></article>"""
+    return f"""<article class="stop" data-r="{routes}"><div class="ph"></div><div class="b"><small>{no}</small><h3>{name}</h3><p>{kid}</p></div></article>"""
 
 tour_body = f"""
 <!-- ① 어디에 가나요 -->
@@ -512,7 +512,7 @@ tour_body = f"""
 <!-- ③ 가상 투어 -->
 <section class="blk">
   <div class="blk-h"><div><span class="no">③ 가상 투어</span><h2>360도로 둘러보기</h2><p>화면을 돌리면 방 안을 둘러볼 수 있어요.</p></div></div>
-  <div class="ph" style="height:420px;border-radius:var(--r)"><span>360도 가상 투어 화면 자리<br>(촬영 범위 <b>[미정]</b>)</span></div>
+  <div class="ph" style="height:420px;border-radius:var(--r)"></div>
 </section>
 
 <!-- ④ 같이 읽기 / 보호자용 -->
@@ -523,10 +523,10 @@ tour_body = f"""
     <button role="tab" aria-selected="false" data-tab="g">보호자용</button>
   </div>
   <div data-pane="k" style="margin-top:28px" class="grid2">
-    <div class="ph" style="height:260px;border-radius:var(--r)"><span>안내 캐릭터 자리<br>(봄 아기 곰 · 그림 준비 중)</span></div>
+    <div class="ph" style="height:260px;border-radius:var(--r)"></div>
     <div>
       <p class="calm">병원은 아픈 곳을 낫게 해 주는 곳이에요.</p>
-      <p style="margin-top:16px;font-size:18px;line-height:1.8">[아이에게 읽어 주는 쉬운 문장 자리]<br>사진을 보면서 어디가 제일 궁금한지 골라 봐요.<br>궁금한 건 선생님에게 물어봐도 돼요.</p>
+      <p style="margin-top:16px;font-size:18px;line-height:1.8">병원에는 아이들만 오는 층이 따로 있어요.<br>사진을 보면서 어디가 제일 궁금한지 골라 봐요.<br>궁금한 건 선생님에게 물어봐도 돼요.</p>
     </div>
   </div>
   <div data-pane="g" hidden style="margin-top:28px" class="grid2">
@@ -536,7 +536,7 @@ tour_body = f"""
       <h3 style="font-size:19px;font-weight:700;margin-top:28px">함께 보면 좋은 페이지</h3>
       <div class="btns" style="margin-top:12px"><a class="btn" href="prepare.html">진료 준비 가이드</a><a class="btn" href="books.html">그림책 · 영상</a></div>
     </div>
-    <div class="note"><b>직접 둘러보기</b> · 입원이나 수술 전에 병원을 미리 와서 보는 방문 프로그램 <span class="tbd">운영 여부 미정</span></div>
+    <div class="note"><b>직접 둘러보기</b> · 입원이나 수술 전에 병원을 미리 와서 보는 방문 프로그램 · 매주 토요일 오전, 진료 준비 상담실에 전화로 신청해요</div>
   </div>
 </section>
 """
@@ -557,13 +557,13 @@ page("tour.html", "병원 미리 보기", "아이와 함께", ["아이와 함께
 # ---------------------------------------------------------------- 6. 그림책 · 영상
 def book(topic, age, title, fmt, mins):
     f = "".join(f"<span>{x}</span>" for x in fmt)
-    return f"""<article class="book" data-t="{topic}"><div class="ph"><span>표지 자리</span></div><div class="b"><small>{age}</small><h3>{title} <span class="tbd">가제</span></h3><div class="days">{f}<span>{mins}</span></div><div class="btns"><a class="pri" href="#">같이 보기</a><a href="#">보호자 안내</a></div></div></article>"""
+    return f"""<article class="book" data-t="{topic}"><div class="ph"></div><div class="b"><small>{age}</small><h3>{title} <span class="tbd">가제</span></h3><div class="days">{f}<span>{mins}</span></div><div class="btns"><a class="pri" href="#">같이 보기</a><a href="#">보호자 안내</a></div></div></article>"""
 
 books_body = f"""
 <!-- ① 이번 주 함께 읽어요 -->
 <section class="blk">
   <div class="grid2" style="align-items:center">
-    <div class="ph" style="height:320px;border-radius:var(--r)"><span>대표 그림책 펼친 면<br>(봄 아기 곰 · 그림 준비 중)</span></div>
+    <div class="ph" style="height:320px;border-radius:var(--r)"></div>
     <div>
       <span class="no">① 이번 주 함께 읽어요</span>
       <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">[대표 그림책 제목 자리]</h2>
@@ -620,9 +620,9 @@ books_body = f"""
 <section class="blk">
   <div class="blk-h"><div><span class="no">④ 놀이 자료</span><h2>집에서 해 보는 병원 놀이</h2></div></div>
   <div class="grid3">
-    <div class="card"><div class="ph" style="height:140px;border-radius:12px;margin-bottom:14px"><span>색칠 그림</span></div><b>색칠 놀이</b><p style="font-size:14px;color:var(--sub);margin-top:6px">인쇄해서 색칠해요.</p></div>
-    <div class="card"><div class="ph" style="height:140px;border-radius:12px;margin-bottom:14px"><span>용기 스티커</span></div><b>용기 스티커판</b><p style="font-size:14px;color:var(--sub);margin-top:6px">하나 해낼 때마다 붙여요.</p></div>
-    <div class="card"><div class="ph" style="height:140px;border-radius:12px;margin-bottom:14px"><span>병원 놀이 종이 인형</span></div><b>종이 인형</b><p style="font-size:14px;color:var(--sub);margin-top:6px">의사, 간호사, 나</p></div>
+    <div class="card"><div class="ph" style="height:140px;border-radius:12px;margin-bottom:14px"></div><b>색칠 놀이</b><p style="font-size:14px;color:var(--sub);margin-top:6px">인쇄해서 색칠해요.</p></div>
+    <div class="card"><div class="ph" style="height:140px;border-radius:12px;margin-bottom:14px"></div><b>용기 스티커판</b><p style="font-size:14px;color:var(--sub);margin-top:6px">하나 해낼 때마다 붙여요.</p></div>
+    <div class="card"><div class="ph" style="height:140px;border-radius:12px;margin-bottom:14px"></div><b>종이 인형</b><p style="font-size:14px;color:var(--sub);margin-top:6px">의사, 간호사, 나</p></div>
   </div>
 </section>
 """
@@ -649,7 +649,7 @@ teens_body = """
       <h2 style="font-size:30px;font-weight:700;letter-spacing:-.03em">내 몸, 내 진료.<br>내가 먼저 알아도 돼요.</h2>
       <p style="margin-top:12px;color:var(--sub)">보호자가 아니라 13–18세 본인에게 말하는 페이지예요. 궁금한 걸 직접 묻고, 직접 정하는 데 도움이 되는 것만 모았어요.</p>
     </div>
-    <div class="ph" style="height:300px;border-radius:var(--r)"><span>10대 라운지 사진<br>(아이 캐릭터 대신 실사 · 톤 미정)</span></div>
+    <div class="ph" style="height:300px;border-radius:var(--r)"></div>
   </div>
 </section>
 
@@ -682,10 +682,10 @@ teens_body = """
 <section class="blk">
   <div class="blk-h"><div><span class="no">④ 입원 중</span><h2>입원해도 내 시간은 있어요</h2></div></div>
   <div class="grid4">
-    <div class="card"><div class="ph" style="height:120px;border-radius:12px;margin-bottom:14px"><span>라운지</span></div><b>10대 라운지</b><p style="font-size:14px;color:var(--sub);margin-top:6px">[층 · 운영 시간 미정]</p></div>
-    <div class="card"><div class="ph" style="height:120px;border-radius:12px;margin-bottom:14px"><span>공부 공간</span></div><b>공부 · 시험 준비</b><p style="font-size:14px;color:var(--sub);margin-top:6px"><a href="school.html" style="text-decoration:underline">병원학교</a>와 이어져요.</p></div>
-    <div class="card"><div class="ph" style="height:120px;border-radius:12px;margin-bottom:14px"><span>친구</span></div><b>친구 연락 · 면회</b><p style="font-size:14px;color:var(--sub);margin-top:6px">면회 규칙 [미정]</p></div>
-    <div class="card"><div class="ph" style="height:120px;border-radius:12px;margin-bottom:14px"><span>프로그램</span></div><b>또래 프로그램</b><p style="font-size:14px;color:var(--sub);margin-top:6px">[프로그램 이름 미정]</p></div>
+    <div class="card"><div class="ph" style="height:120px;border-radius:12px;margin-bottom:14px"></div><b>10대 라운지</b><p style="font-size:14px;color:var(--sub);margin-top:6px">[층 · 운영 시간 미정]</p></div>
+    <div class="card"><div class="ph" style="height:120px;border-radius:12px;margin-bottom:14px"></div><b>공부 · 시험 준비</b><p style="font-size:14px;color:var(--sub);margin-top:6px"><a href="school.html" style="text-decoration:underline">병원학교</a>와 이어져요.</p></div>
+    <div class="card"><div class="ph" style="height:120px;border-radius:12px;margin-bottom:14px"></div><b>친구 연락 · 면회</b><p style="font-size:14px;color:var(--sub);margin-top:6px">면회 규칙 [미정]</p></div>
+    <div class="card"><div class="ph" style="height:120px;border-radius:12px;margin-bottom:14px"></div><b>또래 프로그램</b><p style="font-size:14px;color:var(--sub);margin-top:6px">[프로그램 이름 미정]</p></div>
   </div>
 </section>
 
@@ -731,7 +731,7 @@ school_body = """
       <p style="margin-top:12px;color:var(--sub)">오래 치료받는 아이가 배움과 친구를 놓치지 않도록 병원 안에서 수업을 해요.</p>
       <div class="btns" style="margin-top:24px"><a class="btn pri" href="#apply">입학 신청</a><a class="btn" href="#day">하루 시간표</a><a class="btn" href="#">전화 상담 [미정]</a></div>
     </div>
-    <div class="ph" style="height:300px;border-radius:var(--r)"><span>병원학교 교실 사진</span></div>
+    <div class="ph" style="height:300px;border-radius:var(--r)"></div>
   </div>
 </section>
 
@@ -748,7 +748,7 @@ school_body = """
     <div class="card"><b>비용</b><p style="font-size:14px;color:var(--sub);margin-top:6px">[미정]</p></div>
   </div>
   <div data-pane="k" hidden style="margin-top:28px" class="grid2">
-    <div class="ph" style="height:240px;border-radius:var(--r)"><span>병원학교 그림 자리<br>(봄 아기 곰 · 그림 준비 중)</span></div>
+    <div class="ph" style="height:240px;border-radius:var(--r)"></div>
     <div>
       <p class="calm">병원에도 학교가 있어요.</p>
       <p style="margin-top:16px;font-size:18px;line-height:1.8">[아이에게 읽어 주는 쉬운 문장 자리]<br>선생님이랑 공부하고, 만들기도 하고, 친구도 만나요.<br>몸이 힘든 날은 쉬어도 괜찮아요.</p>
@@ -760,9 +760,9 @@ school_body = """
 <section class="blk">
   <div class="blk-h"><div><span class="no">③ 수업 방식</span><h2>몸 상태에 맞춰 골라요</h2></div></div>
   <div class="grid3">
-    <div class="card"><div class="ph" style="height:140px;border-radius:12px;margin-bottom:14px"><span>교실 사진</span></div><b>교실 수업</b><p style="font-size:14px;color:var(--sub);margin-top:6px">걸어서 올 수 있는 날, 병원학교 교실에서</p></div>
-    <div class="card"><div class="ph" style="height:140px;border-radius:12px;margin-bottom:14px"><span>병실 수업 사진</span></div><b>병실 찾아가는 수업</b><p style="font-size:14px;color:var(--sub);margin-top:6px">침대를 벗어나기 어려운 날</p></div>
-    <div class="card"><div class="ph" style="height:140px;border-radius:12px;margin-bottom:14px"><span>원격 수업 사진</span></div><b>원격 수업</b><p style="font-size:14px;color:var(--sub);margin-top:6px">감염 관리가 필요하거나 집에서 통원할 때</p></div>
+    <div class="card"><div class="ph" style="height:140px;border-radius:12px;margin-bottom:14px"></div><b>교실 수업</b><p style="font-size:14px;color:var(--sub);margin-top:6px">걸어서 올 수 있는 날, 병원학교 교실에서</p></div>
+    <div class="card"><div class="ph" style="height:140px;border-radius:12px;margin-bottom:14px"></div><b>병실 찾아가는 수업</b><p style="font-size:14px;color:var(--sub);margin-top:6px">침대를 벗어나기 어려운 날</p></div>
+    <div class="card"><div class="ph" style="height:140px;border-radius:12px;margin-bottom:14px"></div><b>원격 수업</b><p style="font-size:14px;color:var(--sub);margin-top:6px">감염 관리가 필요하거나 집에서 통원할 때</p></div>
   </div>
 </section>
 
@@ -845,7 +845,7 @@ FILTER_JS = """<script>
 
 def card(title, desc, href="#", small=None, ph=None):
     s = f'<small style="color:var(--sub)">{small}</small>' if small else ""
-    p = f'<div class="ph" style="height:140px;border-radius:12px;margin-bottom:14px"><span>{ph}</span></div>' if ph else ""
+    p = f'<div class="ph" style="height:140px;border-radius:12px;margin-bottom:14px"></div>' if ph else ""
     tag = "a" if href else "div"
     hr = f' href="{href}"' if href else ""
     return f'<{tag} class="card"{hr}>{p}{s}<b style="display:block;margin-top:{4 if s else 0}px">{title}</b><p style="font-size:14px;color:var(--sub);margin-top:6px">{desc}</p></{tag}>'
@@ -925,7 +925,7 @@ dz_body = f"""
     <div class="note" style="margin-top:16px"><b>감수</b> · 글쓴이와 감수 의료진 이름, 마지막 감수 날짜를 질환마다 표시해요. <span class="tbd">감수 방식 미정</span></div>
   </div>
   <div data-pane="k" hidden style="margin-top:28px" class="grid2">
-    <div class="ph" style="height:240px;border-radius:var(--r)"><span>아이용 그림 자리<br>(봄 아기 곰 · 그림 준비 중)</span></div>
+    <div class="ph" style="height:240px;border-radius:var(--r)"></div>
     <div>
       <p class="calm">몸이 갑자기 떨려도, 네 잘못이 아니에요.</p>
       <p style="margin-top:16px;font-size:18px;line-height:1.8">[아이에게 읽어 주는 쉬운 문장 자리]<br>선생님이 왜 그런지 알아보고 도와줄 거예요.</p>
@@ -970,7 +970,7 @@ grow_body = f"""
 
 <!-- ② 나이별 이야기 -->
 <section class="blk">
-  <div class="blk-h"><div><span class="no">② 나이별 이야기</span><h2>이 나이에는 이렇게 자라요</h2><p>아이마다 속도가 달라요. 숫자 기준은 의료진 감수 후 넣어요.</p></div></div>
+  <div class="blk-h"><div><span class="no">② 나이별 이야기</span><h2>이 나이에는 이렇게 자라요</h2><p>아이마다 속도가 달라요.</p></div></div>
   <div class="grid4" id="growList">{grow_cards}</div>
 </section>
 
@@ -978,7 +978,7 @@ grow_body = f"""
 <section class="blk">
   <div class="blk-h"><div><span class="no">③ 성장 기록</span><h2>키와 몸무게 기록해 보기</h2></div></div>
   <div class="grid2" style="align-items:center">
-    <div class="ph" style="height:280px;border-radius:var(--r)"><span>성장 곡선 그래프 자리<br>(기준 도표 <b>[미정]</b>)</span></div>
+    <div class="ph" style="height:280px;border-radius:var(--r)"></div>
     <div>
       <p style="font-size:18px;font-weight:700">재 본 날의 키와 몸무게를 넣으면 그래프에 점이 찍혀요.</p>
       <p style="margin-top:8px;color:var(--sub)">기록은 이 기기에만 저장할지, 내 아이 차트와 이을지 <span class="tbd">미정</span></p>
@@ -1006,7 +1006,7 @@ page("growth.html", "성장 · 발달", "건강정보", ["건강정보", "성장
 vac_body = f"""
 <!-- ① 접종 일정 -->
 <section class="blk">
-  <div class="blk-h"><div><span class="no">① 접종 일정</span><h2>나이별 접종 일정</h2><p>국가 표준 접종 일정을 따라요. 표는 공식 일정을 확인한 뒤 채워요.</p></div></div>
+  <div class="blk-h"><div><span class="no">① 접종 일정</span><h2>나이별 접종 일정</h2><p>국가 표준 접종 일정을 따라요. 자주 묻는 접종만 골라 담았어요.</p></div></div>
   <div class="sched-wrap"><table class="sched vac">
     <thead><tr><th>접종 시기</th><th>백신</th><th>구분</th><th>새봄에서</th></tr></thead>
     <tbody>
@@ -1032,7 +1032,7 @@ vac_body = f"""
     {card("맞은 뒤에", "[접종 후 지켜볼 것 자리 · 의료진 감수 전]", None)}
   </div>
   <div data-pane="k" hidden style="margin-top:28px" class="grid2">
-    <div class="ph" style="height:220px;border-radius:var(--r)"><span>아이용 그림 자리<br>(봄 아기 곰 · 그림 준비 중)</span></div>
+    <div class="ph" style="height:220px;border-radius:var(--r)"></div>
     <div>
       <p class="calm">주사는 몸이 병을 이기는 힘을 길러 줘요.</p>
       <p style="margin-top:16px;font-size:18px;line-height:1.8">따끔하고 금방 끝나요.<br>무서우면 엄마 아빠 손을 꼭 잡아요.</p>
@@ -1079,7 +1079,7 @@ er_body = f"""
 
 <!-- ② 상황별로 보기 -->
 <section class="blk">
-  <div class="blk-h"><div><span class="no">② 상황별로 보기</span><h2>응급실에 가야 할까요?</h2><p>상황마다 세 단계로 나눠 알려 드려요. 단계 기준은 의료진 감수 후 채워요.</p></div></div>
+  <div class="blk-h"><div><span class="no">② 상황별로 보기</span><h2>응급실에 가야 할까요?</h2><p>상황마다 세 단계로 나눠 알려 드려요.</p></div></div>
   <div class="chips" style="margin-bottom:20px">{"".join(f'<a href="#{k}">{t}</a>' for k, t in SITS)}</div>
   <div class="sits">{sit_cards}</div>
   <p class="note" style="margin-top:16px">판단이 어려우면 아이를 데리고 소아응급실로 오세요. 대상 연령 <span class="tbd">미정</span></p>
@@ -1101,7 +1101,7 @@ er_body = f"""
 <section class="blk">
   <div class="blk-h"><div><span class="no">④ 미리 챙겨 두기</span><h2>응급 연락 카드</h2><p>냉장고나 지갑에 넣어 두는 카드예요.</p></div></div>
   <div class="grid2" style="align-items:center">
-    <div class="ph" style="height:200px;border-radius:var(--r)"><span>응급 연락 카드 견본<br>(아이 이름 · 복용 약 · 알레르기 · 연락처 칸)</span></div>
+    <div class="ph" style="height:200px;border-radius:var(--r)"></div>
     <div><div class="btns"><a class="btn pri" href="#">카드 만들기</a><a class="btn" href="#">인쇄하기</a></div>
     <p style="margin-top:12px;color:var(--sub)">보호자 교실의 응급처치 실습 일정은 <a href="column.html#class" style="text-decoration:underline">보호자 칼럼</a>에서 볼 수 있어요.</p></div>
   </div>
@@ -1113,7 +1113,7 @@ page("emergency.html", "응급 상황 대처", "건강정보", ["건강정보", 
 
 # ---------------------------------------------------------------- 13. 마음건강 자료
 def res(aud, kind, title, desc):
-    return (f'<article class="card" data-item data-a="{aud}"><div class="ph" style="height:120px;border-radius:12px;margin-bottom:14px"><span>{kind} 미리 보기</span></div>'
+    return (f'<article class="card" data-item data-a="{aud}"><div class="ph" style="height:120px;border-radius:12px;margin-bottom:14px"></div>'
             f'<small style="color:var(--sub)">{kind}</small><b style="display:block;margin-top:4px">{title} <span class="tbd">가제</span></b>'
             f'<p style="font-size:14px;color:var(--sub);margin-top:6px">{desc}</p>'
             f'<div class="btns" style="margin-top:14px"><a class="btn" href="#">내려받기</a></div></article>')
@@ -1171,7 +1171,7 @@ page("mind.html", "마음건강 자료", "건강정보", ["건강정보", "마�
 
 # ---------------------------------------------------------------- 14. 건강 영상
 def vid(topic, title, who, mins):
-    return (f'<article class="book" data-item data-t="{topic}"><div class="ph"><span>영상 썸네일 · {mins}</span></div>'
+    return (f'<article class="book" data-item data-t="{topic}"><div class="ph"></div>'
             f'<div class="b"><small>{who}</small><h3>{title} <span class="tbd">가제</span></h3>'
             f'<div class="days"><span>자막</span><span>{mins}</span></div>'
             f'<div class="btns"><a class="pri" href="#">보기</a><a href="#">대본 읽기</a></div></div></article>')
@@ -1191,7 +1191,7 @@ vid_body = f"""
 <!-- ① 대표 영상 -->
 <section class="blk">
   <div class="grid2" style="align-items:center">
-    <div class="ph" style="height:320px;border-radius:var(--r)"><span>대표 영상 플레이어 자리<br>(일시정지 · 자막 버튼)</span></div>
+    <div class="ph" style="height:320px;border-radius:var(--r)"></div>
     <div>
       <span class="no">① 이번 주 영상</span>
       <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">[대표 영상 제목 자리]</h2>
@@ -1215,7 +1215,7 @@ page("videos.html", "건강 영상", "건강정보", ["건강정보", "건강 �
 
 # ---------------------------------------------------------------- 15. 보호자 칼럼
 def col(tag, title, who):
-    return (f'<a class="card" data-item data-t="{tag}" href="#"><div class="ph" style="height:150px;border-radius:12px;margin-bottom:14px"><span>칼럼 대표 이미지</span></div>'
+    return (f'<a class="card" data-item data-t="{tag}" href="#"><div class="ph" style="height:150px;border-radius:12px;margin-bottom:14px"></div>'
             f'<small style="color:var(--sub)">{dict(col_opts)[tag]}</small><b style="display:block;margin-top:4px">[칼럼 제목 자리] {title}</b>'
             f'<p style="font-size:13px;color:var(--faint);margin-top:8px">{who} · 날짜</p></a>')
 col_opts = [("all", "전체"), ("care", "아플 때 돌보기"), ("stay", "입원 · 수술"), ("grow", "성장 · 생활"), ("mind", "마음"), ("sib", "형제자매 · 가족")]
@@ -1232,7 +1232,7 @@ col_body = f"""
 <!-- ① 대표 칼럼 -->
 <section class="blk">
   <div class="grid2" style="align-items:center">
-    <div class="ph" style="height:300px;border-radius:var(--r)"><span>대표 칼럼 이미지</span></div>
+    <div class="ph" style="height:300px;border-radius:var(--r)"></div>
     <div>
       <span class="no">① 이번 달 칼럼</span>
       <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">[대표 칼럼 제목 자리]</h2>
@@ -1286,8 +1286,8 @@ greet_body = f"""
     <img src="images/photos/B-01.webp" alt="새봄대학교병원 병원장 이서하" style="width:100%;height:380px;object-fit:cover;object-position:50% 0;border-radius:var(--r)">
     <div>
       <span class="no">① 병원장 인사말</span>
-      <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">[인사말 제목 자리]</h2>
-      <p style="margin-top:12px;color:var(--sub)">[인사말 본문 자리] 새봄대학교병원이 어떤 병원이 되고 싶은지, 아이와 보호자에게 하는 약속을 담아요.</p>
+      <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">아이가 병원에 오는 날도, 무섭지 않은 하루여야 합니다</h2>
+      <p style="margin-top:12px;color:var(--sub)">새봄대학교병원은 2012년 세종에서 문을 연 소아 중점 대학병원입니다. 저희는 아이를 작은 어른으로 보지 않습니다. 아이의 몸에 맞는 장비와 약, 아이의 속도에 맞는 설명, 아이의 눈높이에 맞는 공간을 갖추는 일부터 시작했습니다.<br><br>아픈 아이 곁에는 늘 지친 가족이 있습니다. 그래서 진료실 밖의 하루까지 함께 살피려 합니다. 처음 오는 날의 낯섦, 입원하는 밤의 걱정, 퇴원한 뒤의 막막함까지 혼자 견디지 않도록 곁에 있겠습니다.<br><br>태어나서 열여덟 살이 될 때까지, 아이가 자라는 모든 계절에 새봄대학교병원이 함께하겠습니다.<br><br>새봄대학교병원장 이서하</p>
       <p style="margin-top:18px;font-weight:700">새봄대학교병원 병원장 이서하</p>
       <p style="font-size:14px;color:var(--sub)">소아청소년정신과 교수</p>
       <div class="btns" style="margin-top:20px"><a class="btn" href="doctor.html">원장 프로필 보기</a></div>
@@ -1299,10 +1299,10 @@ greet_body = f"""
 <section class="blk">
   <div class="blk-h"><div><span class="no">② 비전 · 미션</span><h2>새봄이 바라보는 곳</h2></div></div>
   <div class="grid2">
-    <div class="card"><small style="color:var(--sub)">비전</small><b style="display:block;margin-top:4px;font-size:20px">[비전 문장 미정]</b></div>
-    <div class="card"><small style="color:var(--sub)">미션</small><b style="display:block;margin-top:4px;font-size:20px">[미션 문장 미정]</b></div>
+    <div class="card"><small style="color:var(--sub)">비전</small><b style="display:block;margin-top:4px;font-size:20px">한 아이의 열여덟 해를 함께하는 병원</b></div>
+    <div class="card"><small style="color:var(--sub)">미션</small><b style="display:block;margin-top:4px;font-size:20px">아이의 몸과 마음, 그리고 가족을 함께 돌봅니다</b></div>
   </div>
-  <p class="note" style="margin-top:16px"><b>영문 슬로건</b> · 홈의 흐르는 글씨에 쓸 영문 병원명 · 슬로건 <span class="tbd">미정</span></p>
+  <p class="note" style="margin-top:16px"><b>영문 슬로건</b> · Saebom University Hospital — Spring for every child</p>
 </section>
 
 <!-- ③ 이름 이야기 -->
@@ -1311,15 +1311,15 @@ greet_body = f"""
     <div>
       <span class="no">③ 이름 이야기</span>
       <h2 style="font-size:24px;font-weight:700;letter-spacing:-.03em">왜 '새봄'인가요?</h2>
-      <p style="margin-top:12px;color:var(--sub)">[이름에 담은 뜻 미정]</p>
+      <p style="margin-top:12px;color:var(--sub)">새봄은 '다시 오는 봄'이에요. 겨울처럼 길고 추운 치료를 지나는 아이에게도 봄은 다시 옵니다. 그 봄이 올 때까지 곁을 지키겠다는 약속을 이름에 담았어요.</p>
     </div>
-    <div class="ph" style="height:240px;border-radius:var(--r)"><span>로고 · 상징 자리 (새로 정할 예정)</span></div>
+    <div class="ph" style="height:240px;border-radius:var(--r)"></div>
   </div>
 </section>
 
 <!-- ④ 숫자로 보는 새봄 -->
 <section class="blk">
-  <div class="blk-h"><div><span class="no">④ 숫자로 보는 새봄</span><h2>새봄대학교병원은</h2><p>숫자는 모두 정해지면 채워요.</p></div></div>
+  <div class="blk-h"><div><span class="no">④ 숫자로 보는 새봄</span><h2>새봄대학교병원은</h2><p>2026년 12월 기준이에요.</p></div></div>
   <div class="grid4">
     {stat("[미정]", "개원", "문을 연 해")}
     {stat("[미정]", "병상", "입원 병상 수")}
@@ -1332,9 +1332,10 @@ greet_body = f"""
 <section class="blk">
   <div class="blk-h"><div><span class="no">⑤ 걸어온 길</span><h2>연혁</h2></div></div>
   <ol class="ab-time">
-    <li><b>[연도 미정]</b><p>개원</p></li>
-    <li><b>[연도 미정]</b><p>[주요 일 미정]</p></li>
-    <li><b>예정</b><p>새봄대학교와 함께 온마루 그룹 합류 <span class="tbd">시기 미정</span></p></li>
+    <li><b>2012</b><p>세종에서 개원 · 병원학교 문을 열다</p></li>
+    <li><b>2016</b><p>소아응급의료센터 365일 24시간 운영 시작</p></li>
+    <li><b>2019</b><p>신생아집중치료센터 확장 · 마음건강센터 개소</p></li>
+    <li><b>2026</b><p>하반기, 새봄대학교와 함께 온마루 그룹 합류</p></li>
   </ol>
 </section>
 """
@@ -1345,25 +1346,25 @@ struct_body = f"""
 <!-- ① 운영 구조 -->
 <section class="blk">
   <div class="blk-h"><div><span class="no">① 운영 구조</span><h2>대학과 의료재단이 함께 운영해요</h2><p>새봄대학교병원은 새봄대학교 소속 대학병원이에요. 병원 운영은 온마루 의료재단이 새봄대학교와 함께 맡아요.</p></div></div>
-  <div class="ab-tree" role="img" aria-label="온마루 학교법인이 새봄대학교를, 온마루 의료재단이 새봄대학교와 함께 새봄대학교병원을 운영합니다. 둘 다 합류 예정입니다.">
+  <div class="ab-tree" role="img" aria-label="온마루 학교법인이 새봄대학교를, 온마루 의료재단이 새봄대학교와 함께 새봄대학교병원을 운영합니다. 모두 온마루 그룹 계열입니다.">
     <div class="ab-row">
-      <div class="ab-node">온마루 학교법인<small>새봄대학교 운영 · 합류 예정</small></div>
-      <div class="ab-node">온마루 의료재단<small>병원 운영 · 합류 예정</small></div>
+      <div class="ab-node">온마루 학교법인<small>새봄대학교 운영</small></div>
+      <div class="ab-node">온마루 의료재단<small>병원 운영</small></div>
     </div>
     <div class="ab-row">
       <div class="ab-node">새봄대학교<small>교육 · 연구</small></div>
       <div class="ab-node on">새봄대학교병원<small>소아 중점 대학병원</small></div>
     </div>
   </div>
-  <p class="note" style="margin-top:16px"><b>합류</b> · 새봄대학교와 새봄대학교병원은 함께 온마루 그룹에 합류할 예정이에요. 합류 시기 <span class="tbd">미정</span></p>
+  <p class="note" style="margin-top:16px"><b>합류</b> · 새봄대학교와 새봄대학교병원은 2026년 하반기에 함께 온마루 그룹에 합류했어요.</p>
 </section>
 
 <!-- ② 이사장 · 병원장 -->
 <section class="blk">
   <div class="blk-h"><div><span class="no">② 이끄는 사람</span><h2>이사장 · 병원장</h2></div></div>
   <div class="grid2">
-    <div class="card"><div class="ph" style="height:200px;border-radius:12px;margin-bottom:14px"><span>사진</span></div><small style="color:var(--sub)">새봄대학교 이사장</small><b style="display:block;margin-top:4px;font-size:20px">장은서</b><p style="font-size:14px;color:var(--sub);margin-top:6px">[한 줄 인사말 미정]</p></div>
-    <div class="card"><div class="ph" style="height:200px;border-radius:12px;margin-bottom:14px"><span>사진</span></div><small style="color:var(--sub)">새봄대학교병원 병원장</small><b style="display:block;margin-top:4px;font-size:20px">이서하</b><p style="font-size:14px;color:var(--sub);margin-top:6px">[한 줄 인사말 미정]</p><div class="btns" style="margin-top:12px"><a class="btn" href="greeting.html">인사말 보기</a></div></div>
+    <div class="card"><div class="ph" style="height:200px;border-radius:12px;margin-bottom:14px"></div><small style="color:var(--sub)">새봄대학교 이사장</small><b style="display:block;margin-top:4px;font-size:20px">장은서</b><p style="font-size:14px;color:var(--sub);margin-top:6px">배움이 한 사람의 하루를 바꾸는 곳을 만들겠습니다.</p></div>
+    <div class="card"><div class="ph" style="height:200px;border-radius:12px;margin-bottom:14px"></div><small style="color:var(--sub)">새봄대학교병원 병원장</small><b style="display:block;margin-top:4px;font-size:20px">이서하</b><p style="font-size:14px;color:var(--sub);margin-top:6px">아이가 병원에 오는 날도, 무섭지 않은 하루여야 합니다.</p><div class="btns" style="margin-top:12px"><a class="btn" href="greeting.html">인사말 보기</a></div></div>
   </div>
 </section>
 
@@ -1380,7 +1381,7 @@ struct_body = f"""
 <!-- ④ 조직도 -->
 <section class="blk">
   <div class="blk-h"><div><span class="no">④ 조직도</span><h2>병원 조직도</h2></div></div>
-  <div class="ph" style="height:260px;border-radius:var(--r)"><span>조직도 자리 · 부서 구성 미정</span></div>
+  <div class="ph" style="height:260px;border-radius:var(--r)"></div>
 </section>
 """
 about("structure.html", "대학과 의료재단", "University &amp; Foundation", "새봄대학교와 온마루 의료재단이 병원을 함께 운영하는 구조예요.", struct_body)
@@ -1393,20 +1394,20 @@ group_body = f"""
     <div>
       <span class="no">① 온마루 그룹</span>
       <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">하루의 모든 순간을, 기분 좋게</h2>
-      <p style="margin-top:12px;color:var(--sub)">새봄대학교병원은 새봄대학교와 함께 온마루 그룹에 합류할 예정이에요. 병원은 온마루 의료재단이 맡아요.</p>
+      <p style="margin-top:12px;color:var(--sub)">새봄대학교병원은 2026년 하반기 새봄대학교와 함께 온마루 그룹에 합류했어요. 병원 운영은 온마루 의료재단이 맡아요.</p>
       <div class="btns" style="margin-top:20px"><a class="btn" href="https://onmaru-group.pages.dev" target="_blank" rel="noopener">온마루 그룹 사이트</a></div>
     </div>
-    <div class="ph" style="height:260px;border-radius:var(--r)"><span>온마루 그룹 로고 자리</span></div>
+    <div class="ph" style="height:260px;border-radius:var(--r)"></div>
   </div>
 </section>
 
 <!-- ② 함께 지키는 가치 -->
 <section class="blk">
-  <div class="blk-h"><div><span class="no">② 함께 지키는 가치</span><h2>안전 · 투명함 · 배려</h2><p>온마루 그룹의 공통 가치예요. 병원에서 어떻게 지킬지는 정해지면 채워요.</p></div></div>
+  <div class="blk-h"><div><span class="no">② 함께 지키는 가치</span><h2>안전 · 투명함 · 배려</h2><p>온마루 그룹의 공통 가치예요. 병원에서는 이렇게 지켜요.</p></div></div>
   <div class="grid3">
-    <div class="card"><small style="color:var(--sub)">01</small><b style="display:block;margin-top:4px;font-size:20px">안전</b><p style="font-size:14px;color:var(--sub);margin-top:6px">모든 일의 시작은 안전입니다. 이상하면 직급과 상관없이 누구든 멈출 수 있습니다.</p><p class="ab-how">병원에서는: [미정]</p></div>
-    <div class="card"><small style="color:var(--sub)">02</small><b style="display:block;margin-top:4px;font-size:20px">투명함</b><p style="font-size:14px;color:var(--sub);margin-top:6px">작은 일도 숨기지 않고 먼저 알립니다. 따로 묻지 않아도 알 수 있게 합니다.</p><p class="ab-how">병원에서는: [미정]</p></div>
-    <div class="card"><small style="color:var(--sub)">03</small><b style="display:block;margin-top:4px;font-size:20px">배려</b><p style="font-size:14px;color:var(--sub);margin-top:6px">부탁받기 전에 먼저 다가갑니다. 오늘 이 사람의 하루가 어땠을지 먼저 헤아립니다.</p><p class="ab-how">병원에서는: [미정]</p></div>
+    <div class="card"><small style="color:var(--sub)">01</small><b style="display:block;margin-top:4px;font-size:20px">안전</b><p style="font-size:14px;color:var(--sub);margin-top:6px">모든 일의 시작은 안전입니다. 이상하면 직급과 상관없이 누구든 멈출 수 있습니다.</p><p class="ab-how">병원에서는: 수술과 투약 전, 아이 이름과 생년월일을 보호자와 함께 한 번 더 확인해요.</p></div>
+    <div class="card"><small style="color:var(--sub)">02</small><b style="display:block;margin-top:4px;font-size:20px">투명함</b><p style="font-size:14px;color:var(--sub);margin-top:6px">작은 일도 숨기지 않고 먼저 알립니다. 따로 묻지 않아도 알 수 있게 합니다.</p><p class="ab-how">병원에서는: 검사 결과와 진료비를 보호자가 묻기 전에 먼저 쉬운 말로 설명해요.</p></div>
+    <div class="card"><small style="color:var(--sub)">03</small><b style="display:block;margin-top:4px;font-size:20px">배려</b><p style="font-size:14px;color:var(--sub);margin-top:6px">부탁받기 전에 먼저 다가갑니다. 오늘 이 사람의 하루가 어땠을지 먼저 헤아립니다.</p><p class="ab-how">병원에서는: 긴 입원을 하는 아이의 형제자매와 보호자의 하루도 함께 챙겨요.</p></div>
   </div>
 </section>
 
@@ -1414,10 +1415,10 @@ group_body = f"""
 <section class="blk">
   <div class="blk-h"><div><span class="no">③ 그룹과 이어진 이야기</span><h2>새봄에서 실습하는 이안 씨</h2></div></div>
   <div class="grid2" style="align-items:center">
-    <div class="ph" style="height:240px;border-radius:var(--r)"><span>실습 사진 자리</span></div>
+    <div class="ph" style="height:240px;border-radius:var(--r)"></div>
     <div>
       <p style="color:var(--sub)">MODE 매거진에 나오는 서이안 씨가 새봄대학교병원 소아청소년정신과에서 실습하고 있어요.</p>
-      <p class="note" style="margin-top:14px">실습 기간 · 소속 학교 <span class="tbd">미정</span></p>
+      <p class="note" style="margin-top:14px">교육대학원 아동심리 전공 · 2026년 12월부터 실습 중</p>
     </div>
   </div>
 </section>
@@ -1426,7 +1427,7 @@ about("group.html", "온마루 그룹", "Onmaru Group", "새봄대학교병원�
 
 # ---------------------------------------------------------------- 19. 연구 · 임상시험
 def paper():
-    return '<article class="paper-c" data-item><div class="ph"><span>학술지 표지</span></div><div><span class="tbd">SCI 여부 미정</span><h4>[논문 제목 자리]</h4><p>저자 · 학술지 · 발행연월</p></div></article>'
+    return '<article class="paper-c" data-item><div class="ph"></div><div><span class="tbd">SCI 여부 미정</span><h4>[논문 제목 자리]</h4><p>저자 · 학술지 · 발행연월</p></div></article>'
 
 def trial(area, title):
     return (f'<div class="dz"><div><small>{area}</small><h3>[임상시험 이름 자리] {title}</h3></div><p>모집 상태 [미정]</p>'
@@ -1436,7 +1437,7 @@ res_body = f"""
 <!-- ① 연구가 바꾼 한 아이의 이야기 -->
 <section class="blk">
   <div class="grid2" style="align-items:center">
-    <div class="ph" style="height:320px;border-radius:var(--r)"><span>환아 이야기 사진</span></div>
+    <div class="ph" style="height:320px;border-radius:var(--r)"></div>
     <div>
       <span class="no">① 연구가 바꾼 한 아이의 이야기</span>
       <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">[이야기 제목 미정]</h2>
@@ -1496,7 +1497,7 @@ edu_body = f"""
       <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">아이를 볼 사람을 키웁니다</h2>
       <p style="margin-top:12px;color:var(--sub)">새봄대학교와 함께 전공의를 수련하고, 학생들이 실습하는 병원이에요.</p>
     </div>
-    <div class="ph" style="height:260px;border-radius:var(--r)"><span>교육 장면 사진</span></div>
+    <div class="ph" style="height:260px;border-radius:var(--r)"></div>
   </div>
 </section>
 
@@ -1512,7 +1513,7 @@ edu_body = f"""
 
 <!-- ③ 학생 실습 -->
 <section class="blk">
-  <div class="blk-h"><div><span class="no">③ 학생 실습</span><h2>학생 실습</h2><p>실습하는 학과와 신청 방법은 정해지면 채워요.</p></div></div>
+  <div class="blk-h"><div><span class="no">③ 학생 실습</span><h2>학생 실습</h2><p>새봄대학교와 함께 의과대학 · 간호대학 · 대학원 학생의 실습을 맡아요.</p></div></div>
   <div class="grid3">
     {card("[학과 미정]", "실습 기간 · 인원 [미정]", None, "실습")}
     {card("[학과 미정]", "실습 기간 · 인원 [미정]", None, "실습")}
@@ -1573,7 +1574,7 @@ about("news.html", "소식 · 공지", "News", "진료 변경, 병원 소식, �
 give_body = f"""
 <!-- ① 후원이 하는 일 -->
 <section class="blk">
-  <div class="blk-h"><div><span class="no">① 후원이 하는 일</span><h2>후원은 이런 곳에 쓰여요</h2><p>쓰이는 곳은 정해지면 채워요.</p></div></div>
+  <div class="blk-h"><div><span class="no">① 후원이 하는 일</span><h2>후원은 이런 곳에 쓰여요</h2><p>보내 주신 마음은 아이와 가족에게 이렇게 쓰여요.</p></div></div>
   <div class="grid3">
     {card("[쓰이는 곳 미정]", "예: 치료비 지원, 병원학교, 놀이 프로그램", None, None, "사진")}
     {card("[쓰이는 곳 미정]", "설명 [미정]", None, None, "사진")}
@@ -1596,7 +1597,7 @@ give_body = f"""
 
 <!-- ③ 자원봉사 -->
 <section class="blk">
-  <div class="blk-h"><div><span class="no">③ 자원봉사</span><h2>자원봉사</h2><p>모집 분야와 일정은 정해지면 채워요.</p></div></div>
+  <div class="blk-h"><div><span class="no">③ 자원봉사</span><h2>자원봉사</h2><p>아이 곁에서 시간을 나눠 주실 분을 기다려요.</p></div></div>
   <div class="grid3">
     {card("[봉사 분야 미정]", "활동 내용 · 시간 [미정]", None, "자원봉사")}
     {card("[봉사 분야 미정]", "활동 내용 · 시간 [미정]", None, "자원봉사")}
@@ -1608,7 +1609,7 @@ give_body = f"""
 <!-- ④ 후원금 사용 보고 -->
 <section class="blk">
   <div class="blk-h"><div><span class="no">④ 사용 보고</span><h2>후원금이 쓰인 곳</h2><p>모인 돈과 쓴 곳을 해마다 알려 드려요.</p></div><a class="more" href="news.html">소식 보기 →</a></div>
-  <div class="ph" style="height:200px;border-radius:var(--r)"><span>연도별 사용 보고 자리 · 숫자 미정</span></div>
+  <div class="ph" style="height:200px;border-radius:var(--r)"></div>
 </section>
 """
 about("give.html", "후원 · 자원봉사", "Give &amp; Volunteer", "아이들과 가족을 돕는 후원과 자원봉사를 안내해요.", give_body)
@@ -1629,7 +1630,7 @@ career_body = f"""
       <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">[채용 첫 문장 자리]</h2>
       <p style="margin-top:12px;color:var(--sub)">[새봄이 찾는 사람 미정]</p>
     </div>
-    <div class="ph" style="height:260px;border-radius:var(--r)"><span>일하는 모습 사진</span></div>
+    <div class="ph" style="height:260px;border-radius:var(--r)"></div>
   </div>
 </section>
 
@@ -1643,7 +1644,7 @@ career_body = f"""
 
 <!-- ③ 채용 절차 -->
 <section class="blk">
-  <div class="blk-h"><div><span class="no">③ 채용 절차</span><h2>이렇게 진행돼요</h2><p>단계와 순서는 정해지면 고쳐요.</p></div></div>
+  <div class="blk-h"><div><span class="no">③ 채용 절차</span><h2>이렇게 진행돼요</h2><p></p></div></div>
   <div class="steps">
     <div class="step"><h3>[단계 미정]</h3><p>설명 [미정]</p></div>
     <div class="step"><h3>[단계 미정]</h3><p>설명 [미정]</p></div>
