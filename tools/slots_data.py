@@ -1,6 +1,6 @@
 # 새봄대학교병원 사진 자리 목록. 코드 → (파일, 그 파일 안 순서) 는 SLOT_MAP 에 있어요.
 # 형식: 코드, 폴더, 제목, 위치 설명, 비율, 장면, 꼭 넣을 것, 피할 것, 영문 프롬프트, 메모
-R = {"16:9": "1920×1080", "4:3": "1600×1200", "3:2": "1800×1200", "3:4": "1200×1600", "1:1": "1200×1200", "5:3": "1600×960", "21:9": "2100×900", "2:1": "2400×1200"}
+R = {"16:9": "1920×1080", "4:3": "1600×1200", "3:2": "1800×1200", "3:4": "1200×1600", "1:1": "1200×1200", "5:3": "1600×960", "21:9": "2100×900", "4:5": "1200×1500", "2:1": "2400×1200"}
 
 F_SPACE = "1_병원미리보기_공간"
 F_NURSE = "2_간호부_장소"
@@ -117,11 +117,11 @@ for i, (code, t, sc, pr) in enumerate(vids):
 add("T-13", "360도 로비 파노라마", "2:1", "병원 로비를 360도로 둘러보는 화면의 대표 이미지. 좌우로 길게 이어지는 로비 전경.", "넓은 천장, 접수대, 대기 공간, 현관 빛이 한 화면에 보이게", "사람 얼굴, 글자", PRE_SPACE + "full 360 degree equirectangular panorama of a bright pediatric hospital lobby, reception, waiting area and entrance, 2:1 aspect ratio, no people", "가능하면 equirectangular 360 파노라마로, 어려우면 와이드 2:1 사진으로")
 add("TK-01", "아이와 함께 읽기 큰 사진", "3:2", "병원에서 아이들만 오는 층의 모습. 낮은 손잡이와 그림 벽이 있는 복도.", "낮은 손잡이, 벽 그림, 아이 눈높이에서 본 복도", "사람 얼굴, 글자", PRE_SPACE + "corridor on the pediatric floor from a child's eye level, low handrails, soft wall mural of trees and animals, warm light, no people", "병원 미리 보기 '보기 전에 아이와 함께 읽기' 칸")
 add("IX-01", "홈 안내 팝업 이미지", "3:2", "홈에 처음 들어오면 뜨는 안내창의 큰 이미지. 병원 현관과 봄.", "벚꽃 핀 병원 현관, 밝은 하늘", "글자, 사람 얼굴", "hospital entrance in early spring with blooming cherry trees, soft blue sky, bright and welcoming, no people", "")
-for code, t_, sc, pr in (("AG-01", "0–2세 신생아·영아", "신생아 침대와 모빌, 부드러운 담요.", "baby crib with a soft mobile and a pastel blanket, nursery light, no baby face"),
-                         ("AG-02", "3–5세 유아", "낮은 책상에 놓인 그림책과 크레용.", "toddler table with picture books and crayons, warm light"),
-                         ("AG-03", "6–12세 어린이", "교실 책상과 책가방, 연필.", "elementary school desk with a small backpack, pencils and notebook, window light"),
-                         ("AG-04", "13–18세 청소년", "침대 옆 책상에 놓인 이어폰과 노트.", "teen's desk with earphones, notebook and a desk lamp, calm evening light")):
-    add(code, t_ + " 카드", "21:9", sc + " 카드가 가로로 아주 얇게 잘리므로 피사체를 가운데에 두세요.", "한 가지 사물 중심, 중앙 구도", "사람 얼굴", "Photorealistic wide banner, " + pr + ", subject centered, no text", "홈 '나이별로 찾기' 카드. 가로로 길게 잘려요.")
+for code, t_, sc, pr in (("AG-01", "0–2세 신생아·영아", "생후 3~18개월 아기가 보호자 품에 안겨 있거나 담요 위에 누워 있는 따뜻한 사진. 아기 얼굴은 옆모습이나 살짝 가려진 모습도 좋아요.", "Photorealistic portrait of a Korean baby around 8 months old lying on a soft cream blanket, bright airy room, a parent's hand gently touching the baby, warm natural window light, soft mint tones"),
+                         ("AG-02", "3–5세 유아", "만 3~5세 아이가 그림책을 보거나 블록을 쌓으며 노는 사진. 눈이 맞닿는 정면보다 옆모습이나 고개 숙인 모습 위주.", "Photorealistic photo of a Korean child around 4 years old stacking wooden blocks on a play mat, seen from the side, bright cozy room, warm natural light, soft mint accents"),
+                         ("AG-03", "6–12세 어린이", "초등학생 나이 아이가 책가방을 메고 걷거나 책상에서 공부하는 사진.", "Photorealistic photo of a Korean elementary school child around 9 years old at a desk with a notebook and pencils, smiling slightly, seen from three quarters, bright classroom-like room, soft natural light, mint accents"),
+                         ("AG-04", "13–18세 청소년", "중·고등학생 나이 청소년이 창가에서 책이나 노트를 보는 사진. 교복 대신 편한 사복.", "Photorealistic photo of a Korean teenager around 15 years old by a window with headphones around the neck and a notebook, relaxed natural expression, seen from three quarters, calm soft light, mint accents")):
+    add(code, t_ + " 카드", "4:5", sc, "이 나이대 아이의 사실적인 모습, 밝고 따뜻한 자연광, 피사체를 가운데 또는 약간 아래에", "병원 장면, 의료복, 글자, 로고, 아이를 불편하게 보이게 하는 연출", pr + ", portrait 4:5 composition, no text, no logos", "홈 '우리 아이는 몇 살인가요?' 카드. 세로로 큰 카드예요. 얼굴이 나오는 사진이니 모델 사용 동의가 있는 사진이나 AI 생성 얼굴만 쓰세요.")
 for code, t_, pr in (("KD-01", "병원 미리 보기", "children's hospital corridor with soft mural, bright and inviting, no people"),
                      ("KD-02", "그림책·영상", "cozy reading corner in a children's hospital with picture books and a soft rug, window light, no people"),
                      ("KD-03", "10대 공간", "modern teen lounge in a hospital with sofas and study desks, calm light, no people")):

@@ -127,7 +127,7 @@
   .ages{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
   .age{border:1px solid var(--line);border-radius:var(--r);padding:28px 24px 26px;display:flex;flex-direction:column;min-height:260px;transition:border-color .2s,transform .2s}
   .age:hover{border-color:var(--ink);transform:translateY(-4px)}
-  .age .ph{height:90px;border-radius:14px;margin-bottom:22px}
+  .age .ph{height:auto;aspect-ratio:4/5;border-radius:14px;margin-bottom:22px}
   .age b{font-size:26px;font-weight:800;letter-spacing:-.03em}
   .age small{font-size:14px;color:var(--sub);margin-top:2px}
   .age p{margin-top:auto;padding-top:16px;font-size:14px;color:var(--sub)}
@@ -311,7 +311,7 @@
     .er .links{margin-left:0;gap:14px;font-size:14px}
     .ages{grid-template-columns:1fr 1fr}
     .age{min-height:0;padding:20px}
-    .age .ph{height:60px}
+    .age .ph{height:auto}
     .slide-head{flex-direction:column;align-items:flex-start}
     .center{flex-basis:78vw}
     .dband{height:clamp(450px,80svh,640px)}
