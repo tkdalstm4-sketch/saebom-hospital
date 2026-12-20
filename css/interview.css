@@ -156,3 +156,7 @@
 .iv-head::after{content:"”";font-family:var(--serif);color:#8FCFCB;margin-left:.12em}
 .iv-quote::after{content:"”";font-family:var(--serif);color:#8FCFCB;margin-left:.12em}
 .iv-col p::after{content:" ”";font-family:var(--serif);color:var(--brand);font-size:22px;line-height:0}
+/* 다음 인터뷰 카드 사진 (2026-12-20) */
+.iv-next .iv-thumb{width:200px;height:200px;border-radius:16px;overflow:hidden;background:#EAF6F5}
+.iv-next .iv-thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+@media (max-width:900px){.iv-next .iv-thumb{width:96px;height:96px;border-radius:12px}}

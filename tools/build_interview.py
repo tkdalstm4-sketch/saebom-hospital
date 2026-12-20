@@ -79,7 +79,7 @@ def detail(p, other):
 <section class="iv-close"><h2>{p['closing'][0]}</h2>{''.join(f'<p>{x}</p>' for x in p['closing'][1])}
 <div class="iv-links">{''.join(f'<a href="{h}">{t}<span aria-hidden="true">→</span></a>' for t, h in p['links'])}</div></section>
 <p class="iv-note">인터뷰는 2026년 12월에 진행했어요. 아이와 가족을 알아볼 수 없도록 이야기 속 일부 내용은 바꿨어요.</p>
-<a class="iv-next" href="{other['file']}"><div class="mono">{''.join(w[0] for w in other['en'].split())}</div><div><small>다음 인터뷰 · {other['job']}</small><h3>{other['headline']}</h3><p>{other['name']} {other['title']} · {other['role']}</p></div></a>
+<a class="iv-next" href="{other['file']}"><div class="iv-thumb"><img src="images/photos/{LIST_CODE[other['key']]}.webp" alt="{other['name']} {other['title']}" loading="lazy"></div><div><small>다음 인터뷰 · {other['job']}</small><h3>{other['headline']}</h3><p>{other['name']} {other['title']} · {other['role']}</p></div></a>
 """
     page(p["file"], f"{p['name']} {p['title']} 인터뷰", f"{p['name']} {p['title']}", "Interview", f"{p['name']} {p['title']} 인터뷰",
          p["card_lead"], s, script=CN_JS if p.get("day_cards") else "")
