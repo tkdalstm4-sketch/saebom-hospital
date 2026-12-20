@@ -19,6 +19,7 @@
 <style>
 .cn{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:none}
 .cn::-webkit-scrollbar{display:none}
+.cn::after{content:"";flex:0 0 max(0px,calc(100% - min(400px,86vw) - 14px))}
 .cn-card{flex:0 0 min(400px,86vw);scroll-snap-align:start;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
 .cn-card .ph{height:240px;border-radius:0;position:relative}
 
@@ -102,8 +103,16 @@
   <a href="first-visit.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>예약</a><a href="doctor-find.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.9-4 3.9-6 7.5-6s6.6 2 7.5 6"/></svg></i>의료진</a><a class="er-t" href="er.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>응급</a><a href="mychart.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.6-8 10.6z"/></svg></i>내 아이</a><a href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg></i>메뉴</a>
 </nav>
 
-<script>(function(){var c=document.getElementById('cn');if(!c)return;var cards=c.children,n=cards.length,cnt=document.getElementById('cnCnt');function w(){return cards[0].getBoundingClientRect().width+18}
-function upd(){var i=Math.round(c.scrollLeft/w());cnt.textContent=(Math.min(i,n-1)+1)+' / '+n}
-c.addEventListener('scroll',upd);document.getElementById('cnPrev').onclick=function(){c.scrollBy({left:-w(),behavior:'smooth'})};document.getElementById('cnNext').onclick=function(){c.scrollBy({left:w(),behavior:'smooth'})}})();</script>
+<script>(function(){var c=document.getElementById('cn');if(!c)return;var cards=c.querySelectorAll('.cn-card'),n=cards.length,cnt=document.getElementById('cnCnt'),i=0,t=null,hold=false,st;
+function pos(k){return cards[k].offsetLeft-cards[0].offsetLeft}
+function show(){cnt.textContent=(i+1)+' / '+n}
+function go(k){i=(k+n)%n;c.scrollTo({left:pos(i),behavior:'smooth'});show()}
+function upd(){var s=c.scrollLeft,b=0,d=1e9;for(var k=0;k<n;k++){var x=Math.abs(pos(k)-s);if(x<d){d=x;b=k}}i=b;show()}
+function restart(){clearInterval(t);t=setInterval(function(){if(!hold&&!document.hidden)go(i+1)},2000)}
+c.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(upd,120)});
+document.getElementById('cnPrev').onclick=function(){go(i-1);restart()};document.getElementById('cnNext').onclick=function(){go(i+1);restart()};
+c.addEventListener('mouseenter',function(){hold=true});c.addEventListener('mouseleave',function(){hold=false;restart()});
+c.addEventListener('touchstart',function(){hold=true},{passive:true});c.addEventListener('touchend',function(){hold=false;restart()},{passive:true});
+show();restart()})();</script>
 </body>
 </html>
