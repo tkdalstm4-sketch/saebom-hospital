@@ -111,16 +111,24 @@
   .er .links a{color:#7a2a24}
 
   /* ---------- 5. 걱정 문장 스크롤 ---------- */
-  .worry{background:var(--brand-soft);padding:0}
-  .worry-stage{height:420vh;position:relative}
-  .worry-sticky{position:sticky;top:116px;height:calc(100vh - 116px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:22px;max-width:var(--max);margin:0 auto;padding:0 32px}
-  .worry .lab{position:absolute;top:28px;left:32px;font-size:12px;color:var(--faint)}
-  .wl{font-size:clamp(20px,2.2vw,28px);font-weight:500;letter-spacing:-.02em;color:var(--ink);opacity:.14;transition:opacity .5s,transform .5s;transform:translateY(8px)}
-  .wl.on{opacity:1;transform:none}
-  .wl a{display:block;width:max-content;margin-top:6px;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:14px;font-weight:600;letter-spacing:0;color:var(--brand);opacity:0;transition:opacity .4s}
-  .wl a::after{content:" ›"}
-  .wl a:hover{text-decoration:underline}
-  .wl.on a{opacity:1}
+  .worry{background:var(--brand);color:#fff;padding:0;overflow:clip}
+  .worry-stage{height:520vh;position:relative}
+  .worry-sticky{position:sticky;top:116px;height:calc(100vh - 116px);max-width:var(--max);margin:0 auto;padding:0 32px;display:flex;flex-direction:column;justify-content:center}
+  .w-quote{position:absolute;right:20%;top:50%;transform:translateY(-62%);font-family:var(--serif);font-size:clamp(260px,34vw,520px);line-height:1;color:rgba(255,255,255,.07);pointer-events:none;user-select:none}
+  .w-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:15px;font-weight:600;color:rgba(255,255,255,.72)}
+  .w-foot{display:flex;align-items:center;gap:20px;margin-top:44px}
+  .w-count{font-size:15px;font-weight:600;color:rgba(255,255,255,.72);white-space:nowrap}
+  .w-count b{font-family:var(--serif);font-size:34px;font-weight:400;color:#fff;margin-right:4px}
+  .w-lines{position:relative;height:clamp(220px,30vw,340px);margin-top:36px}
+  .wl{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(48px);filter:blur(10px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),filter .7s ease;pointer-events:none}
+  .wl.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+  .wl.past{opacity:0;transform:translateY(-48px);filter:blur(10px)}
+  .wl p{font-family:var(--title);font-size:clamp(40px,6vw,88px);line-height:1.22;letter-spacing:-.035em}
+  .wl a{display:inline-flex;align-items:center;gap:8px;margin-top:32px;font-size:16px;font-weight:700;color:var(--brand);background:#fff;border-radius:99px;padding:12px 22px}
+  .wl a::after{content:"→"}
+  .wl a:hover{background:#e9f3f2}
+  .w-bar{flex:1;height:3px;background:rgba(255,255,255,.22);border-radius:3px;overflow:hidden;max-width:520px}
+  .w-bar i{display:block;height:100%;width:20%;background:#fff;transition:width .5s ease}
   .vline{width:1px;height:56px;background:#b8bdc3;margin-top:6px}
 
   /* ---------- 6. 우리 아이 나이로 보기 ---------- */
@@ -153,11 +161,12 @@
   .btns a.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
 
   /* ---------- 8. 의료진 슬라이더 (동탄 Medical Specialists) ---------- */
-  .docs .stage{position:relative;margin-top:40px;height:560px}
-  .doc-name{position:absolute;left:50%;top:70px;transform:translateX(-50%);white-space:nowrap;font-family:var(--serif);font-size:clamp(80px,11vw,170px);color:#e3e5e8;line-height:1;pointer-events:none;transition:opacity .4s}
-  .doc-photo{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:300px;height:470px;border-radius:150px 150px 0 0}
-  .doc-photo.has,.doc-side.has{background:var(--brand-soft)}
-  .doc-photo img,.doc-side img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:opacity .4s}
+  .docs .stage{position:relative;margin-top:40px;height:600px}
+  .doc-name{position:absolute;left:50%;top:-10px;transform:translateX(-50%);white-space:nowrap;font-family:var(--serif);font-size:clamp(240px,27vw,420px);letter-spacing:-.02em;line-height:1;color:rgba(43,116,112,.13);pointer-events:none;transition:opacity .4s}
+  .doc-floor{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:520px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,116,112,.18),rgba(43,116,112,0));pointer-events:none}
+  .doc-photo{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:400px;height:560px}
+  .doc-photo img,.doc-side img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:opacity .4s;-webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent);mask-image:linear-gradient(to bottom,#000 82%,transparent)}
+  .doc-photo img{filter:drop-shadow(0 18px 28px rgba(27,29,31,.12))}
   .doc-card{position:absolute;left:0;top:120px;width:300px;padding:0;transition:opacity .4s}
   .doc-card .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:99px;padding:4px 12px}
   .doc-card .say{margin-top:16px;font-size:14px;color:var(--sub)}
@@ -166,7 +175,7 @@
   .doc-card .days{margin-top:12px;display:flex;gap:4px;flex-wrap:wrap}
   .doc-card .days span{font-size:12px;border:1px solid #cfd3d7;border-radius:6px;padding:1px 7px}
   .doc-card .btns a{padding:8px 16px}
-  .doc-side{position:absolute;bottom:0;width:150px;height:260px;border-radius:75px 75px 0 0;opacity:.5}
+  .doc-side{position:absolute;bottom:0;width:170px;height:280px;opacity:.38;filter:grayscale(1)}
   .doc-side.l{right:180px}
   .doc-side.r{right:0}
   .docs .ctrl{position:absolute;left:0;top:60px}
@@ -291,17 +300,21 @@
     .task:first-child{border-left:0}
     .er .wrap{height:auto;flex-wrap:wrap;gap:6px 14px;padding:14px 20px}
     .er .links{margin-left:0;gap:14px;font-size:14px}
-    .worry-stage{height:320vh}
+    .worry-stage{height:420vh}
+    .w-quote{display:none}
+    .w-lines{height:230px;margin-top:24px}
+    .wl p{font-size:clamp(32px,9vw,44px)}
+    .wl a{margin-top:22px;font-size:15px;padding:10px 18px}
     .worry-sticky{top:60px;height:calc(100vh - 60px)}
-    .wl a{display:block;margin:6px auto 0;width:max-content}
     .ages{grid-template-columns:1fr 1fr}
     .age{min-height:0;padding:20px}
     .age .ph{height:60px}
     .slide-head{flex-direction:column;align-items:flex-start}
     .center{flex-basis:78vw}
     .docs .stage{height:auto;display:flex;flex-direction:column-reverse;gap:16px}
-    .doc-name{top:0;font-size:64px}
-    .doc-photo{position:relative;left:auto;transform:none;margin:40px auto 0;width:220px;height:320px}
+    .doc-name{top:auto;bottom:220px;font-size:170px}
+    .doc-floor{width:300px;height:70px}
+    .doc-photo{position:relative;left:auto;transform:none;margin:40px auto 0;width:260px;height:380px}
     .doc-card{position:relative;top:0;width:100%}
     .doc-side{display:none}
     .docs .ctrl{position:static;justify-content:center}
@@ -401,16 +414,19 @@
   </div>
 
   <!-- 5. 걱정 문장 스크롤 (동탄 방식) -->
-  <section class="worry">
+  <section class="worry" aria-label="보호자들이 자주 묻는 말">
     <div class="worry-stage" id="worry">
       <div class="worry-sticky">
-        <span class="lab">배경 질감 자리 · 옅은 민트</span>
-        <p class="wl">밤에 열이 나면 어디로 가야 하죠?<a href="#er">소아응급 안내</a></p>
-        <p class="wl">요즘 아이가 말이 줄었어요.<a href="dept.html">마음건강센터</a></p>
-        <p class="wl">주사를 너무 무서워해요.<a href="prepare.html">진료 준비 가이드</a></p>
-        <p class="wl">입원하면 학교는요?<a href="school.html">병원학교</a></p>
-        <p class="wl">한곳에서 오래 믿고 다닐 병원이 있을까요?<a href="#docs">의료진 보기</a></p>
-        <div class="vline"></div>
+        <span class="w-quote" aria-hidden="true">&ldquo;</span>
+        <div class="w-head"><span>보호자들이 가장 많이 묻는 말</span></div>
+        <div class="w-lines">
+          <div class="wl"><p>밤에 열이 나면<br>어디로 가야 하죠?</p><a href="#er">소아응급 안내</a></div>
+          <div class="wl"><p>요즘 아이가<br>말이 줄었어요.</p><a href="dept.html">마음건강센터</a></div>
+          <div class="wl"><p>주사를<br>너무 무서워해요.</p><a href="prepare.html">진료 준비 가이드</a></div>
+          <div class="wl"><p>입원하면<br>학교는요?</p><a href="school.html">병원학교</a></div>
+          <div class="wl"><p>한곳에서 오래 믿고<br>다닐 병원이 있을까요?</p><a href="#docs">의료진 보기</a></div>
+        </div>
+        <div class="w-foot"><span class="w-count"><b id="wNow">01</b>/ 05</span><div class="w-bar" aria-hidden="true"><i id="wBar"></i></div></div>
       </div>
     </div>
   </section>
@@ -452,10 +468,11 @@
     <div class="wrap">
       <div class="sh rv"><div class="en">Medical Specialists</div><h2>아이 곁의 의료진</h2><p>소아 각 분야의 대학 교수진이 진료합니다.</p></div>
       <div class="stage">
-        <div class="doc-name" id="docName">Lee Seoha</div>
-        <div class="doc-photo has"><img id="docImg" src="images/photos/B-01-cut.webp" alt="이서하 교수"></div>
-        <div class="doc-side l has"><img id="docPrev" src="images/photos/B-03-cut.webp" alt="" loading="lazy"></div>
-        <div class="doc-side r has"><img id="docNext" src="images/photos/B-02-cut.webp" alt="" loading="lazy"></div>
+        <div class="doc-name" id="docName" aria-hidden="true">LS</div>
+        <div class="doc-floor" aria-hidden="true"></div>
+        <div class="doc-photo"><img id="docImg" src="images/photos/B-01-cut.webp" alt="이서하 교수"></div>
+        <div class="doc-side l"><img id="docPrev" src="images/photos/B-03-cut.webp" alt="" loading="lazy"></div>
+        <div class="doc-side r"><img id="docNext" src="images/photos/B-02-cut.webp" alt="" loading="lazy"></div>
         <div class="ctrl" data-doc><b class="cur">1</b><span>· <i class="tot" style="font-style:normal">3</i></span><button class="p" aria-label="이전 의료진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><button class="n" aria-label="다음 의료진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
         <div class="doc-card" id="docCard">
           <span class="tag" data-f="tag">마음건강센터</span>
@@ -592,13 +609,15 @@
   var notes=['[공지] 진료 일정 변경 안내','[응급] 소아응급실 대기 현황','[휴진] 의료진 휴진 안내'],ni=0,tt=document.getElementById('tickerText');
   if(tt&&!reduce)setInterval(function(){ni=(ni+1)%notes.length;tt.textContent=notes[ni]},3500);
 
-  // 걱정 문장: 스크롤에 따라 한 줄씩 켜짐
-  var stage=document.getElementById('worry'),lines=[].slice.call(stage.querySelectorAll('.wl'));
+  // 걱정 문장: 스크롤에 따라 한 문장씩 크게 바뀜
+  var stage=document.getElementById('worry'),lines=[].slice.call(stage.querySelectorAll('.wl')),wNow=document.getElementById('wNow'),wBar=document.getElementById('wBar'),wLast=-1;
   function worry(){
     var r=stage.getBoundingClientRect(),total=stage.offsetHeight-innerHeight;
     var p=Math.min(1,Math.max(0,-r.top/total));
-    var n=reduce?lines.length:Math.ceil(p*(lines.length+0.6));
-    lines.forEach(function(l,i){l.classList.toggle('on',i<n)});
+    var i=Math.min(lines.length-1,Math.floor(p*lines.length));
+    if(i===wLast)return;wLast=i;
+    lines.forEach(function(l,k){l.classList.toggle('on',k===i);l.classList.toggle('past',k<i)});
+    wNow.textContent=('0'+(i+1)).slice(-2);wBar.style.width=((i+1)/lines.length*100)+'%';
   }
   addEventListener('scroll',function(){requestAnimationFrame(worry)},{passive:true});worry();
 
@@ -621,9 +640,9 @@
 
   // 의료진 슬라이더 (이서하 원장, 윤서준·오세린 교수 2026-12-20 추가)
   var docs=[
-    {en:'Lee Seoha',tag:'마음건강센터',say:'아이가 하고 싶은 말을 먼저 듣습니다',name:'이서하 교수',sp:['소아청소년정신과','불안 · 우울','ADHD'],days:['월 오전','수 오후'],link:'doctor.html',img:'B-01'},
-    {en:'Yoon Seojun',tag:'소아심장센터',say:'작은 심장 소리도 끝까지 듣습니다',name:'윤서준 교수',sp:['소아심장','선천성 심장병','부정맥'],days:['화 오전','목 오전'],link:'doctor-yoon.html',img:'B-02'},
-    {en:'Oh Serin',tag:'발달센터',say:'아이의 속도에 맞춰 함께 걷습니다',name:'오세린 교수',sp:['소아신경','발달 지연','열성경련'],days:['월 오후','금 오전'],link:'doctor-oh.html',img:'B-03'}
+    {en:'LS',tag:'마음건강센터',say:'아이가 하고 싶은 말을 먼저 듣습니다',name:'이서하 교수',sp:['소아청소년정신과','불안 · 우울','ADHD'],days:['월 오전','수 오후'],link:'doctor.html',img:'B-01'},
+    {en:'YS',tag:'소아심장센터',say:'작은 심장 소리도 끝까지 듣습니다',name:'윤서준 교수',sp:['소아심장','선천성 심장병','부정맥'],days:['화 오전','목 오전'],link:'doctor-yoon.html',img:'B-02'},
+    {en:'OS',tag:'발달센터',say:'아이의 속도에 맞춰 함께 걷습니다',name:'오세린 교수',sp:['소아신경','발달 지연','열성경련'],days:['월 오후','금 오전'],link:'doctor-oh.html',img:'B-03'}
   ],di=0,dc=document.querySelector('[data-doc]'),card=document.getElementById('docCard'),dn=document.getElementById('docName');
   function showDoc(i){
     di=(i+docs.length)%docs.length;var d=docs[di];
