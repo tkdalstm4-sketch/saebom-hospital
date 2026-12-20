@@ -77,7 +77,7 @@ def detail(p, other):
     s += f"""<section class="iv-sec"><h2>동료가 말하는 {p['name']}</h2><p class="iv-sub">가까이에서 함께 일하는 두 사람에게 물었어요.</p>
 <div class="iv-col">{''.join(f'<a href="{h}"><p>{t}</p><b>{n}</b><small>{r}</small></a>' for n, r, t, h in p['colleagues'])}</div></section>
 <section class="iv-close"><h2>{p['closing'][0]}</h2>{''.join(f'<p>{x}</p>' for x in p['closing'][1])}
-<div class="btns">{''.join(f'<a href="{h}">{t}</a>' for t, h in p['links'])}</div></section>
+<div class="iv-links">{''.join(f'<a href="{h}">{t}<span aria-hidden="true">→</span></a>' for t, h in p['links'])}</div></section>
 <p class="iv-note">인터뷰는 2026년 12월에 진행했어요. 아이와 가족을 알아볼 수 없도록 이야기 속 일부 내용은 바꿨어요.</p>
 <a class="iv-next" href="{other['file']}"><div class="mono">{''.join(w[0] for w in other['en'].split())}</div><div><small>다음 인터뷰 · {other['job']}</small><h3>{other['headline']}</h3><p>{other['name']} {other['title']} · {other['role']}</p></div></a>
 """

@@ -62,8 +62,6 @@
 .iv-close{max-width:1000px;margin:96px auto 0;border-radius:28px;padding:48px 56px;background:linear-gradient(160deg,#EAF6F5,#d7eeec)}
 .iv-close h2{font-family:var(--title);font-weight:400;font-size:28px;color:var(--brand)}
 .iv-close p{margin-top:14px;font-size:17px;line-height:1.9;color:#2f4442}
-.iv-close .btns{margin-top:24px}
-.iv-close .btns a{background:#fff}
 .iv-note{max-width:1000px;margin:20px auto 0;font-size:13px;color:var(--faint)}
 .iv-next{max-width:1000px;margin:56px auto 0;display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:border-color .2s}
 .iv-next:hover{border-color:var(--brand)}
@@ -144,3 +142,12 @@
 .cn-nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
 .cn-nav span{font-size:13px;color:var(--sub);min-width:54px;text-align:center}
 @media (max-width:900px){.iv-dh{flex-direction:column;align-items:flex-start}.cn{margin-top:20px}}
+
+/* 마무리 상자 아래 링크 버튼 */
+.iv-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.iv-links a{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:99px;border:1px solid #8FCFCB;background:#fff;color:var(--brand);font-size:15px;font-weight:700;transition:background .2s,color .2s,border-color .2s}
+.iv-links a span{transition:transform .2s}
+.iv-links a:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.iv-links a:hover span{transform:translateX(3px)}
+.iv-links a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media (max-width:900px){.iv-links a{height:42px;padding:0 16px;font-size:14px}}
