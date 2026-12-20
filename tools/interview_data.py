@@ -204,3 +204,53 @@ JANG["day_cards"] = [
          quote="'학교 다시 갔어요'라는 말을 들으면 그날 하루가 다 좋아져요.",
          scene="간호사실 책상에서 전화를 받으며 메모하고 웃는 장도윤 간호사. 뒤로 오후 햇빛이 드는 병동", prompt="sitting at a nurses' station desk holding a phone to the ear and smiling while writing a note, afternoon sunlight in the ward behind, warm and relieved mood, blank papers with no readable text"),
 ]
+
+# 이서하 병원장의 하루 — 카드뉴스 (2026-12-20 추가). 사진 IV-31~37, 비율 5:3
+JANG["day_quote_label"] = "도윤 선생님 한마디"
+LEE["day_quote_label"] = "병원장 한마디"
+LEE["day_note"] = "진료가 있는 월요일의 하루를 카드 7장에 담았어요. 옆으로 넘기면 아침 병동 한 바퀴부터 퇴근길 소아응급실까지 차례로 볼 수 있어요. 수요일은 오후에 진료가 있어서 순서가 조금 달라요."
+JANG["day_note"] = "낮 근무(데이) 날의 하루를 카드 7장에 담았어요. 옆으로 넘기면 출근부터 퇴근 전 안부 전화까지 차례로 볼 수 있어요. 이브닝과 나이트 근무는 시간이 달라요."
+LEE["day_cards"] = [
+    dict(time="07:30", code="IV-31", title="병동 한 바퀴", place="병동",
+         lead="회의 자료보다 밤 근무 간호사의 한마디가 먼저예요",
+         desc="출근하면 가운부터 걸치고 7층 소아혈액종양병동, 소아병동, 신생아집중치료실 순서로 한 바퀴 돌아요. 밤 근무를 마친 간호사에게 밤사이 열이 난 아이는 없었는지, 잠을 못 이룬 보호자는 없었는지 직접 듣고 수첩에 적어요.",
+         points=["밤사이 열이 나거나 많이 아팠던 아이", "잠을 못 이룬 보호자와 그 이유", "밤 근무 중 손이 모자랐던 곳"],
+         quote="밤새 수고했어요. 어젯밤 제일 마음 쓰인 아이가 누구였어요?",
+         scene="아침 햇살이 드는 병동 간호사실 앞에서 밤 근무를 마친 간호사(뒷모습)의 이야기를 들으며 작은 수첩에 적는 이서하 병원장", prompt="standing in front of a pediatric ward nurses' station in early morning sunlight, listening to a night-shift nurse in mint scrubs seen from behind, writing in a small notebook, attentive warm expression"),
+    dict(time="08:30", code="IV-32", title="아침 회의", place="병원장실 옆 회의실",
+         lead="안건 맨 위에는 '이번 주 보호자와 아이가 한 말'이 있어요",
+         desc="진료부, 간호부, 행정 책임자들과 30분 동안 그날 일을 나눠요. 숫자와 보고보다 먼저 보호자 의견함과 병동에서 들은 말을 함께 읽고, 바로 고칠 수 있는 일은 그 자리에서 맡을 사람을 정해요.",
+         points=["보호자와 아이가 한 말 먼저 읽기", "바로 고칠 일과 맡을 사람 정하기", "오늘 병동에서 특히 살필 아이"],
+         quote="이 말을 한 아이가 다음에 오면, 무엇이 달라져 있어야 할까요?",
+         scene="밝은 회의실 테이블에서 간호부·행정 책임자들(뒷모습·옆모습)과 함께 종이 한 장을 같이 보며 이야기하는 이서하 병원장", prompt="seated at a bright meeting table with hospital department heads seen from behind and side, all looking at a single printed sheet together, morning light through tall windows, calm collaborative mood, papers with no readable text"),
+    dict(time="09:00", code="IV-33", title="월요일 오전 외래", place="마음건강센터 진료실",
+         lead="크레용 통을 먼저 꺼내 놓고 아이를 기다려요",
+         desc="병원장이 된 뒤에도 비우지 않는 시간이에요. 첫 진료 아이는 책상 대신 낮은 탁자에서 만나고, 보호자보다 아이에게 먼저 인사해요. 진료가 끝나면 다음에 오면 무엇을 할지 아이가 정하게 해요.",
+         points=["아이에게 먼저 인사하고 오늘 온 이유 묻기", "보호자와 아이를 따로 또 같이 만나기", "다음 진료 약속은 아이가 정하기"],
+         quote="오늘 여기 오는 거 알고 있었어? 크레용 색은 네가 골라 줄래?",
+         scene="마음건강센터 진료실의 낮은 탁자 위에 크레용 통과 그림 종이를 꺼내 놓고 문 쪽을 보며 웃는 이서하 병원장", prompt="setting a cup of crayons and drawing paper on a low wooden table in a bright child psychiatry consultation room, looking toward the door with a welcoming smile as if a child is arriving, soft pastel colors, warm window light"),
+    dict(time="12:30", code="IV-34", title="전공의와 점심", place="직원 식당",
+         lead="교수가 먼저 실수를 이야기하는 자리예요",
+         desc="월요일 점심은 소아청소년정신과 전공의들과 함께 먹어요. 그 주에 어려웠던 진료를 편하게 꺼내는 자리라서, 이서하 병원장이 먼저 자신이 놓쳤던 순간을 이야기하는 게 규칙이에요. 그래야 후배들도 모른다고 말할 수 있다고 믿어요.",
+         points=["그 주에 어려웠던 진료 나누기", "교수가 먼저 놓친 순간 이야기하기", "다음 주에 같이 볼 아이 정하기"],
+         quote="지난주에 제가 놓친 게 하나 있었어요. 그 이야기부터 할게요.",
+         scene="직원 식당 창가 테이블에서 젊은 전공의들(뒷모습·옆모습)과 식판을 앞에 두고 웃으며 이야기하는 이서하 병원장", prompt="sitting at a window table in a bright hospital staff cafeteria with young resident doctors seen from behind and side, meal trays on the table, laughing gently while talking, relaxed warm lunchtime light"),
+    dict(time="14:00", code="IV-35", title="운영 회의", place="병원장실",
+         lead="검사실 동선 하나도 아이 키에서 다시 봐요",
+         desc="오후에는 병원 전체의 일을 다뤄요. 새로 바꿀 검사실 동선, 보호자 쉼터, 직원 교육 같은 안건을 볼 때마다 도면 위에 아이와 보호자의 걸음을 직접 그려 보며, 아이가 보호자와 떨어지는 곳이 없는지부터 확인해요.",
+         points=["아이와 보호자가 떨어지는 곳은 없는지", "아이 눈높이에서 무섭게 보이는 것은 없는지", "직원이 멈추자고 말할 수 있는 절차인지"],
+         quote="여기서 아이는 엄마 손을 놓아야 하나요? 그렇다면 다시 그려 봐요.",
+         scene="병원장실 책상 위 도면에 연필로 동선을 그리며 설명하는 이서하 병원장(옆모습), 맞은편 직원은 손과 어깨만", prompt="seen in side profile at an office desk drawing a walking route with a pencil on a hospital floor plan, a colleague's hands and shoulder visible across the desk, afternoon light, focused thoughtful expression, plans with no readable text"),
+    dict(time="17:00", code="IV-36", title="사례 회의", place="마음건강센터",
+         lead="한 아이를 두고 여러 사람이 한자리에 앉아요",
+         desc="마음건강센터 의료진과 놀이치료사, 아동생활전문가, 의료사회복지사가 모여 어려운 아이의 치료 방향을 함께 정해요. 병동 간호사가 전해 준 작은 변화도 이 자리에서 같이 읽고, 아이에게 맞는 어른이 누구일지 의논해요.",
+         points=["병동 간호사가 전해 준 작은 변화", "아이에게 맞는 담당자와 방법", "보호자와 학교에 전할 것"],
+         quote="이 아이에게는 제 방식보다 한 교수 방식이 더 맞겠어요.",
+         scene="마음건강센터 회의실 원탁에 둘러앉은 의료진과 치료사들(뒷모습)과 함께 아이 그림 한 장을 가운데 두고 이야기하는 이서하 병원장", prompt="at a round table in a calm counseling center meeting room with therapists and doctors seen from behind, a child's crayon drawing placed in the center of the table, late afternoon warm light, thoughtful team discussion"),
+    dict(time="18:30", code="IV-37", title="의견함 읽고 퇴근", place="소아응급실 앞",
+         lead="하루의 끝은 보호자의 글과 소아응급실 불빛이에요",
+         desc="퇴근 전에는 그날 보호자 의견함에 들어온 글을 모두 읽고, 고칠 일은 담당 부서에 바로 넘겨요. 병원을 나서기 전에는 꼭 소아응급실 앞을 한 번 지나가며, 밤을 맡은 의료진에게 짧게 인사를 건네요.",
+         points=["그날 들어온 보호자 글 모두 읽기", "고칠 일은 담당 부서에 바로 넘기기", "밤을 맡은 응급실 의료진에게 인사"],
+         quote="오늘 밤도 잘 부탁해요. 무슨 일 있으면 언제든 전화 주세요.",
+         scene="해 질 무렵 불이 켜진 소아응급실 입구 앞을 가방을 든 채 지나가며 안쪽 의료진에게 손을 들어 인사하는 이서하 병원장(옆모습)", prompt="walking past the glowing entrance of a children's emergency room at dusk carrying a bag, raising a hand to greet staff inside, seen in side profile, warm light from the doors, deep blue evening sky, ambulance bay with a mint stripe"),
+]

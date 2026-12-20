@@ -66,8 +66,8 @@ def detail(p, other):
         s += "</div></section>\n"
     if p.get("day_cards"):
         n = len(p["day_cards"])
-        cards = "".join(f'''<article class="cn-card">{ph(c["code"], "", c["scene"])}<div class="cn-b"><div class="cn-top"><span>{i+1:02d} / {n:02d}</span><span class="cn-fl">{c["place"]}</span></div><div class="cn-time">{c["time"]}</div><h3>{c["title"]}</h3><p class="cn-lead">{c["lead"]}</p><p class="cn-p">{c["desc"]}</p><div><small class="cn-k">이때 꼭 보는 것</small><ul>{"".join(f"<li>{x}</li>" for x in c["points"])}</ul></div><div class="cn-q"><small>도윤 선생님 한마디</small>“{c["quote"]}”</div></div></article>''' for i, c in enumerate(p["day_cards"]))
-        s += f"""<section class="iv-sec iv-daycn"><div class="iv-dh"><div><h2>{p['name']} {p['title']}의 하루</h2><p class="iv-sub">낮 근무(데이) 날의 하루를 카드 {n}장에 담았어요. 옆으로 넘기면 출근부터 퇴근 전 안부 전화까지 차례로 볼 수 있어요. 이브닝과 나이트 근무는 시간이 달라요.</p></div><div class="cn-nav"><button type="button" id="cnPrev" aria-label="이전">‹</button><span id="cnCnt">1 / {n}</span><button type="button" id="cnNext" aria-label="다음">›</button></div></div>
+        cards = "".join(f'''<article class="cn-card">{ph(c["code"], "", c["scene"])}<div class="cn-b"><div class="cn-top"><span>{i+1:02d} / {n:02d}</span><span class="cn-fl">{c["place"]}</span></div><div class="cn-time">{c["time"]}</div><h3>{c["title"]}</h3><p class="cn-lead">{c["lead"]}</p><p class="cn-p">{c["desc"]}</p><div><small class="cn-k">이때 꼭 보는 것</small><ul>{"".join(f"<li>{x}</li>" for x in c["points"])}</ul></div><div class="cn-q"><small>{p.get("day_quote_label", "한마디")}</small>“{c["quote"]}”</div></div></article>''' for i, c in enumerate(p["day_cards"]))
+        s += f"""<section class="iv-sec iv-daycn"><div class="iv-dh"><div><h2>{p['name']} {p['title']}의 하루</h2><p class="iv-sub">{p['day_note']}</p></div><div class="cn-nav"><button type="button" id="cnPrev" aria-label="이전">‹</button><span id="cnCnt">1 / {n}</span><button type="button" id="cnNext" aria-label="다음">›</button></div></div>
 <div class="cn" id="cn">{cards}</div></section>
 """
     else:

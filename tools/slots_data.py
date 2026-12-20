@@ -210,11 +210,13 @@ add("IV-14", "퇴원하는 날의 박수", "3:2", "병동 복도에서 풍선을
 add("IV-15", "밤 근무 라운딩", "3:2", "불을 켜지 않은 밤 병실에서 작은 침대 조명 아래 잠든 아이의 수액 속도를 확인하는 장도윤 간호사. 어둡지만 따뜻하고 안전한 느낌.", "P-05와 같은 얼굴(옆모습), 작은 조명, 잠든 아이(담요에 가려 얼굴 안 보임), 따뜻한 빛", "공포스러운 어둠, 바늘, 아이 얼굴", f"Photorealistic night photo of a {IV_JANG}, seen in profile, quietly checking an IV pump beside a sleeping child covered with a blanket in a dark hospital room lit only by a small warm bedside light, calm and safe atmosphere, 3:2", "Q7 '나만의 방식' 아래. " + JANG_REF)
 add("IV-16", "목록 카드: 장도윤 간호사", "4:5", "직업 인터뷰 목록 카드 사진. IV-11과 같은 사진을 써도 되고, 병동 창가에서 웃는 다른 상반신 컷이어도 좋아요.", "P-05와 같은 얼굴, 민트 간호복, 밝은 배경", "다른 사람 얼굴, 글자", f"Photorealistic half-body portrait of a {IV_JANG}, standing by a bright window in a pediatric ward, warm smile, soft mint background tones, portrait 4:5", "IV-11과 같은 사진을 써도 돼요. " + JANG_REF)
 # ---- 장도윤 간호사의 하루 카드뉴스 (interview-jang.html) — 2026-12-20 추가, 비율 5:3
-from interview_data import JANG as _J
-for _i, _c in enumerate(_J["day_cards"]):
-    SLOT_MAP.append((_c["code"], "interview-jang.html", -1, F_IV))
-    add(_c["code"], f"하루 카드 {_i+1:02d} · {_c['time']} {_c['title']}", "5:3", _c["scene"] + ".",
-        "P-05와 같은 얼굴, 민트 반팔 V넥 간호복, 밝고 따뜻한 병동 빛, 피사체는 가운데(위아래가 조금 잘려도 괜찮게)",
-        "아이 얼굴 정면, 바늘, 피, 읽히는 글자, 실제 병원 로고",
-        f"Photorealistic photo of a {IV_JANG}, {_c['prompt']}, mint accents, 5:3 composition, no readable text, no logos",
-        f"장도윤 간호사의 하루 카드뉴스 {_i+1}번째 카드 ({_c['time']} {_c['title']}). " + JANG_REF)
+from interview_data import JANG as _J, LEE as _L
+for _P, _f, _who, _face, _look, _ref in ((_J, "interview-jang.html", "장도윤 간호사", "P-05", "민트 반팔 V넥 간호복", JANG_REF), (_L, "interview-lee.html", "이서하 병원장", "B-01", "흰 가운과 왼팔 민트 패치", LEE_REF)):
+    _desc = IV_JANG if _P is _J else IV_LEE
+    for _i, _c in enumerate(_P["day_cards"]):
+        SLOT_MAP.append((_c["code"], _f, -1, F_IV))
+        add(_c["code"], f"{_who} 하루 카드 {_i+1:02d} · {_c['time']} {_c['title']}", "5:3", _c["scene"] + ".",
+            f"{_face}와 같은 얼굴, {_look}, 밝고 따뜻한 병원 빛, 피사체는 가운데(위아래가 조금 잘려도 괜찮게)",
+            "아이 얼굴 정면, 바늘, 피, 읽히는 글자, 실제 병원 로고",
+            f"Photorealistic photo of a {_desc}, {_c['prompt']}, mint accents, 5:3 composition, no readable text, no logos",
+            f"{_who}의 하루 카드뉴스 {_i+1}번째 카드 ({_c['time']} {_c['title']}). " + _ref)
