@@ -151,3 +151,8 @@
 .iv-links a:hover span{transform:translateX(3px)}
 .iv-links a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 @media (max-width:900px){.iv-links a{height:42px;padding:0 16px;font-size:14px}}
+
+/* 여는 따옴표와 짝을 맞추는 닫는 따옴표 (2026-12-20) */
+.iv-head::after{content:"”";font-family:var(--serif);color:#8FCFCB;margin-left:.12em}
+.iv-quote::after{content:"”";font-family:var(--serif);color:#8FCFCB;margin-left:.12em}
+.iv-col p::after{content:" ”";font-family:var(--serif);color:var(--brand);font-size:22px;line-height:0}
