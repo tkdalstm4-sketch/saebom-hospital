@@ -196,7 +196,7 @@
 
   /* ---------- 12. 연구·교육 ---------- */
   .research .rgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;margin-top:48px}
-  .story{border-radius:var(--r);overflow:hidden;background:#f6f7f8}
+  .story{display:block;border-radius:var(--r);overflow:hidden;background:#f6f7f8}
   .story .ph{height:300px}
   .story .b{padding:24px 26px 28px}
   .story small{font-size:13px;color:var(--sub)}
@@ -330,7 +330,7 @@
       <a href="prepare.html">보호자 안내</a>
       <a href="tour.html">아이와 함께</a>
       <a href="diseases.html">건강정보</a>
-      <a href="#">새봄 소개</a>
+      <a href="greeting.html">새봄 소개</a>
     </nav>
     <div class="nav-r">
       <a class="pill" href="dept.html">마음건강센터</a>
@@ -501,11 +501,11 @@
     <div class="wrap">
       <div class="sh rv"><div class="en">Research &amp; Education</div><h2>연구가 아이의 내일을 바꿉니다</h2><p>대학병원이라서 할 수 있는 연구와 교육입니다.</p></div>
       <div class="rgrid">
-        <article class="story rv"><div class="ph"><span>환아 이야기 사진</span></div><div class="b"><small>연구가 바꾼 한 아이의 이야기</small><h3>[이야기 제목 미정]</h3></div></article>
+        <a class="story rv" href="research.html"><div class="ph"><span>환아 이야기 사진</span></div><div class="b"><small>연구가 바꾼 한 아이의 이야기</small><h3>[이야기 제목 미정]</h3></div></a>
         <div class="papers">
           <article class="paper rv"><div class="ph"><span>학술지 표지</span></div><div><span class="sci">SCI급 국제학술지</span><h4>[논문 제목 자리]</h4><p>저자 · 학술지 · 발행연월</p></div></article>
           <article class="paper rv"><div class="ph"><span>학술지 표지</span></div><div><span class="sci">SCI급 국제학술지</span><h4>[논문 제목 자리]</h4><p>저자 · 학술지 · 발행연월</p></div></article>
-          <div class="edu"><a href="#">임상시험</a><a href="#">전공의 · 학생 교육</a></div>
+          <div class="edu"><a href="research.html#trials">임상시험</a><a href="education.html">전공의 · 학생 교육</a></div>
         </div>
       </div>
     </div>
@@ -536,7 +536,7 @@
       <div class="ngrid">
         <a class="n rv" href="diseases.html"><small>건강정보</small><h3>[글 제목 자리] 아이 열, 몇 도부터 걱정해야 할까요</h3><p>날짜</p></a>
         <a class="n rv" href="column.html"><small>보호자 칼럼</small><h3>[글 제목 자리] 입원 첫날, 보호자가 챙길 것</h3><p>날짜</p></a>
-        <a class="n rv" href="#"><small>공지</small><h3>[글 제목 자리] 진료 일정 변경 안내</h3><p>날짜</p></a>
+        <a class="n rv" href="news.html#notice"><small>공지</small><h3>[글 제목 자리] 진료 일정 변경 안내</h3><p>날짜</p></a>
       </div>
     </div>
   </section>
@@ -549,8 +549,8 @@
       <div><b>새봄대학교병원</b>새봄대학교 · 온마루 의료재단 <span class="tbd">합류 예정</span><br>주소 [미정]</div>
       <div class="f-call">대표전화<strong>[미정]</strong><span class="er-line">소아응급실 24시간 [미정]</span></div>
     </div>
-    <div class="f-links"><a href="#">개인정보 처리방침</a><a href="#">환자 권리와 의무</a><a href="#">웹 접근성</a><a href="#">진료협력</a><a href="#">채용</a><a href="#">후원</a></div>
-    <div class="f-group"><span>함께하는 곳</span><span class="slot">온마루 그룹 로고</span><span class="slot">새봄대학교 로고</span><span class="slot">온마루 의료재단</span></div>
+    <div class="f-links"><a href="#">개인정보 처리방침</a><a href="#">환자 권리와 의무</a><a href="#">웹 접근성</a><a href="#">진료협력</a><a href="careers.html">채용</a><a href="give.html">후원</a></div>
+    <div class="f-group"><span>함께하는 곳</span><a class="slot" href="group.html">온마루 그룹 로고</a><a class="slot" href="structure.html">새봄대학교 로고</a><a class="slot" href="structure.html">온마루 의료재단</a></div>
   </div>
 </footer>
 

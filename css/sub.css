@@ -216,3 +216,25 @@ footer{background:#25282b;color:#9aa0a6;font-size:14px;padding:64px 0 120px}
 .sit .more{font-size:13px;font-weight:600;color:var(--sub);margin-top:4px}
 .sched.vac td a{font-weight:700;text-decoration:underline}
 @media (max-width:900px){.dzs,.sits,.tri{grid-template-columns:1fr}.lv{grid-template-columns:96px 1fr}}
+
+/* 새봄 소개: 숫자 · 연혁 · 운영 구조 · 논문 */
+.ab-stat b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em}
+.ab-stat h3{margin-top:6px;font-size:17px;font-weight:700}
+.ab-stat p{font-size:14px;color:var(--sub);margin-top:2px}
+.ab-time{border-left:2px solid var(--line);margin-left:6px;display:grid;gap:22px}
+.ab-time li{position:relative;padding-left:24px}
+.ab-time li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.ab-time b{font-size:15px}
+.ab-time p{color:var(--sub);font-size:15px}
+.ab-tree{display:grid;gap:14px;background:#f6f7f8;border-radius:var(--r);padding:28px}
+.ab-row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ab-node{background:#fff;border:1.5px dashed #b8bdc3;border-radius:16px;padding:18px 20px;font-weight:700;font-size:17px;text-align:center}
+.ab-node small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-top:2px}
+.ab-node.on{border:2px solid var(--ink)}
+.ab-how{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--faint)}
+.paper-c{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px}
+.paper-c .ph{height:124px;border-radius:8px;font-size:11px}
+.paper-c h4{margin-top:6px;font-size:16px;font-weight:700}
+.paper-c p{font-size:13px;color:var(--sub);margin-top:4px}
+a.slot:hover{color:#fff;border-color:#9aa0a6}
+@media (max-width:900px){.ab-row{grid-template-columns:1fr}}

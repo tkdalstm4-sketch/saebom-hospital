@@ -4,7 +4,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 GNB = [("진료 안내", "first-visit.html"), ("진료과·센터", "dept.html"), ("의료진", "doctor.html"),
-       ("보호자 안내", "prepare.html"), ("아이와 함께", "tour.html"), ("건강정보", "diseases.html"), ("새봄 소개", "#")]
+       ("보호자 안내", "prepare.html"), ("아이와 함께", "tour.html"), ("건강정보", "diseases.html"), ("새봄 소개", "greeting.html")]
 
 HEAD = """<!DOCTYPE html>
 <html lang="ko">
@@ -49,8 +49,8 @@ FOOT = """
     <div><b>새봄대학교병원</b>새봄대학교 · 온마루 의료재단 <span class="tbd">합류 예정</span><br>주소 [미정]</div>
     <div class="f-call">대표전화<strong>[미정]</strong><span class="er-line">소아응급실 24시간 [미정]</span></div>
   </div>
-  <div class="f-links"><a href="#">개인정보 처리방침</a><a href="#">환자 권리와 의무</a><a href="#">웹 접근성</a><a href="#">진료협력</a><a href="#">채용</a><a href="#">후원</a></div>
-  <div class="f-group"><span>함께하는 곳</span><span class="slot">온마루 그룹 로고</span><span class="slot">새봄대학교 로고</span><span class="slot">온마루 의료재단</span></div>
+  <div class="f-links"><a href="#">개인정보 처리방침</a><a href="#">환자 권리와 의무</a><a href="#">웹 접근성</a><a href="#">진료협력</a><a href="careers.html">채용</a><a href="give.html">후원</a></div>
+  <div class="f-group"><span>함께하는 곳</span><a class="slot" href="group.html">온마루 그룹 로고</a><a class="slot" href="structure.html">새봄대학교 로고</a><a class="slot" href="structure.html">온마루 의료재단</a></div>
 </div></footer>
 <nav class="tabbar" aria-label="빠른 메뉴">
   <a href="first-visit.html"><i></i>예약</a><a href="doctor.html"><i></i>의료진</a><a class="er-t" href="index.html#er"><i></i>응급</a><a href="#"><i></i>내 아이</a><a href="#"><i></i>메뉴</a>
@@ -1228,3 +1228,401 @@ col_body = f"""
 page("column.html", "보호자 칼럼", "건강정보", ["건강정보", "보호자 칼럼"], "Parent Column",
      "보호자 칼럼", "아이를 돌보는 보호자에게 새봄 사람들이 쓰는 글과 보호자 교실이에요.", HEALTH_LNB, "보호자 칼럼",
      col_body, script=FILTER_JS)
+
+
+# ================================================================ 새봄 소개
+ABOUT_LNB = [("인사말 · 비전", "greeting.html"), ("대학과 의료재단", "structure.html"), ("온마루 그룹", "group.html"),
+             ("연구 · 임상시험", "research.html"), ("교육", "education.html"), ("소식 · 공지", "news.html"),
+             ("후원 · 자원봉사", "give.html"), ("채용", "careers.html")]
+
+def about(fname, title, en, lead, body, script=""):
+    page(fname, title, "새봄 소개", ["새봄 소개", title], en, title, lead, ABOUT_LNB, title, body, script=script)
+
+def stat(num, label, desc):
+    return f'<div class="card ab-stat"><b>{num}</b><h3>{label}</h3><p>{desc}</p></div>'
+
+# ---------------------------------------------------------------- 16. 인사말 · 비전
+greet_body = f"""
+<!-- ① 병원장 인사말 -->
+<section class="blk">
+  <div class="grid2" style="align-items:center">
+    <div class="ph" style="height:380px;border-radius:var(--r)"><span>병원장 사진</span></div>
+    <div>
+      <span class="no">① 병원장 인사말</span>
+      <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">[인사말 제목 자리]</h2>
+      <p style="margin-top:12px;color:var(--sub)">[인사말 본문 자리] 새봄대학교병원이 어떤 병원이 되고 싶은지, 아이와 보호자에게 하는 약속을 담아요.</p>
+      <p style="margin-top:18px;font-weight:700">새봄대학교병원 병원장 이서하</p>
+      <p style="font-size:14px;color:var(--sub)">소아청소년정신과 교수</p>
+      <div class="btns" style="margin-top:20px"><a class="btn" href="doctor.html">원장 프로필 보기</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ② 비전 · 미션 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">② 비전 · 미션</span><h2>새봄이 바라보는 곳</h2></div></div>
+  <div class="grid2">
+    <div class="card"><small style="color:var(--sub)">비전</small><b style="display:block;margin-top:4px;font-size:20px">[비전 문장 미정]</b></div>
+    <div class="card"><small style="color:var(--sub)">미션</small><b style="display:block;margin-top:4px;font-size:20px">[미션 문장 미정]</b></div>
+  </div>
+  <p class="note" style="margin-top:16px"><b>영문 슬로건</b> · 홈의 흐르는 글씨에 쓸 영문 병원명 · 슬로건 <span class="tbd">미정</span></p>
+</section>
+
+<!-- ③ 이름 이야기 -->
+<section class="blk">
+  <div class="grid2" style="align-items:center">
+    <div>
+      <span class="no">③ 이름 이야기</span>
+      <h2 style="font-size:24px;font-weight:700;letter-spacing:-.03em">왜 '새봄'인가요?</h2>
+      <p style="margin-top:12px;color:var(--sub)">[이름에 담은 뜻 미정]</p>
+    </div>
+    <div class="ph" style="height:240px;border-radius:var(--r)"><span>로고 · 상징 자리 (새로 정할 예정)</span></div>
+  </div>
+</section>
+
+<!-- ④ 숫자로 보는 새봄 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">④ 숫자로 보는 새봄</span><h2>새봄대학교병원은</h2><p>숫자는 모두 정해지면 채워요.</p></div></div>
+  <div class="grid4">
+    {stat("[미정]", "개원", "문을 연 해")}
+    {stat("[미정]", "병상", "입원 병상 수")}
+    {stat("[미정]", "소아 세부분과", "아이의 몸을 나눠 깊게 봐요")}
+    {stat("[미정]", "소아 전문 교수", "대학 교수진이 직접 진료해요")}
+  </div>
+</section>
+
+<!-- ⑤ 걸어온 길 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">⑤ 걸어온 길</span><h2>연혁</h2></div></div>
+  <ol class="ab-time">
+    <li><b>[연도 미정]</b><p>개원</p></li>
+    <li><b>[연도 미정]</b><p>[주요 일 미정]</p></li>
+    <li><b>예정</b><p>새봄대학교와 함께 온마루 그룹 합류 <span class="tbd">시기 미정</span></p></li>
+  </ol>
+</section>
+"""
+about("greeting.html", "인사말 · 비전", "Welcome", "병원장 인사말과 새봄대학교병원이 바라보는 곳이에요.", greet_body)
+
+# ---------------------------------------------------------------- 17. 대학과 의료재단
+struct_body = f"""
+<!-- ① 운영 구조 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">① 운영 구조</span><h2>대학과 의료재단이 함께 운영해요</h2><p>새봄대학교병원은 새봄대학교 소속 대학병원이에요. 병원 운영은 온마루 의료재단이 새봄대학교와 함께 맡아요.</p></div></div>
+  <div class="ab-tree" role="img" aria-label="온마루 학교법인이 새봄대학교를, 온마루 의료재단이 새봄대학교와 함께 새봄대학교병원을 운영합니다. 둘 다 합류 예정입니다.">
+    <div class="ab-row">
+      <div class="ab-node">온마루 학교법인<small>새봄대학교 운영 · 합류 예정</small></div>
+      <div class="ab-node">온마루 의료재단<small>병원 운영 · 합류 예정</small></div>
+    </div>
+    <div class="ab-row">
+      <div class="ab-node">새봄대학교<small>교육 · 연구</small></div>
+      <div class="ab-node on">새봄대학교병원<small>소아 중점 대학병원</small></div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:16px"><b>합류</b> · 새봄대학교와 새봄대학교병원은 함께 온마루 그룹에 합류할 예정이에요. 합류 시기 <span class="tbd">미정</span></p>
+</section>
+
+<!-- ② 이사장 · 병원장 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">② 이끄는 사람</span><h2>이사장 · 병원장</h2></div></div>
+  <div class="grid2">
+    <div class="card"><div class="ph" style="height:200px;border-radius:12px;margin-bottom:14px"><span>사진</span></div><small style="color:var(--sub)">새봄대학교 이사장</small><b style="display:block;margin-top:4px;font-size:20px">장은서</b><p style="font-size:14px;color:var(--sub);margin-top:6px">[한 줄 인사말 미정]</p></div>
+    <div class="card"><div class="ph" style="height:200px;border-radius:12px;margin-bottom:14px"><span>사진</span></div><small style="color:var(--sub)">새봄대학교병원 병원장</small><b style="display:block;margin-top:4px;font-size:20px">이서하</b><p style="font-size:14px;color:var(--sub);margin-top:6px">[한 줄 인사말 미정]</p><div class="btns" style="margin-top:12px"><a class="btn" href="greeting.html">인사말 보기</a></div></div>
+  </div>
+</section>
+
+<!-- ③ 대학병원이 하는 세 가지 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">③ 대학병원이라서</span><h2>진료 · 연구 · 교육</h2></div></div>
+  <div class="grid3">
+    {card("진료", "소아청소년과 분과와 전문센터", "dept.html")}
+    {card("연구 · 임상시험", "아이를 위한 연구와 임상시험", "research.html")}
+    {card("교육", "전공의 수련과 학생 실습", "education.html")}
+  </div>
+</section>
+
+<!-- ④ 조직도 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">④ 조직도</span><h2>병원 조직도</h2></div></div>
+  <div class="ph" style="height:260px;border-radius:var(--r)"><span>조직도 자리 · 부서 구성 미정</span></div>
+</section>
+"""
+about("structure.html", "대학과 의료재단", "University &amp; Foundation", "새봄대학교와 온마루 의료재단이 병원을 함께 운영하는 구조예요.", struct_body)
+
+# ---------------------------------------------------------------- 18. 온마루 그룹
+group_body = f"""
+<!-- ① 온마루 그룹 -->
+<section class="blk">
+  <div class="grid2" style="align-items:center">
+    <div>
+      <span class="no">① 온마루 그룹</span>
+      <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">하루의 모든 순간을, 기분 좋게</h2>
+      <p style="margin-top:12px;color:var(--sub)">새봄대학교병원은 새봄대학교와 함께 온마루 그룹에 합류할 예정이에요. 병원은 온마루 의료재단이 맡아요.</p>
+      <div class="btns" style="margin-top:20px"><a class="btn" href="https://onmaru-group.pages.dev" target="_blank" rel="noopener">온마루 그룹 사이트</a></div>
+    </div>
+    <div class="ph" style="height:260px;border-radius:var(--r)"><span>온마루 그룹 로고 자리</span></div>
+  </div>
+</section>
+
+<!-- ② 함께 지키는 가치 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">② 함께 지키는 가치</span><h2>안전 · 투명함 · 배려</h2><p>온마루 그룹의 공통 가치예요. 병원에서 어떻게 지킬지는 정해지면 채워요.</p></div></div>
+  <div class="grid3">
+    <div class="card"><small style="color:var(--sub)">01</small><b style="display:block;margin-top:4px;font-size:20px">안전</b><p style="font-size:14px;color:var(--sub);margin-top:6px">모든 일의 시작은 안전입니다. 이상하면 직급과 상관없이 누구든 멈출 수 있습니다.</p><p class="ab-how">병원에서는: [미정]</p></div>
+    <div class="card"><small style="color:var(--sub)">02</small><b style="display:block;margin-top:4px;font-size:20px">투명함</b><p style="font-size:14px;color:var(--sub);margin-top:6px">작은 일도 숨기지 않고 먼저 알립니다. 따로 묻지 않아도 알 수 있게 합니다.</p><p class="ab-how">병원에서는: [미정]</p></div>
+    <div class="card"><small style="color:var(--sub)">03</small><b style="display:block;margin-top:4px;font-size:20px">배려</b><p style="font-size:14px;color:var(--sub);margin-top:6px">부탁받기 전에 먼저 다가갑니다. 오늘 이 사람의 하루가 어땠을지 먼저 헤아립니다.</p><p class="ab-how">병원에서는: [미정]</p></div>
+  </div>
+</section>
+
+<!-- ③ 그룹과 이어진 이야기 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">③ 그룹과 이어진 이야기</span><h2>새봄에서 실습하는 이안 씨</h2></div></div>
+  <div class="grid2" style="align-items:center">
+    <div class="ph" style="height:240px;border-radius:var(--r)"><span>실습 사진 자리</span></div>
+    <div>
+      <p style="color:var(--sub)">MODE 매거진에 나오는 서이안 씨가 새봄대학교병원 소아청소년정신과에서 실습하고 있어요.</p>
+      <p class="note" style="margin-top:14px">실습 기간 · 소속 학교 <span class="tbd">미정</span></p>
+    </div>
+  </div>
+</section>
+"""
+about("group.html", "온마루 그룹", "Onmaru Group", "새봄대학교병원이 함께할 온마루 그룹과 공통 가치예요.", group_body)
+
+# ---------------------------------------------------------------- 19. 연구 · 임상시험
+def paper():
+    return '<article class="paper-c" data-item><div class="ph"><span>학술지 표지</span></div><div><span class="tbd">SCI 여부 미정</span><h4>[논문 제목 자리]</h4><p>저자 · 학술지 · 발행연월</p></div></article>'
+
+def trial(area, title):
+    return (f'<div class="dz"><div><small>{area}</small><h3>[임상시험 이름 자리] {title}</h3></div><p>모집 상태 [미정]</p>'
+            f'<div class="dz-l"><a class="pri" href="#">자세히 보기</a><a href="#">참여 문의</a></div></div>')
+
+res_body = f"""
+<!-- ① 연구가 바꾼 한 아이의 이야기 -->
+<section class="blk">
+  <div class="grid2" style="align-items:center">
+    <div class="ph" style="height:320px;border-radius:var(--r)"><span>환아 이야기 사진</span></div>
+    <div>
+      <span class="no">① 연구가 바꾼 한 아이의 이야기</span>
+      <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">[이야기 제목 미정]</h2>
+      <p style="margin-top:12px;color:var(--sub)">[연구 성과 한 건을 한 아이의 이야기로 풀어 쓰는 자리]</p>
+      <div class="btns" style="margin-top:20px"><a class="btn pri" href="#">이야기 읽기</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ② 연구 분야 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">② 연구 분야</span><h2>새봄이 연구하는 것</h2></div></div>
+  <div class="grid4">
+    {card("[연구 분야 미정]", "연구팀 · 대표 연구 [미정]")}
+    {card("[연구 분야 미정]", "연구팀 · 대표 연구 [미정]")}
+    {card("[연구 분야 미정]", "연구팀 · 대표 연구 [미정]")}
+    {card("[연구 분야 미정]", "연구팀 · 대표 연구 [미정]")}
+  </div>
+</section>
+
+<!-- ③ 논문 · 성과 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">③ 논문 · 성과</span><h2>최근 논문</h2></div><a class="more" href="#">전체 보기 →</a></div>
+  <div class="grid2">{paper()}{paper()}{paper()}{paper()}</div>
+</section>
+
+<!-- ④ 임상시험 -->
+<section class="blk" id="trials">
+  <div class="blk-h"><div><span class="no">④ 임상시험</span><h2>참여할 수 있는 임상시험</h2><p>참여는 보호자와 아이가 함께 설명을 듣고 정해요.</p></div></div>
+  <div class="dzs">{trial("[분야]", "")}{trial("[분야]", "")}</div>
+  <div class="grid2" style="margin-top:16px">
+    {card("보호자용 설명", "임상시험이 무엇인지, 참여와 중단은 어떻게 하는지 [내용 미정]", None, "보호자용")}
+    {card("아이와 함께 읽는 설명", "쉬운 말과 그림으로 보는 설명 [내용 미정]", None, "아이와 함께 읽기")}
+  </div>
+  <p class="note" style="margin-top:16px"><b>문의</b> · 임상시험 상담 연락처 <span class="tbd">미정</span></p>
+</section>
+
+<!-- ⑤ 연구 지원 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">⑤ 연구 지원</span><h2>연구자를 위한 안내</h2></div></div>
+  <div class="grid3">
+    {card("연구윤리심의", "심의 절차 · 양식 [미정]")}
+    {card("공동연구", "새봄대학교와 함께하는 연구 [미정]")}
+    {card("연구 시설", "연구소 · 실험실 [미정]")}
+  </div>
+</section>
+"""
+about("research.html", "연구 · 임상시험", "Research &amp; Clinical Trials", "대학병원이라서 할 수 있는 연구와, 아이가 참여할 수 있는 임상시험이에요.", res_body)
+
+# ---------------------------------------------------------------- 20. 교육
+edu_body = f"""
+<!-- ① 교육 소개 -->
+<section class="blk">
+  <div class="grid2" style="align-items:center">
+    <div>
+      <span class="no">① 교육 소개</span>
+      <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">아이를 볼 사람을 키웁니다</h2>
+      <p style="margin-top:12px;color:var(--sub)">새봄대학교와 함께 전공의를 수련하고, 학생들이 실습하는 병원이에요.</p>
+    </div>
+    <div class="ph" style="height:260px;border-radius:var(--r)"><span>교육 장면 사진</span></div>
+  </div>
+</section>
+
+<!-- ② 전공의 수련 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">② 전공의 수련</span><h2>전공의</h2></div></div>
+  <div class="grid3">
+    {card("수련 과정", "수련하는 과 · 연차별 과정 [미정]")}
+    {card("모집", "정원 · 모집 시기 [미정]")}
+    {card("수련 환경", "당직 · 교육 시간 · 지원 [미정]")}
+  </div>
+</section>
+
+<!-- ③ 학생 실습 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">③ 학생 실습</span><h2>학생 실습</h2><p>실습하는 학과와 신청 방법은 정해지면 채워요.</p></div></div>
+  <div class="grid3">
+    {card("[학과 미정]", "실습 기간 · 인원 [미정]", None, "실습")}
+    {card("[학과 미정]", "실습 기간 · 인원 [미정]", None, "실습")}
+    {card("[학과 미정]", "실습 기간 · 인원 [미정]", None, "실습")}
+  </div>
+  <div class="note" style="margin-top:16px"><b>아이와 만나는 실습</b> · 아이를 만나는 실습은 보호자 동의를 받고, 담당 선생님과 함께해요. 자세한 기준 <span class="tbd">미정</span></div>
+</section>
+
+<!-- ④ 의료인 연수 · 학술행사 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">④ 연수 · 학술행사</span><h2>의료인을 위한 교육</h2></div><a class="more" href="news.html#event">행사 소식 →</a></div>
+  <div class="grid2">
+    {card("[연수 과정 이름 자리]", "대상 · 일정 [미정]", "#", "연수")}
+    {card("[학술행사 이름 자리]", "일정 · 장소 [미정]", "#", "학술행사")}
+  </div>
+</section>
+
+<!-- ⑤ 문의 -->
+<section class="blk">
+  <div class="note"><b>교육 문의</b> · 담당 부서와 연락처 <span class="tbd">미정</span></div>
+</section>
+"""
+about("education.html", "교육", "Education", "전공의 수련, 학생 실습, 의료인 연수를 안내해요.", edu_body)
+
+# ---------------------------------------------------------------- 21. 소식 · 공지
+def nw(t, label):
+    return (f'<a class="dz" data-item data-t="{t}" href="#"><div><small>{label}</small><h3>[글 제목 자리]</h3></div><p>날짜</p></a>')
+news_opts = [("all", "전체"), ("notice", "공지", "notice"), ("news", "병원 소식", "news"), ("press", "언론 보도", "press"), ("event", "행사", "event")]
+news_items = "".join([nw("notice", "공지"), nw("notice", "공지"), nw("news", "병원 소식"), nw("news", "병원 소식"),
+                      nw("press", "언론 보도"), nw("event", "행사")])
+news_body = f"""
+<!-- ① 꼭 보실 공지 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">① 꼭 보실 공지</span><h2>진료 변경 · 휴진</h2></div></div>
+  <div class="note"><b>[공지 제목 자리]</b> · 진료 일정 변경 안내 · 날짜</div>
+</section>
+
+<!-- ② 소식 목록 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">② 소식 목록</span><h2>새봄 소식</h2></div></div>
+  {fbtns("newsList", "t", news_opts)}
+  <div class="sch" style="margin-top:16px"><input type="search" placeholder="제목으로 찾기 (검색은 아직 동작하지 않아요)" aria-label="소식 검색"></div>
+  <div class="dzs" id="newsList" style="margin-top:24px">{news_items}</div>
+  <p class="note" data-empty="newsList" hidden style="margin-top:16px">이 종류 소식은 아직 없어요.</p>
+</section>
+
+<!-- ③ 건강정보 바로가기 -->
+<section class="blk">
+  <div class="grid2">
+    {card("보호자 칼럼", "새봄 사람들이 보호자에게 쓰는 글", "column.html")}
+    {card("건강 영상", "의료진이 알려 주는 짧은 영상", "videos.html")}
+  </div>
+</section>
+"""
+about("news.html", "소식 · 공지", "News", "진료 변경, 병원 소식, 언론 보도, 행사를 모아 봐요.", news_body, script=FILTER_JS)
+
+# ---------------------------------------------------------------- 22. 후원 · 자원봉사
+give_body = f"""
+<!-- ① 후원이 하는 일 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">① 후원이 하는 일</span><h2>후원은 이런 곳에 쓰여요</h2><p>쓰이는 곳은 정해지면 채워요.</p></div></div>
+  <div class="grid3">
+    {card("[쓰이는 곳 미정]", "예: 치료비 지원, 병원학교, 놀이 프로그램", None, None, "사진")}
+    {card("[쓰이는 곳 미정]", "설명 [미정]", None, None, "사진")}
+    {card("[쓰이는 곳 미정]", "설명 [미정]", None, None, "사진")}
+  </div>
+</section>
+
+<!-- ② 후원 방법 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">② 후원 방법</span><h2>함께하는 방법</h2></div></div>
+  <div class="grid4">
+    {card("정기 후원", "방법 [미정]", "#")}
+    {card("일시 후원", "방법 [미정]", "#")}
+    {card("물품 후원", "받는 물품 [미정]", "#")}
+    {card("기업 · 단체 후원", "문의 [미정]", "#")}
+  </div>
+  <div class="btns" style="margin-top:20px"><a class="btn pri" href="#">후원 신청</a><a class="btn" href="#">기부금 영수증</a></div>
+  <p class="note" style="margin-top:16px"><b>후원 계좌 · 연락처</b> <span class="tbd">미정</span></p>
+</section>
+
+<!-- ③ 자원봉사 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">③ 자원봉사</span><h2>자원봉사</h2><p>모집 분야와 일정은 정해지면 채워요.</p></div></div>
+  <div class="grid3">
+    {card("[봉사 분야 미정]", "활동 내용 · 시간 [미정]", None, "자원봉사")}
+    {card("[봉사 분야 미정]", "활동 내용 · 시간 [미정]", None, "자원봉사")}
+    {card("[봉사 분야 미정]", "활동 내용 · 시간 [미정]", None, "자원봉사")}
+  </div>
+  <div class="note" style="margin-top:16px"><b>아이를 만나는 봉사</b> · 시작 전에 확인하는 것과 교육 <span class="tbd">미정</span></div>
+</section>
+
+<!-- ④ 후원금 사용 보고 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">④ 사용 보고</span><h2>후원금이 쓰인 곳</h2><p>모인 돈과 쓴 곳을 해마다 알려 드려요.</p></div><a class="more" href="news.html">소식 보기 →</a></div>
+  <div class="ph" style="height:200px;border-radius:var(--r)"><span>연도별 사용 보고 자리 · 숫자 미정</span></div>
+</section>
+"""
+about("give.html", "후원 · 자원봉사", "Give &amp; Volunteer", "아이들과 가족을 돕는 후원과 자원봉사를 안내해요.", give_body)
+
+# ---------------------------------------------------------------- 23. 채용
+def job(t, label, title):
+    return (f'<a class="dz" data-item data-t="{t}" href="#"><div><small>{label}</small><h3>[공고 제목 자리] {title}</h3></div>'
+            f'<p>접수 기간 [미정]</p></a>')
+job_opts = [("all", "전체"), ("doc", "의사직"), ("nurse", "간호직"), ("health", "보건직"), ("admin", "행정직"), ("res", "연구직")]
+jobs = "".join([job("doc", "의사직", ""), job("nurse", "간호직", ""), job("health", "보건직", ""),
+                job("admin", "행정직", ""), job("res", "연구직", "")])
+career_body = f"""
+<!-- ① 함께 일할 사람 -->
+<section class="blk">
+  <div class="grid2" style="align-items:center">
+    <div>
+      <span class="no">① 함께 일할 사람</span>
+      <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">[채용 첫 문장 자리]</h2>
+      <p style="margin-top:12px;color:var(--sub)">[새봄이 찾는 사람 미정]</p>
+    </div>
+    <div class="ph" style="height:260px;border-radius:var(--r)"><span>일하는 모습 사진</span></div>
+  </div>
+</section>
+
+<!-- ② 채용 공고 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">② 채용 공고</span><h2>지금 모집 중</h2><p>공고는 모두 자리표시예요.</p></div></div>
+  {fbtns("jobList", "t", job_opts)}
+  <div class="dzs" id="jobList" style="margin-top:24px">{jobs}</div>
+  <p class="note" data-empty="jobList" hidden style="margin-top:16px">이 직군 공고는 지금 없어요.</p>
+</section>
+
+<!-- ③ 채용 절차 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">③ 채용 절차</span><h2>이렇게 진행돼요</h2><p>단계와 순서는 정해지면 고쳐요.</p></div></div>
+  <div class="steps">
+    <div class="step"><h3>[단계 미정]</h3><p>설명 [미정]</p></div>
+    <div class="step"><h3>[단계 미정]</h3><p>설명 [미정]</p></div>
+    <div class="step"><h3>[단계 미정]</h3><p>설명 [미정]</p></div>
+  </div>
+</section>
+
+<!-- ④ 일하는 환경 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">④ 일하는 환경</span><h2>복지 · 교육</h2></div></div>
+  <div class="grid3">
+    {card("[복지 항목 미정]", "설명 [미정]")}
+    {card("[복지 항목 미정]", "설명 [미정]")}
+    {card("[복지 항목 미정]", "설명 [미정]")}
+  </div>
+  <p class="note" style="margin-top:16px"><b>채용 문의</b> · 담당 부서와 연락처 <span class="tbd">미정</span></p>
+</section>
+"""
+about("careers.html", "채용", "Careers", "새봄대학교병원에서 함께 일할 사람을 찾아요.", career_body, script=FILTER_JS)
