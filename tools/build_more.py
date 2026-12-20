@@ -140,12 +140,12 @@ q.addEventListener('input',run);
 var m=location.search.match(/dept=(\\w+)/);if(m){var b=document.querySelector('[data-gf="'+m[1]+'"]');if(b)b.click()}
 })();
 </script>"""
-gbtn = '<button type="button" data-gf="all" aria-pressed="true">전체</button>' + "".join(f'<button type="button" data-gf="{k}" aria-pressed="false">{v}</button>' for k, v in GROUPS)
+gbtn = '<button type="button" data-gf="all" aria-pressed="true">전체</button>' + "".join(f'<button type="button" data-gf="{k}" aria-pressed="false">{v}</button>' for k, v in GROUPS if any(d[4] == k for d in DOCTORS))
 find_body = f"""
 <section class="blk">
   <div class="sch"><input id="dq" type="search" placeholder="이름, 진료과, 질환으로 찾아보세요" aria-label="의료진 검색"></div>
   <div class="chips filt" style="margin-top:16px">{gbtn}</div>
-  <p style="margin-top:18px;font-size:14px;color:var(--sub)">대표 의료진 <b id="dc" style="color:var(--ink)">{len(DOCTORS)}</b>명 · 전체 의료진은 진료과별 안내에서 볼 수 있어요.</p>
+  <p style="margin-top:18px;font-size:14px;color:var(--sub)">대표 의료진 <b id="dc" style="color:var(--ink)">{len(DOCTORS)}</b>명</p>
 </section>
 <section class="blk" style="padding-top:0;border-top:0">
   <div class="grid3" id="dl">{"".join(doc_card(d) for d in DOCTORS)}</div>
@@ -407,12 +407,12 @@ make("dept-support.html", "진료지원과", "진료과·센터", ["진료과·�
      "진료가 잘 이어지도록 뒤에서 돕는 팀이에요.", DEPT_LNB, "진료지원과", dept_list(sup))
 
 centers = [("er", "소아응급의료센터", "Pediatric Emergency", "365일 24시간, 아이만을 위한 응급실이에요.", "er.html", "소아응급"),
-           ("nicu", "신생아집중치료센터", "NICU", "가장 작은 아기를 위한 집중 치료를 해요.", "doctor-kang.html", "신생아"),
+           ("nicu", "신생아집중치료센터", "NICU", "가장 작은 아기를 위한 집중 치료를 해요.", "doctor-find.html", "신생아"),
            ("heart", "소아심장센터", "Heart", "선천성 심장병 진단부터 수술까지 한곳에서 해요.", "doctor-yoon.html", "소아심장"),
-           ("cancer", "소아암 · 혈액센터", "Cancer · Blood", "긴 치료를 함께 걷는 팀이에요.", "doctor-jo.html", "소아혈액종양"),
+           ("cancer", "소아암 · 혈액센터", "Cancer · Blood", "긴 치료를 함께 걷는 팀이에요.", "doctor-find.html", "소아혈액종양"),
            ("dev", "발달센터", "Development", "말, 움직임, 배움이 느린 아이를 평가하고 치료해요.", "doctor-oh.html", "소아신경 · 발달"),
            ("mind", "마음건강센터", "Mind", "소아청소년정신과와 상담, 놀이치료를 함께해요.", "dept.html", "소아청소년정신과"),
-           ("day", "소아외과 · 당일수술센터", "Day Surgery", "짧게 입원하고 빨리 집으로 돌아가요.", "doctor-choi.html", "소아외과")]
+           ("day", "소아외과 · 당일수술센터", "Day Surgery", "짧게 입원하고 빨리 집으로 돌아가요.", "doctor-find.html", "소아외과")]
 cen_html = "".join(
     f'<article class="card" id="{k}" style="scroll-margin-top:90px"><small style="color:var(--sub);font-family:var(--serif)">{en}</small><h3 style="font-size:22px;font-weight:700;margin-top:4px">{nm}</h3><p style="margin-top:8px;color:var(--sub)">{desc}</p><div class="btns" style="margin-top:16px"><a class="btn pri" href="{lnk}">자세히 보기</a><a class="btn" href="doctor-find.html">의료진</a><a class="btn" href="reserve.html">예약</a></div></article>'
     for k, nm, en, desc, lnk, dp in centers)
