@@ -4,7 +4,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 GNB = [("진료 안내", "first-visit.html"), ("진료과·센터", "dept.html"), ("의료진", "doctor.html"),
-       ("보호자 안내", "prepare.html"), ("아이와 함께", "tour.html"), ("건강정보", "#"), ("새봄 소개", "#")]
+       ("보호자 안내", "prepare.html"), ("아이와 함께", "tour.html"), ("건강정보", "diseases.html"), ("새봄 소개", "#")]
 
 HEAD = """<!DOCTYPE html>
 <html lang="ko">
@@ -98,7 +98,7 @@ dept_body = f"""
 <!-- ② 이런 아이가 와요 -->
 <section class="blk">
   <div class="blk-h"><div><span class="no">② 주요 질환</span><h2>이런 아이가 와요</h2><p>누르면 질환 설명과 이 질환을 보는 의료진으로 이어져요.</p></div></div>
-  <div class="chips"><a href="#">ADHD</a><a href="#">틱 장애</a><a href="#">불안</a><a href="#">우울</a><a href="#">자폐 스펙트럼</a><a href="#">학교 적응 어려움</a><a href="#">수면 문제</a><a href="#">분노 조절</a></div>
+  <div class="chips"><a href="diseases.html">ADHD</a><a href="diseases.html">틱 장애</a><a href="diseases.html">불안</a><a href="diseases.html">우울</a><a href="diseases.html">자폐 스펙트럼</a><a href="diseases.html">학교 적응 어려움</a><a href="diseases.html">수면 문제</a><a href="diseases.html">분노 조절</a></div>
 </section>
 
 <!-- ③ 의료진 -->
@@ -511,6 +511,7 @@ tour_js = """<script>
     var v=b.dataset.v;
     st.forEach(function(s){s.hidden=!(v==='all'||s.dataset.r.split(' ').indexOf(v)>-1)});
   }});
+  var h=location.hash.slice(1),hb=bs.filter(function(b){return b.dataset.v===h})[0]; if(hb) hb.click();
 })();
 </script>""" + TAB_JS
 page("tour.html", "병원 미리 보기", "아이와 함께", ["아이와 함께", "병원 미리 보기"], "Hospital Preview",
@@ -595,6 +596,7 @@ books_js = """<script>
     bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
     bk.forEach(function(k){k.hidden=!(b.dataset.v==='all'||k.dataset.t===b.dataset.v)});
   }});
+  var h=location.hash.slice(1),hb=bs.filter(function(b){return b.dataset.v===h})[0]; if(hb) hb.click();
 })();
 </script>""" + TAB_JS
 page("books.html", "그림책 · 영상", "아이와 함께", ["아이와 함께", "그림책 · 영상"], "Stories &amp; Videos",
@@ -773,3 +775,456 @@ school_body = """
 """
 page("school.html", "병원학교", "아이와 함께", ["아이와 함께", "병원학교"], "Hospital School",
      "병원학교", "입원하거나 오래 치료받는 아이를 위한 병원 안 학교예요.", KIDS_LNB, "병원학교", school_body, script=TAB_JS)
+
+# ================================================================ 건강정보
+HEALTH_LNB = [("질환백과", "diseases.html"), ("성장 · 발달", "growth.html"), ("예방접종", "vaccines.html"),
+              ("응급 상황 대처", "emergency.html"), ("마음건강 자료", "mind.html"), ("건강 영상", "videos.html"),
+              ("보호자 칼럼", "column.html")]
+
+# 고르기 버튼 공통 스크립트: [data-filter="목록 id"][data-key="속성"] 안의 버튼(data-v)으로
+# 목록 안 [data-item]을 걸러요. 여러 고르기를 함께 쓰면 모두 맞는 것만 남아요.
+# 주소 끝 #이름 이 버튼의 data-hash와 같으면 그 버튼을 먼저 눌러 둬요.
+FILTER_JS = """<script>
+(function(){
+  function apply(id){
+    var gs=[].slice.call(document.querySelectorAll('[data-filter="'+id+'"]'));
+    var list=document.getElementById(id); if(!list) return;
+    var shown=0;
+    [].slice.call(list.querySelectorAll('[data-item]')).forEach(function(it){
+      var ok=gs.every(function(g){var on=g.querySelector('[aria-pressed="true"]');var v=on?on.dataset.v:'all';
+        return v==='all'||(it.dataset[g.dataset.key]||'').split(' ').indexOf(v)>-1;});
+      it.hidden=!ok; if(ok) shown++;
+    });
+    var em=document.querySelector('[data-empty="'+id+'"]'); if(em) em.hidden=shown>0;
+  }
+  [].slice.call(document.querySelectorAll('[data-filter]')).forEach(function(g){
+    var bs=[].slice.call(g.querySelectorAll('button'));
+    bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});apply(g.dataset.filter)}});
+  });
+  var h=location.hash.slice(1);
+  if(h){var t=document.querySelector('[data-hash="'+h+'"]'); if(t) t.click();}
+})();
+</script>"""
+
+def card(title, desc, href="#", small=None, ph=None):
+    s = f'<small style="color:var(--sub)">{small}</small>' if small else ""
+    p = f'<div class="ph" style="height:140px;border-radius:12px;margin-bottom:14px"><span>{ph}</span></div>' if ph else ""
+    tag = "a" if href else "div"
+    hr = f' href="{href}"' if href else ""
+    return f'<{tag} class="card"{hr}>{p}{s}<b style="display:block;margin-top:{4 if s else 0}px">{title}</b><p style="font-size:14px;color:var(--sub);margin-top:6px">{desc}</p></{tag}>'
+
+def fbtns(list_id, key, opts, cls="chips filt"):
+    out = []
+    for i, o in enumerate(opts):
+        v, label = o[0], o[1]
+        hh = f' data-hash="{o[2]}"' if len(o) > 2 else ""
+        out.append(f'<button aria-pressed="{"true" if i == 0 else "false"}" data-v="{v}"{hh}>{label}</button>')
+    return f'<div class="{cls}" data-filter="{list_id}" data-key="{key}">{"".join(out)}</div>'
+
+# ---------------------------------------------------------------- 9. 질환백과
+CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
+CHO_MAP = {"ㄲ": "ㄱ", "ㄸ": "ㄷ", "ㅃ": "ㅂ", "ㅆ": "ㅅ", "ㅉ": "ㅈ"}
+def chosung(name):
+    c = name[0]
+    if "가" <= c <= "힣":
+        k = CHO[(ord(c) - 0xAC00) // 588]
+        return CHO_MAP.get(k, k)
+    return "en"
+
+CATS = [("growth", "성장 · 내분비"), ("resp", "호흡기 · 알레르기"), ("neuro", "신경 · 발달"), ("mind", "마음건강"),
+        ("gi", "소화기 · 영양"), ("heart", "심장"), ("neo", "신생아"), ("surg", "소아외과")]
+CAT_NAME = dict(CATS)
+DISEASES = [("저신장", "growth"), ("성조숙증", "growth"), ("소아 비만", "growth"), ("천식", "resp"), ("아토피", "resp"),
+            ("비염", "resp"), ("열성경련", "neuro"), ("언어 지연", "neuro"), ("두통", "neuro"), ("ADHD", "mind"),
+            ("틱", "mind"), ("불안", "mind"), ("복통", "gi"), ("변비", "gi"), ("장염", "gi"), ("심잡음", "heart"),
+            ("선천성 심장병", "heart"), ("미숙아", "neo"), ("황달", "neo"), ("탈장", "surg"), ("충수염", "surg")]
+
+def dz_row(name, cat):
+    dept = "dept.html" if cat == "mind" else "#"
+    dname = "소아청소년정신과" if cat == "mind" else "[보는 분과]"
+    return (f'<article class="dz" data-item data-c="{chosung(name)}" data-t="{cat}">'
+            f'<div><small>{CAT_NAME[cat]}</small><h3>{name}</h3></div>'
+            f'<p>보는 곳 · {dname}</p>'
+            f'<div class="dz-l"><a class="pri" href="#ex">질환 보기</a><a href="{dept}">진료과</a><a href="doctor.html">의료진</a><a href="#">예약</a></div></article>')
+
+cho_opts = [("all", "전체")] + [(c, c) for c in "ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ"] + [("en", "A–Z")]
+cat_opts = [("all", "모든 분야")] + list(CATS)
+dz_list = "".join(dz_row(n, c) for n, c in sorted(DISEASES, key=lambda x: (chosung(x[0]) == "en", x[0])))
+
+dz_body = f"""
+<!-- ① 찾기 -->
+<section class="blk">
+  <span class="no">① 찾기</span>
+  <h2 style="font-size:24px;font-weight:700;margin-bottom:16px">어떤 질환이 궁금하세요?</h2>
+  <form class="sch" onsubmit="return false"><input type="search" placeholder="질환 이름, 증상으로 찾기 (예: 열, 기침, 키)" aria-label="질환 검색어"><button class="btn pri">찾기</button></form>
+  <p style="margin-top:10px;font-size:13px;color:var(--faint)">검색은 아직 화면만 있어요. 증상 말로 찾는 방식 <span class="tbd">미정</span></p>
+</section>
+
+<!-- ② 초성 · 분야로 보기 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">② 초성 · 분야로 보기</span><h2>질환 목록</h2><p>질환마다 보는 진료과, 의료진, 예약으로 바로 이어져요.</p></div></div>
+  {fbtns("dzList", "c", cho_opts, "cho filt")}
+  <div style="margin-top:12px">{fbtns("dzList", "t", cat_opts)}</div>
+  <div class="dzs" id="dzList" style="margin-top:24px">{dz_list}</div>
+  <p class="note" data-empty="dzList" hidden style="margin-top:16px">이 조건에 맞는 질환이 아직 없어요. 목록은 홈 '증상으로 찾아보세요'의 21개로 시작했고, 전체 목록은 <span class="tbd">미정</span></p>
+</section>
+
+<!-- ③ 질환 페이지 틀 -->
+<section class="blk" id="ex">
+  <div class="blk-h"><div><span class="no">③ 질환 페이지 틀</span><h2>예시 · 열성경련</h2><p>질환 하나를 누르면 이 순서로 보여요. 의학 내용은 의료진 감수 후 채워요.</p></div></div>
+  <div class="seg" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="g">보호자용</button>
+    <button role="tab" aria-selected="false" data-tab="k">아이와 함께 읽기</button>
+  </div>
+  <div data-pane="g" style="margin-top:28px">
+    <div class="grid2">
+      {card("어떤 병인가요", "[질환 설명 자리 · 의료진 감수 전]", None)}
+      {card("이런 모습이 보여요", "[흔한 증상 자리 · 의료진 감수 전]", None)}
+      {card("언제 병원에 와야 하나요", "[바로 응급실로 와야 하는 경우 자리 · 의료진 감수 전] 판단이 어려우면 응급 상황 대처 페이지를 봐 주세요.", "emergency.html")}
+      {card("진료와 검사", "[어떤 검사를 하는지 자리]  검사 전 준비는 진료 준비 가이드에서 볼 수 있어요.", "prepare.html")}
+      {card("집에서 돌보기", "[집에서 지켜볼 것 자리 · 의료진 감수 전]", None)}
+      {card("자주 묻는 질문", "[질문과 답 자리]", None)}
+    </div>
+    <div class="note" style="margin-top:16px"><b>감수</b> · 글쓴이와 감수 의료진 이름, 마지막 감수 날짜를 질환마다 표시해요. <span class="tbd">감수 방식 미정</span></div>
+  </div>
+  <div data-pane="k" hidden style="margin-top:28px" class="grid2">
+    <div class="ph" style="height:240px;border-radius:var(--r)"><span>아이용 그림 자리<br>(캐릭터 미정)</span></div>
+    <div>
+      <p class="calm">몸이 갑자기 떨려도, 네 잘못이 아니에요.</p>
+      <p style="margin-top:16px;font-size:18px;line-height:1.8">[아이에게 읽어 주는 쉬운 문장 자리]<br>선생님이 왜 그런지 알아보고 도와줄 거예요.</p>
+    </div>
+  </div>
+  <div class="tri">
+    <a href="#"><small>이 질환을 보는 진료과</small><b>소아신경 <span class="tbd">분과 페이지 미정</span></b></a>
+    <a href="doctor.html"><small>이 질환을 보는 의료진</small><b>[의료진 이름] 교수</b></a>
+    <a href="#"><small>바로</small><b>진료예약</b></a>
+  </div>
+</section>
+"""
+page("diseases.html", "질환백과", "건강정보", ["건강정보", "질환백과"], "Health Library",
+     "질환백과", "아이에게 흔한 질환을 쉬운 말로 풀고, 보는 진료과와 의료진으로 이어 드려요.", HEALTH_LNB, "질환백과",
+     dz_body, script=FILTER_JS + TAB_JS)
+
+# ---------------------------------------------------------------- 10. 성장 · 발달
+AGES = [("a0", "0–2세", "신생아 · 영아"), ("a3", "3–5세", "유아"), ("a6", "6–12세", "어린이"), ("a13", "13–18세", "청소년")]
+GROW_TOPICS = {
+    "a0": [("몸이 자라요", "[키 · 몸무게 · 머리둘레 이야기 자리]"), ("움직임", "[뒤집기, 앉기, 걷기 이야기 자리]"),
+           ("말과 소리", "[옹알이, 첫 말 이야기 자리]"), ("먹기와 잠", "[수유, 이유식, 잠 이야기 자리]")],
+    "a3": [("몸이 자라요", "[키 · 몸무게 이야기 자리]"), ("말과 생각", "[문장으로 말하기 이야기 자리]"),
+           ("친구와 놀이", "[함께 노는 법 이야기 자리]"), ("생활 습관", "[배변, 양치, 잠 이야기 자리]")],
+    "a6": [("몸이 자라요", "[키 · 몸무게 이야기 자리]"), ("학교생활", "[집중, 학습 이야기 자리]"),
+           ("마음과 관계", "[친구, 감정 이야기 자리]"), ("화면과 잠", "[스마트폰, 수면 이야기 자리]")],
+    "a13": [("사춘기 변화", "[몸의 변화 이야기 자리]"), ("마음과 관계", "[감정, 친구, 가족 이야기 자리]"),
+            ("잠과 운동", "[수면, 운동 이야기 자리]"), ("스스로 챙기는 건강", "[내 몸을 내가 아는 법 이야기 자리]")],
+}
+grow_cards = "".join(
+    f'<div class="card" data-item data-a="{a}"><small style="color:var(--sub)">{lab}</small><b style="display:block;margin-top:4px">{t}</b><p style="font-size:14px;color:var(--sub);margin-top:6px">{d}</p></div>'
+    for a, lab, _ in AGES for t, d in GROW_TOPICS[a])
+age_opts = [("all", "전체 나이")] + [(a, f"{lab} · {s}", f"age-{a[1:]}") for a, lab, s in AGES]
+
+grow_body = f"""
+<!-- ① 나이 고르기 -->
+<section class="blk">
+  <span class="no">① 나이 고르기</span>
+  <h2 style="font-size:24px;font-weight:700;margin-bottom:6px">우리 아이는 몇 살인가요?</h2>
+  <p style="color:var(--sub);margin-bottom:18px">고르면 그 나이에 맞는 이야기만 남아요. 홈의 나이별 카드에서 들어오면 미리 골라져 있어요.</p>
+  {fbtns("growList", "a", age_opts, "pick")}
+</section>
+
+<!-- ② 나이별 이야기 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">② 나이별 이야기</span><h2>이 나이에는 이렇게 자라요</h2><p>아이마다 속도가 달라요. 숫자 기준은 의료진 감수 후 넣어요.</p></div></div>
+  <div class="grid4" id="growList">{grow_cards}</div>
+</section>
+
+<!-- ③ 성장 기록 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">③ 성장 기록</span><h2>키와 몸무게 기록해 보기</h2></div></div>
+  <div class="grid2" style="align-items:center">
+    <div class="ph" style="height:280px;border-radius:var(--r)"><span>성장 곡선 그래프 자리<br>(기준 도표 <b>[미정]</b>)</span></div>
+    <div>
+      <p style="font-size:18px;font-weight:700">재 본 날의 키와 몸무게를 넣으면 그래프에 점이 찍혀요.</p>
+      <p style="margin-top:8px;color:var(--sub)">기록은 이 기기에만 저장할지, 내 아이 차트와 이을지 <span class="tbd">미정</span></p>
+      <div class="btns" style="margin-top:20px"><a class="btn pri" href="#">기록 시작하기</a><a class="btn" href="#">인쇄용 기록지</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ 상담이 필요할 때 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">④ 상담이 필요할 때</span><h2>걱정되면 물어보세요</h2><p>또래와 비교해 걱정되는 점이 있다면, 기다리기보다 한 번 상담받아 보는 게 좋아요.</p></div></div>
+  <div class="grid3">
+    {card("발달센터", "언어 · 운동 · 사회성 발달 평가", "#")}
+    {card("성장 · 내분비 진료", "키 · 사춘기 · 체중 상담", "diseases.html")}
+    {card("마음건강센터", "감정 · 행동 · 학교생활 상담", "dept.html")}
+  </div>
+  <div class="note" style="margin-top:16px"><b>이럴 땐 상담을 권해요</b> · [나이별 상담 권고 목록 자리 · 의료진 감수 전]</div>
+</section>
+"""
+page("growth.html", "성장 · 발달", "건강정보", ["건강정보", "성장 · 발달"], "Growth &amp; Development",
+     "성장 · 발달", "나이마다 어떻게 자라는지, 언제 상담받으면 좋은지 모았어요.", HEALTH_LNB, "성장 · 발달",
+     grow_body, script=FILTER_JS)
+
+# ---------------------------------------------------------------- 11. 예방접종
+vac_body = f"""
+<!-- ① 접종 일정 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">① 접종 일정</span><h2>나이별 접종 일정</h2><p>국가 표준 접종 일정을 따라요. 표는 공식 일정을 확인한 뒤 채워요.</p></div></div>
+  <div class="sched-wrap"><table class="sched vac">
+    <thead><tr><th>접종 시기</th><th>백신</th><th>구분</th><th>새봄에서</th></tr></thead>
+    <tbody>
+      <tr><td class="d">[시기 자리]</td><td>[백신 이름 자리]</td><td>국가 필수</td><td><a href="#">예약</a></td></tr>
+      <tr><td class="d">[시기 자리]</td><td>[백신 이름 자리]</td><td>국가 필수</td><td><a href="#">예약</a></td></tr>
+      <tr><td class="d">[시기 자리]</td><td>[백신 이름 자리]</td><td>선택</td><td><a href="#">예약</a></td></tr>
+      <tr><td class="d">[시기 자리]</td><td>[백신 이름 자리]</td><td>선택</td><td><a href="#">예약</a></td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:10px;font-size:13px;color:var(--faint)">일정 출처와 갱신 날짜 표시 <span class="tbd">미정</span></p>
+</section>
+
+<!-- ② 접종하는 날 -->
+<section class="blk">
+  <span class="no">② 접종하는 날</span>
+  <div class="seg" role="tablist" style="margin-top:6px">
+    <button role="tab" aria-selected="true" data-tab="g">보호자용</button>
+    <button role="tab" aria-selected="false" data-tab="k">아이와 함께 읽기</button>
+  </div>
+  <div data-pane="g" style="margin-top:28px" class="grid3">
+    {card("가기 전에", "아이 수첩이나 접종 기록을 챙겨 주세요. 오늘 아이 컨디션을 의료진에게 알려 주세요.", None)}
+    {card("맞는 동안", "안아 주거나 손을 잡아 주세요. 좋아하는 장난감이 도움이 돼요.", None)}
+    {card("맞은 뒤에", "[접종 후 지켜볼 것 자리 · 의료진 감수 전]", None)}
+  </div>
+  <div data-pane="k" hidden style="margin-top:28px" class="grid2">
+    <div class="ph" style="height:220px;border-radius:var(--r)"><span>아이용 그림 자리<br>(캐릭터 미정)</span></div>
+    <div>
+      <p class="calm">주사는 몸이 병을 이기는 힘을 길러 줘요.</p>
+      <p style="margin-top:16px;font-size:18px;line-height:1.8">따끔하고 금방 끝나요.<br>무서우면 엄마 아빠 손을 꼭 잡아요.</p>
+      <div class="btns" style="margin-top:18px"><a class="btn" href="books.html#needle">주사 그림책 보기</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ 새봄 예방접종실 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">③ 새봄에서 맞기</span><h2>예방접종실 이용 안내</h2></div></div>
+  <div class="grid2">
+    <div class="note"><b>운영 시간</b> · [미정]<br><b>위치</b> · [건물 · 층 미정]<br><b>예약</b> · 예약 필요 여부 <span class="tbd">미정</span></div>
+    <div class="grid2">
+      {card("접종 내역서 발급", "보호자 대리 발급 안내", "first-visit.html")}
+      {card("접종 예약", "날짜와 시간 고르기", "#")}
+    </div>
+  </div>
+</section>
+"""
+page("vaccines.html", "예방접종", "건강정보", ["건강정보", "예방접종"], "Vaccinations",
+     "예방접종", "나이별 접종 일정과 접종하는 날 챙길 것을 모았어요.", HEALTH_LNB, "예방접종",
+     vac_body, script=TAB_JS)
+
+# ---------------------------------------------------------------- 12. 응급 상황 대처
+SITS = [("fever", "열이 나요"), ("seizure", "몸이 떨리거나 경련해요"), ("breath", "숨쉬기 힘들어해요"),
+        ("swallow", "무언가를 삼켰어요"), ("burn", "데었어요"), ("head", "머리를 부딪혔어요"),
+        ("allergy", "먹고 나서 두드러기가 나요"), ("cut", "다쳐서 피가 나요")]
+sit_cards = "".join(
+    f'<article class="sit" id="{k}"><h3>{t}</h3>'
+    f'<div class="lv"><span class="l1">바로 119</span><p>[이럴 때 · 의료진 감수 전]</p></div>'
+    f'<div class="lv"><span class="l2">소아응급실로</span><p>[이럴 때 · 의료진 감수 전]</p></div>'
+    f'<div class="lv"><span class="l3">진료 예약</span><p>[이럴 때 · 의료진 감수 전]</p></div>'
+    f'<a class="more" href="videos.html">처치 영상 보기 →</a></article>' for k, t in SITS)
+
+er_body = f"""
+<!-- ① 지금 위급하면 -->
+<section class="blk">
+  <div class="sos">
+    <div><b>숨을 쉬지 않거나 깨워도 반응이 없으면</b><p>먼저 119에 전화하세요. 이 페이지를 읽는 것보다 전화가 먼저예요.</p></div>
+    <div class="sos-r"><a class="btn sos-b" href="tel:119">119 전화</a><a class="btn" href="#">소아응급실 전화 <span class="tbd">번호 미정</span></a></div>
+  </div>
+</section>
+
+<!-- ② 상황별로 보기 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">② 상황별로 보기</span><h2>응급실에 가야 할까요?</h2><p>상황마다 세 단계로 나눠 알려 드려요. 단계 기준은 의료진 감수 후 채워요.</p></div></div>
+  <div class="chips" style="margin-bottom:20px">{"".join(f'<a href="#{k}">{t}</a>' for k, t in SITS)}</div>
+  <div class="sits">{sit_cards}</div>
+  <p class="note" style="margin-top:16px">판단이 어려우면 아이를 데리고 소아응급실로 오세요. 대상 연령 <span class="tbd">미정</span></p>
+</section>
+
+<!-- ③ 응급실에 오면 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">③ 응급실에 오면</span><h2>도착해서 이렇게 진행돼요</h2></div></div>
+  <div class="grid4">
+    {card("1. 접수", "아이 이름과 증상을 알려 주세요.", None, "Step 1")}
+    {card("2. 중증도 분류", "더 급한 아이부터 봐요. 순서가 바뀔 수 있어요.", None, "Step 2")}
+    {card("3. 진료 · 검사", "필요한 검사를 하고 결과를 기다려요.", None, "Step 3")}
+    {card("4. 귀가 · 입원", "집에서 돌보는 법을 안내받거나 입원해요.", None, "Step 4")}
+  </div>
+  <div class="btns" style="margin-top:20px"><a class="btn" href="tour.html#e">아이와 응급실 미리 보기</a></div>
+</section>
+
+<!-- ④ 미리 챙겨 두기 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">④ 미리 챙겨 두기</span><h2>응급 연락 카드</h2><p>냉장고나 지갑에 넣어 두는 카드예요.</p></div></div>
+  <div class="grid2" style="align-items:center">
+    <div class="ph" style="height:200px;border-radius:var(--r)"><span>응급 연락 카드 견본<br>(아이 이름 · 복용 약 · 알레르기 · 연락처 칸)</span></div>
+    <div><div class="btns"><a class="btn pri" href="#">카드 만들기</a><a class="btn" href="#">인쇄하기</a></div>
+    <p style="margin-top:12px;color:var(--sub)">보호자 교실의 응급처치 실습 일정은 <a href="column.html#class" style="text-decoration:underline">보호자 칼럼</a>에서 볼 수 있어요.</p></div>
+  </div>
+</section>
+"""
+page("emergency.html", "응급 상황 대처", "건강정보", ["건강정보", "응급 상황 대처"], "When It's Urgent",
+     "응급 상황 대처", "갑자기 아이가 아플 때, 집에서 할 일과 응급실에 와야 할 때를 알려 드려요.", HEALTH_LNB, "응급 상황 대처",
+     er_body)
+
+# ---------------------------------------------------------------- 13. 마음건강 자료
+def res(aud, kind, title, desc):
+    return (f'<article class="card" data-item data-a="{aud}"><div class="ph" style="height:120px;border-radius:12px;margin-bottom:14px"><span>{kind} 미리 보기</span></div>'
+            f'<small style="color:var(--sub)">{kind}</small><b style="display:block;margin-top:4px">{title} <span class="tbd">가제</span></b>'
+            f'<p style="font-size:14px;color:var(--sub);margin-top:6px">{desc}</p>'
+            f'<div class="btns" style="margin-top:14px"><a class="btn" href="#">내려받기</a></div></article>')
+
+mind_res = "".join([
+    res("p", "대화 카드", "오늘 기분 어땠어?", "저녁 식탁에서 하나씩 뽑아 묻는 질문 카드"),
+    res("p", "안내문", "아이가 말을 줄였을 때", "다그치지 않고 말을 거는 법"),
+    res("p k", "활동지", "내 기분 날씨", "오늘 마음을 날씨 그림으로 표시해요"),
+    res("k", "활동지", "걱정 상자", "걱정을 적어 상자에 넣어 두는 활동"),
+    res("t", "안내문", "학교 선생님께", "치료 중인 학생을 교실에서 돕는 법"),
+    res("t", "대화 카드", "교실 마음 체크인", "수업 시작 전에 쓰는 짧은 질문"),
+    res("y", "활동지", "잠 일기", "2주 동안 잠든 시간과 기분을 적어요"),
+    res("y", "안내문", "말하기 어려울 때", "어른에게 먼저 꺼내는 첫 문장 예시"),
+])
+aud_opts = [("all", "모두"), ("p", "보호자"), ("k", "아이와 함께"), ("t", "선생님"), ("y", "10대 본인")]
+
+mind_body = f"""
+<!-- ① 지금 많이 힘들다면 -->
+<section class="blk">
+  <div class="note" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
+    <div><b style="font-size:18px;display:block">지금 많이 힘들다면</b><p style="margin-top:4px">자료보다 사람이 먼저예요. 바로 연락할 곳 <span class="tbd">번호 미정</span></p></div>
+    <div class="btns"><a class="btn pri" href="dept.html">마음건강센터</a><a class="btn" href="teens.html">10대 공간</a></div>
+  </div>
+</section>
+
+<!-- ② 누구를 위한 자료 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">② 자료 고르기</span><h2>누가 쓰는 자료인가요?</h2><p>마음건강센터 의료진이 만든 자료를 내려받아 써요.</p></div></div>
+  {fbtns("mindList", "a", aud_opts)}
+  <div class="grid4" id="mindList" style="margin-top:24px">{mind_res}</div>
+  <p style="margin-top:16px;font-size:13px;color:var(--faint)">자료 제목과 형식은 모두 자리표시예요. 실제 목록은 <span class="tbd">미정</span></p>
+</section>
+
+<!-- ③ 같이 쓰는 법 -->
+<section class="blk">
+  <span class="no">③ 쓰기 전에</span>
+  <div class="seg" role="tablist" style="margin-top:6px">
+    <button role="tab" aria-selected="true" data-tab="g">보호자용</button>
+    <button role="tab" aria-selected="false" data-tab="k">아이와 함께 읽기</button>
+  </div>
+  <div data-pane="g" style="margin-top:28px" class="grid3">
+    {card("편한 때에", "차 안, 잠들기 전처럼 마주 보지 않아도 되는 때가 좋아요.", None)}
+    {card("고치려 하지 말고", "먼저 \"그랬구나\" 하고 들어 주세요.", None)}
+    {card("오래 이어지면", "같은 걱정이 오래 이어지면 상담을 권해요.", "dept.html")}
+  </div>
+  <div data-pane="k" hidden style="margin-top:28px">
+    <p class="calm">어떤 기분이든 다 괜찮아요.</p>
+    <p style="margin-top:16px;font-size:18px;line-height:1.8">[아이에게 읽어 주는 쉬운 문장 자리]<br>오늘 기분을 색깔로 골라 볼까요?</p>
+  </div>
+</section>
+"""
+page("mind.html", "마음건강 자료", "건강정보", ["건강정보", "마음건강 자료"], "Mind Resources",
+     "마음건강 자료", "보호자, 선생님, 10대가 직접 쓰는 대화 카드와 활동지를 모았어요.", HEALTH_LNB, "마음건강 자료",
+     mind_body, script=FILTER_JS + TAB_JS)
+
+# ---------------------------------------------------------------- 14. 건강 영상
+def vid(topic, title, who, mins):
+    return (f'<article class="book" data-item data-t="{topic}"><div class="ph"><span>영상 썸네일 · {mins}</span></div>'
+            f'<div class="b"><small>{who}</small><h3>{title} <span class="tbd">가제</span></h3>'
+            f'<div class="days"><span>자막</span><span>{mins}</span></div>'
+            f'<div class="btns"><a class="pri" href="#">보기</a><a href="#">대본 읽기</a></div></div></article>')
+vids = "".join([
+    vid("er", "아이 열, 집에서 지켜볼 것", "[의료진 이름] 교수", "4분"),
+    vid("er", "경련할 때 보호자가 할 일", "[의료진 이름] 교수", "3분"),
+    vid("grow", "키 크는 습관", "[의료진 이름] 교수", "6분"),
+    vid("grow", "말이 늦은 것 같을 때", "[의료진 이름] 교수", "5분"),
+    vid("vac", "예방접종 전날과 당일", "[간호사 이름]", "3분"),
+    vid("mind", "아이와 마음 이야기 시작하기", "이서하 교수", "7분"),
+    vid("mind", "10대와 대화하는 법", "[의료진 이름] 교수", "6분"),
+    vid("talk", "새봄 건강강좌 다시 보기", "[강연 의료진]", "[미정]"),
+])
+vid_opts = [("all", "전체"), ("er", "응급처치"), ("grow", "성장 · 발달"), ("vac", "예방접종"), ("mind", "마음건강"), ("talk", "건강강좌")]
+
+vid_body = f"""
+<!-- ① 대표 영상 -->
+<section class="blk">
+  <div class="grid2" style="align-items:center">
+    <div class="ph" style="height:320px;border-radius:var(--r)"><span>대표 영상 플레이어 자리<br>(일시정지 · 자막 버튼)</span></div>
+    <div>
+      <span class="no">① 이번 주 영상</span>
+      <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">[대표 영상 제목 자리]</h2>
+      <p style="margin-top:12px;color:var(--sub)">새봄 의료진이 직접 설명해요. 모든 영상에 자막과 대본을 함께 둬요.</p>
+      <p style="margin-top:8px;font-size:13px;color:var(--faint)">수어 통역 영상 <span class="tbd">미정</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ② 주제별 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">② 주제별로 보기</span><h2>건강 영상</h2></div></div>
+  {fbtns("vidList", "t", vid_opts)}
+  <div class="grid4" id="vidList" style="margin-top:24px">{vids}</div>
+  <p style="margin-top:16px;font-size:13px;color:var(--faint)">영상 제목, 길이, 출연자는 모두 자리표시예요. 아이용 영상은 <a href="books.html" style="text-decoration:underline">그림책 · 영상</a>에 따로 있어요.</p>
+</section>
+"""
+page("videos.html", "건강 영상", "건강정보", ["건강정보", "건강 영상"], "Health Videos",
+     "건강 영상", "보호자가 보는 짧은 건강 영상이에요. 응급처치, 성장, 마음건강을 다뤄요.", HEALTH_LNB, "건강 영상",
+     vid_body, script=FILTER_JS)
+
+# ---------------------------------------------------------------- 15. 보호자 칼럼
+def col(tag, title, who):
+    return (f'<a class="card" data-item data-t="{tag}" href="#"><div class="ph" style="height:150px;border-radius:12px;margin-bottom:14px"><span>칼럼 대표 이미지</span></div>'
+            f'<small style="color:var(--sub)">{dict(col_opts)[tag]}</small><b style="display:block;margin-top:4px">[칼럼 제목 자리] {title}</b>'
+            f'<p style="font-size:13px;color:var(--faint);margin-top:8px">{who} · 날짜</p></a>')
+col_opts = [("all", "전체"), ("care", "아플 때 돌보기"), ("stay", "입원 · 수술"), ("grow", "성장 · 생활"), ("mind", "마음"), ("sib", "형제자매 · 가족")]
+cols = "".join([
+    col("care", "아이 열, 몇 도부터 걱정해야 할까요", "[의료진 이름] 교수"),
+    col("stay", "입원 첫날, 보호자가 챙길 것", "[간호사 이름]"),
+    col("stay", "수술 전날 밤 아이에게 해 줄 말", "[의료진 이름] 교수"),
+    col("grow", "잠투정이 길어질 때", "[의료진 이름] 교수"),
+    col("mind", "아이가 \"학교 가기 싫어\"라고 할 때", "이서하 교수"),
+    col("sib", "아픈 아이의 형제자매 마음", "[의료사회복지사 이름]"),
+])
+
+col_body = f"""
+<!-- ① 대표 칼럼 -->
+<section class="blk">
+  <div class="grid2" style="align-items:center">
+    <div class="ph" style="height:300px;border-radius:var(--r)"><span>대표 칼럼 이미지</span></div>
+    <div>
+      <span class="no">① 이번 달 칼럼</span>
+      <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">[대표 칼럼 제목 자리]</h2>
+      <p style="margin-top:12px;color:var(--sub)">[첫 문단 미리 보기 자리]</p>
+      <p style="margin-top:14px;font-size:14px;font-weight:600">[글쓴이] · 소속 · 날짜</p>
+      <div class="btns" style="margin-top:20px"><a class="btn pri" href="#">읽기</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ② 주제별 칼럼 -->
+<section class="blk">
+  <div class="blk-h"><div><span class="no">② 주제별로 보기</span><h2>보호자 칼럼</h2><p>새봄 의료진, 간호사, 의료사회복지사가 보호자에게 쓰는 글이에요.</p></div></div>
+  {fbtns("colList", "t", col_opts)}
+  <div class="grid3" id="colList" style="margin-top:24px">{cols}</div>
+  <p class="note" data-empty="colList" hidden style="margin-top:16px">이 주제 글은 아직 없어요.</p>
+</section>
+
+<!-- ③ 보호자 교실 -->
+<section class="blk" id="class">
+  <div class="blk-h"><div><span class="no">③ 보호자 교실</span><h2>직접 배우는 보호자 교실</h2><p>모여서 배우는 교실과 온라인 교실을 함께 운영해요.</p></div></div>
+  <div class="grid3">
+    {card("응급처치 실습", "일정 · 장소 · 정원 [미정]", "#", "현장 교실")}
+    {card("신생아 돌보기", "일정 · 장소 · 정원 [미정]", "#", "현장 교실")}
+    {card("10대 자녀와 대화하기", "일정 [미정]", "#", "온라인 교실")}
+  </div>
+  <div class="note" style="margin-top:16px"><b>신청</b> · 신청 방법과 비용 <span class="tbd">미정</span></div>
+</section>
+"""
+page("column.html", "보호자 칼럼", "건강정보", ["건강정보", "보호자 칼럼"], "Parent Column",
+     "보호자 칼럼", "아이를 돌보는 보호자에게 새봄 사람들이 쓰는 글과 보호자 교실이에요.", HEALTH_LNB, "보호자 칼럼",
+     col_body, script=FILTER_JS)

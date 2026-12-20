@@ -180,3 +180,39 @@ footer{background:#25282b;color:#9aa0a6;font-size:14px;padding:64px 0 120px}
 @media (max-width:1100px){.stops{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:900px){.stops{grid-template-columns:repeat(2,1fr)}.stop .ph{height:130px}}
 @media (max-width:560px){.stops{grid-template-columns:1fr}}
+
+/* 건강정보: 질환백과 · 응급 상황 대처 · 공통 고르기 */
+[data-item][hidden],[data-empty][hidden]{display:none!important}
+.sch{display:flex;gap:8px;max-width:720px}
+.sch input{flex:1;height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 18px;font:inherit;font-size:16px}
+.cho{display:flex;flex-wrap:wrap;gap:6px}
+.cho button{min-width:40px;height:40px;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:15px;padding:0 10px}
+.cho button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.dzs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.dz{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.dz small{font-size:12px;color:var(--faint);font-weight:600}
+.dz h3{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.dz p{font-size:13px;color:var(--sub);text-align:right}
+.dz-l{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.dz-l a{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.dz-l a.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.tri a{background:var(--brand-soft);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+.tri small{font-size:12px;color:var(--sub)}
+.tri b{font-size:17px}
+.sos{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border:2px solid var(--alert);border-radius:var(--r);padding:26px 28px;background:#fdf3f2}
+.sos b{font-size:20px;color:var(--alert)}
+.sos p{margin-top:4px;color:#3a3e43}
+.sos-r{display:flex;gap:8px;flex-wrap:wrap}
+.btn.sos-b{background:var(--alert);border-color:var(--alert);color:#fff}
+.sits{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.sit{border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:90px}
+.sit h3{font-size:19px;font-weight:700}
+.lv{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;font-size:14px;color:var(--sub)}
+.lv span{font-size:12px;font-weight:700;border-radius:8px;padding:4px 8px;text-align:center}
+.lv .l1{background:var(--alert);color:#fff}
+.lv .l2{background:#fbe3e1;color:var(--alert)}
+.lv .l3{background:#eceef0;color:var(--ink)}
+.sit .more{font-size:13px;font-weight:600;color:var(--sub);margin-top:4px}
+.sched.vac td a{font-weight:700;text-decoration:underline}
+@media (max-width:900px){.dzs,.sits,.tri{grid-template-columns:1fr}.lv{grid-template-columns:96px 1fr}}
