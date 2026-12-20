@@ -19,7 +19,9 @@ for f in sorted(os.listdir(ROOT)):
 prof = [c for c in s.D if c.startswith("P-") and not os.path.exists(os.path.join(ROOT, "images", "nurses", c + ".webp"))]
 folder_of = {c: fo for c, f, i, fo in s.SLOT_MAP}
 for c in prof: folder_of[c] = s.F_PROF; empty[c] = ("dept-nursing.html", "이 병원의 간호사들")
-codes = [c for c in folder_of if c in empty]
+# 사용자가 직접 제작 중이라 요청에서 뺀 코드 (사이트에는 빈 칸으로 남아 있음)
+EXCLUDE = {"AG-01","AG-02","AG-03","AG-04"}
+codes = [c for c in folder_of if c in empty and c not in EXCLUDE]
 order = [s.F_SPACE, s.F_NURSE, s.F_PROF, s.F_DEPT, s.F_ABOUT, s.F_GUARD, s.F_VID]
 def key(c):
     m = re.match(r"([A-Z]+)-(\d+)", c); return (m.group(1), int(m.group(2)))
