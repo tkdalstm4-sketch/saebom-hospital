@@ -1271,7 +1271,7 @@ page("column.html", "보호자 칼럼", "건강정보", ["건강정보", "보호
 # ================================================================ 새봄 소개
 ABOUT_LNB = [("인사말 · 비전", "greeting.html"), ("대학과 의료재단", "structure.html"), ("온마루 그룹", "group.html"),
              ("연구 · 임상시험", "research.html"), ("교육", "education.html"), ("소식 · 공지", "news.html"),
-             ("후원 · 자원봉사", "give.html"), ("채용", "careers.html")]
+             ("후원 · 자원봉사", "give.html"), ("직업 인터뷰", "interview.html"), ("채용", "careers.html")]
 
 def about(fname, title, en, lead, body, script=""):
     page(fname, title, "새봄 소개", ["새봄 소개", title], en, title, lead, ABOUT_LNB, title, body, script=script)

@@ -4,7 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from site_data import *
 ABOUT = [("인사말 · 비전", "greeting.html"), ("대학과 의료재단", "structure.html"), ("온마루 그룹", "group.html"), ("연구 · 임상시험", "research.html"),
-         ("교육", "education.html"), ("소식 · 공지", "news.html"), ("후원 · 자원봉사", "give.html"), ("채용", "careers.html")]
+         ("교육", "education.html"), ("소식 · 공지", "news.html"), ("후원 · 자원봉사", "give.html"), ("직업 인터뷰", "interview.html"), ("채용", "careers.html")]
 KIDS = [("병원 미리 보기", "tour.html"), ("그림책 · 영상", "books.html"), ("10대 공간", "teens.html"), ("병원학교", "school.html")]
 HEALTH = [("질환백과", "diseases.html"), ("성장 · 발달", "growth.html"), ("예방접종", "vaccines.html"), ("응급 상황 대처", "emergency.html"),
           ("마음건강 자료", "mind.html"), ("건강 영상", "videos.html"), ("보호자 칼럼", "column.html")]

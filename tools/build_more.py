@@ -568,7 +568,7 @@ def legal(fname, title, en, lead, secs):
 
 ABOUT_LNB = [("인사말 · 비전", "greeting.html"), ("대학과 의료재단", "structure.html"), ("온마루 그룹", "group.html"),
              ("연구 · 임상시험", "research.html"), ("교육", "education.html"), ("소식 · 공지", "news.html"),
-             ("후원 · 자원봉사", "give.html"), ("채용", "careers.html")]
+             ("후원 · 자원봉사", "give.html"), ("직업 인터뷰", "interview.html"), ("채용", "careers.html")]
 
 legal("privacy.html", "개인정보 처리방침", "Privacy Policy", "새봄대학교병원이 개인정보를 어떻게 다루는지 알려 드려요.",
       [("1. 수집하는 정보", ["진료예약과 상담을 위해 이름, 생년월일, 연락처를 수집해요. 진료 과정에서 건강 정보가 생기면 의료법에 따라 보관해요."]),
