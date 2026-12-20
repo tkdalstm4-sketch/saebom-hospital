@@ -295,7 +295,7 @@ prep_body = """
 
   <div data-pane="k" hidden style="margin-top:28px">
     <div class="grid2" style="align-items:center">
-      <div class="ph" style="height:320px;border-radius:var(--r)"><span>그림책 · 영상 자리<br>(캐릭터 미정)</span></div>
+      <div class="ph" style="height:320px;border-radius:var(--r)"><span>그림책 · 영상 자리<br>(봄 아기 곰 · 그림 준비 중)</span></div>
       <div>
         <p class="calm">병원에 가는 건 벌이 아니에요.</p>
         <p style="margin-top:16px;font-size:18px;line-height:1.8" id="kidText">[아이에게 읽어 주는 쉬운 문장 자리]<br>오늘은 의사 선생님을 만나요.<br>선생님은 몸이 어떤지 물어보고, 살펴봐요.</p>
@@ -486,7 +486,7 @@ tour_body = f"""
     <button role="tab" aria-selected="false" data-tab="g">보호자용</button>
   </div>
   <div data-pane="k" style="margin-top:28px" class="grid2">
-    <div class="ph" style="height:260px;border-radius:var(--r)"><span>안내 캐릭터 자리<br>(캐릭터 미정)</span></div>
+    <div class="ph" style="height:260px;border-radius:var(--r)"><span>안내 캐릭터 자리<br>(봄 아기 곰 · 그림 준비 중)</span></div>
     <div>
       <p class="calm">병원은 아픈 곳을 낫게 해 주는 곳이에요.</p>
       <p style="margin-top:16px;font-size:18px;line-height:1.8">[아이에게 읽어 주는 쉬운 문장 자리]<br>사진을 보면서 어디가 제일 궁금한지 골라 봐요.<br>궁금한 건 선생님에게 물어봐도 돼요.</p>
@@ -526,7 +526,7 @@ books_body = f"""
 <!-- ① 이번 주 함께 읽어요 -->
 <section class="blk">
   <div class="grid2" style="align-items:center">
-    <div class="ph" style="height:320px;border-radius:var(--r)"><span>대표 그림책 펼친 면<br>(캐릭터 미정)</span></div>
+    <div class="ph" style="height:320px;border-radius:var(--r)"><span>대표 그림책 펼친 면<br>(봄 아기 곰 · 그림 준비 중)</span></div>
     <div>
       <span class="no">① 이번 주 함께 읽어요</span>
       <h2 style="font-size:28px;font-weight:700;letter-spacing:-.03em">[대표 그림책 제목 자리]</h2>
@@ -711,7 +711,7 @@ school_body = """
     <div class="card"><b>비용</b><p style="font-size:14px;color:var(--sub);margin-top:6px">[미정]</p></div>
   </div>
   <div data-pane="k" hidden style="margin-top:28px" class="grid2">
-    <div class="ph" style="height:240px;border-radius:var(--r)"><span>병원학교 그림 자리<br>(캐릭터 미정)</span></div>
+    <div class="ph" style="height:240px;border-radius:var(--r)"><span>병원학교 그림 자리<br>(봄 아기 곰 · 그림 준비 중)</span></div>
     <div>
       <p class="calm">병원에도 학교가 있어요.</p>
       <p style="margin-top:16px;font-size:18px;line-height:1.8">[아이에게 읽어 주는 쉬운 문장 자리]<br>선생님이랑 공부하고, 만들기도 하고, 친구도 만나요.<br>몸이 힘든 날은 쉬어도 괜찮아요.</p>
@@ -888,7 +888,7 @@ dz_body = f"""
     <div class="note" style="margin-top:16px"><b>감수</b> · 글쓴이와 감수 의료진 이름, 마지막 감수 날짜를 질환마다 표시해요. <span class="tbd">감수 방식 미정</span></div>
   </div>
   <div data-pane="k" hidden style="margin-top:28px" class="grid2">
-    <div class="ph" style="height:240px;border-radius:var(--r)"><span>아이용 그림 자리<br>(캐릭터 미정)</span></div>
+    <div class="ph" style="height:240px;border-radius:var(--r)"><span>아이용 그림 자리<br>(봄 아기 곰 · 그림 준비 중)</span></div>
     <div>
       <p class="calm">몸이 갑자기 떨려도, 네 잘못이 아니에요.</p>
       <p style="margin-top:16px;font-size:18px;line-height:1.8">[아이에게 읽어 주는 쉬운 문장 자리]<br>선생님이 왜 그런지 알아보고 도와줄 거예요.</p>
@@ -995,7 +995,7 @@ vac_body = f"""
     {card("맞은 뒤에", "[접종 후 지켜볼 것 자리 · 의료진 감수 전]", None)}
   </div>
   <div data-pane="k" hidden style="margin-top:28px" class="grid2">
-    <div class="ph" style="height:220px;border-radius:var(--r)"><span>아이용 그림 자리<br>(캐릭터 미정)</span></div>
+    <div class="ph" style="height:220px;border-radius:var(--r)"><span>아이용 그림 자리<br>(봄 아기 곰 · 그림 준비 중)</span></div>
     <div>
       <p class="calm">주사는 몸이 병을 이기는 힘을 길러 줘요.</p>
       <p style="margin-top:16px;font-size:18px;line-height:1.8">따끔하고 금방 끝나요.<br>무서우면 엄마 아빠 손을 꼭 잡아요.</p>
