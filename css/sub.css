@@ -273,3 +273,8 @@ a.slot:hover{color:#fff;border-color:#9aa0a6}
 .chips.filt button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
 @media (max-width:900px){.fform{grid-template-columns:1fr}.doc-top-pic.mono.big{height:340px}}
 .doc .doc-pic.mono,.doc-top-pic.mono{display:grid;place-items:center}
+
+/* 봄이 일러스트 */
+.ph.ill{background:#fbfaf7}
+.ph.ill img{display:block;width:100%;height:100%;object-fit:cover}
+.ph.ill.c img{object-fit:contain;background:#fff}
