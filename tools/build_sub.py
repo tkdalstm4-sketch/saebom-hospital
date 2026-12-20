@@ -168,18 +168,28 @@ page("dept.html", "소아청소년정신과", "진료과·센터", ["진료과·
 
 # ---------------------------------------------------------------- 2. 의료진 프로필
 DOC_LNB = [("의료진 찾기", "#"), ("진료과별 의료진", "#"), ("진료시간표", "#"), ("칭찬합니다", "#")]
-doc_body = """
+def sched_rows(slots):
+    days = ["월", "화", "수", "목", "금", "토"]
+    rows = []
+    for ap in ["오전", "오후"]:
+        cells = "".join('<td><i class="o"></i></td>' if f"{d} {ap}" in slots else '<td class="x">–</td>' for d in days)
+        rows.append(f'      <tr><td class="d">{ap}</td>{cells}</tr>')
+    return "\n".join(rows)
+
+def doc_body_for(name, role, dept_line, promise, age, slots, chips, career1):
+    chip_html = "".join(f'<a href="diseases.html">{c}</a>' for c in chips)
+    return f"""
 <!-- ① 기본 정보 -->
 <section class="blk">
   <div style="display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:start" class="doc-top">
     <div class="ph" style="height:420px;border-radius:var(--r)"><span>교수 사진 (가능하면 짧은 영상)</span></div>
     <div>
       <span class="no">① 기본 정보</span>
-      <p style="font-size:14px;color:var(--sub)">소아청소년정신과 · 마음건강센터</p>
-      <h2 style="font-size:36px;font-weight:800;letter-spacing:-.03em;margin-top:4px">이서하 <span style="font-size:20px;font-weight:600;color:var(--sub)">교수 · 병원장</span></h2>
-      <p class="calm" style="margin-top:22px">아이와의 진료 약속 — "아이가 하고 싶은 말을 먼저 듣습니다"</p>
+      <p style="font-size:14px;color:var(--sub)">{dept_line}</p>
+      <h2 style="font-size:36px;font-weight:800;letter-spacing:-.03em;margin-top:4px">{name} <span style="font-size:20px;font-weight:600;color:var(--sub)">{role}</span></h2>
+      <p class="calm" style="margin-top:22px">아이와의 진료 약속 — "{promise}"</p>
       <div class="btns" style="margin-top:26px"><a class="btn pri" href="#">진료예약</a><a class="btn" href="#sched">진료시간 보기</a><a class="btn" href="#">칭찬하기</a></div>
-      <div class="note" style="margin-top:22px"><b>대상 연령</b> · 영유아 · 학령기 · 청소년 <span class="tbd">확인 필요</span></div>
+      <div class="note" style="margin-top:22px"><b>대상 연령</b> · {age}</div>
     </div>
   </div>
 </section>
@@ -190,8 +200,7 @@ doc_body = """
   <div class="sched-wrap"><table class="sched">
     <thead><tr><th></th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead>
     <tbody>
-      <tr><td class="d">오전</td><td><i class="o"></i></td><td class="x">–</td><td class="x">–</td><td class="x">–</td><td class="x">–</td><td class="x">–</td></tr>
-      <tr><td class="d">오후</td><td class="x">–</td><td class="x">–</td><td><i class="o"></i></td><td class="x">–</td><td class="x">–</td><td class="x">–</td></tr>
+{sched_rows(slots)}
     </tbody>
   </table></div>
 </section>
@@ -199,21 +208,21 @@ doc_body = """
 <!-- ③ 전문분야 -->
 <section class="blk">
   <div class="blk-h"><div><span class="no">③ 전문분야 · 진료 질환</span><h2>이런 진료를 해요</h2><p>누르면 질환 설명으로 이어져요.</p></div></div>
-  <div class="chips"><a href="#">불안</a><a href="#">우울</a><a href="#">ADHD</a><a href="#">학교 적응 어려움</a><a href="#">몸이 아픈 아이의 마음 돌봄</a></div>
+  <div class="chips">{chip_html}</div>
 </section>
 
 <!-- ④~⑥ 학력 · 경력 · 연구 -->
 <section class="blk">
   <div class="grid3">
     <div><span class="no">④ 학력</span><h3 style="font-size:19px;font-weight:700;margin-bottom:12px">학력</h3><ul style="font-size:15px;color:var(--sub);display:grid;gap:6px"><li>[학력 미정]</li><li>[학력 미정]</li></ul></div>
-    <div><span class="no">⑤ 경력</span><h3 style="font-size:19px;font-weight:700;margin-bottom:12px">경력</h3><ul style="font-size:15px;color:var(--sub);display:grid;gap:6px"><li>새봄대학교병원 병원장</li><li>[경력 미정]</li></ul></div>
+    <div><span class="no">⑤ 경력</span><h3 style="font-size:19px;font-weight:700;margin-bottom:12px">경력</h3><ul style="font-size:15px;color:var(--sub);display:grid;gap:6px"><li>{career1}</li><li>[경력 미정]</li></ul></div>
     <div><span class="no">⑥ 연구 · 학회</span><h3 style="font-size:19px;font-weight:700;margin-bottom:12px">연구 · 학회</h3><ul style="font-size:15px;color:var(--sub);display:grid;gap:6px"><li>[논문 제목 자리]</li><li>[학회 활동 자리]</li></ul></div>
   </div>
 </section>
 
 <!-- ⑦ 방송 · 칼럼 -->
 <section class="blk">
-  <div class="blk-h"><div><span class="no">⑦ 방송 · 칼럼</span><h2>이서하 교수의 글</h2></div></div>
+  <div class="blk-h"><div><span class="no">⑦ 방송 · 칼럼</span><h2>{name} 교수의 글</h2></div></div>
   <div class="grid3">
     <a class="card" href="#"><small style="color:var(--sub)">보호자 칼럼</small><p style="margin-top:6px;font-weight:700">[칼럼 제목 자리]</p></a>
     <a class="card" href="#"><small style="color:var(--sub)">영상</small><p style="margin-top:6px;font-weight:700">[영상 제목 자리]</p></a>
@@ -230,9 +239,24 @@ doc_body = """
   </div>
 </section>
 """
+
 doc_css = "<style>@media (max-width:900px){.doc-top{grid-template-columns:1fr!important}.doc-top .ph{height:300px!important}}</style>"
-page("doctor.html", "이서하 교수", "의료진", ["의료진", "의료진 찾기", "이서하 교수"], "Medical Specialist",
-     "이서하 교수", "의료진 프로필 뼈대예요. 모든 교수 페이지가 같은 순서로 보여요.", DOC_LNB, "의료진 찾기", doc_body, extra_css=doc_css)
+DOCTORS = [
+    # 파일, 이름, 직함, 소속 줄, 진료 약속, 대상 연령, 외래, 진료 질환, 첫 경력
+    ("doctor.html", "이서하", "교수 · 병원장", "소아청소년정신과 · 마음건강센터", "아이가 하고 싶은 말을 먼저 듣습니다",
+     '영유아 · 학령기 · 청소년 <span class="tbd">확인 필요</span>', {"월 오전", "수 오후"},
+     ["불안", "우울", "ADHD", "학교 적응 어려움", "몸이 아픈 아이의 마음 돌봄"], "새봄대학교병원 병원장"),
+    ("doctor-yoon.html", "윤서준", "교수", "소아청소년과(소아심장) · 소아심장센터", "작은 심장 소리도 끝까지 듣습니다",
+     '<span class="tbd">미정</span>', {"화 오전", "목 오전"},
+     ["선천성 심장병", "심잡음", "부정맥"], "새봄대학교병원 소아심장센터"),
+    ("doctor-oh.html", "오세린", "교수", "소아청소년과(소아신경) · 발달센터", "아이의 속도에 맞춰 함께 걷습니다",
+     '<span class="tbd">미정</span>', {"월 오후", "금 오전"},
+     ["발달 지연", "언어 지연", "열성경련", "두통"], "새봄대학교병원 발달센터"),
+]
+for fn, nm, role, dl, prom, age, slots, chips, c1 in DOCTORS:
+    page(fn, f"{nm} 교수", "의료진", ["의료진", "의료진 찾기", f"{nm} 교수"], "Medical Specialist",
+         f"{nm} 교수", "의료진 프로필 뼈대예요. 모든 교수 페이지가 같은 순서로 보여요.", DOC_LNB, "의료진 찾기",
+         doc_body_for(nm, role, dl, prom, age, slots, chips, c1), extra_css=doc_css)
 
 # ---------------------------------------------------------------- 3. 진료 준비 가이드
 GUARD_LNB = [("처음 오셨나요", "first-visit.html"), ("진료 준비 가이드", "prepare.html"), ("입원 생활", "#"), ("편의시설", "#"),

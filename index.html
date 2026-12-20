@@ -453,7 +453,7 @@
           <h3 data-f="name">이서하 교수</h3>
           <ul data-f="sp"><li>소아청소년정신과</li><li>불안 · 우울</li><li>ADHD</li></ul>
           <div class="days" data-f="days"><span>월 오전</span><span>수 오후</span></div>
-          <div class="btns"><a class="pri" href="doctor.html">자세히 보기</a><a href="#">진료예약</a></div>
+          <div class="btns"><a class="pri" data-f="link" href="doctor.html">자세히 보기</a><a href="#">진료예약</a></div>
         </div>
       </div>
     </div>
@@ -611,9 +611,9 @@
 
   // 의료진 슬라이더 (이서하 원장, 윤서준·오세린 교수 2026-12-20 추가)
   var docs=[
-    {en:'Lee Seoha',tag:'마음건강센터',say:'아이가 하고 싶은 말을 먼저 듣습니다',name:'이서하 교수',sp:['소아청소년정신과','불안 · 우울','ADHD'],days:['월 오전','수 오후']},
-    {en:'Yoon Seojun',tag:'소아심장센터',say:'작은 심장 소리도 끝까지 듣습니다',name:'윤서준 교수',sp:['소아심장','선천성 심장병','부정맥'],days:['화 오전','목 오전']},
-    {en:'Oh Serin',tag:'발달센터',say:'아이의 속도에 맞춰 함께 걷습니다',name:'오세린 교수',sp:['소아신경','발달 지연','열성경련'],days:['월 오후','금 오전']}
+    {en:'Lee Seoha',tag:'마음건강센터',say:'아이가 하고 싶은 말을 먼저 듣습니다',name:'이서하 교수',sp:['소아청소년정신과','불안 · 우울','ADHD'],days:['월 오전','수 오후'],link:'doctor.html'},
+    {en:'Yoon Seojun',tag:'소아심장센터',say:'작은 심장 소리도 끝까지 듣습니다',name:'윤서준 교수',sp:['소아심장','선천성 심장병','부정맥'],days:['화 오전','목 오전'],link:'doctor-yoon.html'},
+    {en:'Oh Serin',tag:'발달센터',say:'아이의 속도에 맞춰 함께 걷습니다',name:'오세린 교수',sp:['소아신경','발달 지연','열성경련'],days:['월 오후','금 오전'],link:'doctor-oh.html'}
   ],di=0,dc=document.querySelector('[data-doc]'),card=document.getElementById('docCard'),dn=document.getElementById('docName');
   function showDoc(i){
     di=(i+docs.length)%docs.length;var d=docs[di];
@@ -625,6 +625,7 @@
       card.querySelector('[data-f=name]').textContent=d.name;
       card.querySelector('[data-f=sp]').innerHTML=d.sp.map(function(s){return '<li>'+s+'</li>'}).join('');
       card.querySelector('[data-f=days]').innerHTML=d.days.map(function(s){return '<span>'+s+'</span>'}).join('');
+      card.querySelector('[data-f=link]').href=d.link;
       dc.querySelector('.cur').textContent=di+1;
       card.style.opacity=1;dn.style.opacity=1;
     },reduce?0:250);
