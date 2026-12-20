@@ -115,3 +115,5 @@
   .iv-card .iv-cb{padding:22px 22px 26px}
   .iv-card h3{font-size:21px}
 }
+/* 아직 사진이 없는 자리에는 코드를 보여 줘요 */
+.ph[data-slot]:empty::after{content:attr(data-slot) " · 사진 자리";padding:6px 12px;border:1px dashed #b8bdc3;border-radius:8px;background:rgba(255,255,255,.55);font-size:13px;font-weight:600;color:var(--ph-ink)}
