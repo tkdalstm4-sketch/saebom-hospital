@@ -156,16 +156,16 @@
   .doc-photo.on{opacity:1;transition-delay:.4s}
   .doc-photo img{display:block;height:100%;width:auto;object-fit:cover;object-position:50% 0}
   .doc-info{position:absolute;left:max(calc((100% - var(--max))/2 + 32px + 175px),32px);bottom:6.5vh;z-index:4;display:flex;flex-direction:column;gap:14px}
-  .doc-card{width:270px;padding:21px 28px;border-radius:16px;background:rgba(242,242,242,.5);-webkit-backdrop-filter:blur(25px);backdrop-filter:blur(25px)}
-  .doc-card .tag{display:inline-flex;align-items:center;height:27px;padding:0 14px;border-radius:99px;background:#fff;font-size:13px;font-weight:700;color:var(--brand)}
+  .doc-card{width:270px;padding:8px 0 0}
+  .doc-card .tag{display:inline-flex;align-items:center;height:27px;padding:0 14px;border-radius:99px;background:var(--brand-soft);font-size:13px;font-weight:700;color:var(--brand)}
   .doc-card .say{margin-top:21px;font-size:14px;font-weight:600;line-height:1;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .doc-card h3{margin-top:11px;font-size:24px;font-weight:700;line-height:1;letter-spacing:-.03em}
   .doc-card ul{list-style:none;margin-top:14px;font-size:13px;font-weight:500;line-height:1.6}
   .doc-card .days{margin-top:10px;display:flex;gap:4px;flex-wrap:wrap}
-  .doc-card .days span{font-size:12px;background:#fff;border-radius:6px;padding:1px 7px}
+  .doc-card .days span{font-size:12px;background:var(--brand-soft);border-radius:6px;padding:1px 7px}
   .doc-card .btns{display:flex;gap:7px;margin-top:21px;padding-top:0}
   .doc-card .btns a{flex:1;display:flex;justify-content:center;align-items:center;height:3em;font-size:13px;font-weight:700;border-radius:6px;padding:0;background:var(--ink);border:1px solid var(--ink);color:#fff}
-  .doc-card .btns a+a{background:transparent;color:var(--ink)}
+  .doc-card .btns a+a{background:#fff;color:var(--ink)}
   .doc-card .btns a:hover{background:var(--brand);border-color:var(--brand);color:#fff}
   .doc-card .an{opacity:0;transform:translateY(70px);transition:opacity .9s ease-in-out,transform .9s ease-in-out;transition-delay:var(--d,0s)}
   .doc-card.on .an{opacity:1;transform:none}
@@ -310,7 +310,7 @@
     .doc-name{top:66px;font-size:15vw}
     .doc-photo img{margin-left:25px}
     .doc-info{left:20px;bottom:0}
-    .doc-card{width:165px;padding:15px 10px}
+    .doc-card{width:165px;padding:6px 0 0}
     .doc-card .say{font-size:10px;margin-top:12px}
     .doc-card h3{font-size:17px}
     .doc-card ul{font-size:11px;margin-top:8px}
